@@ -115,6 +115,21 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
 .sos h3{color:var(--warnk);font-size:24px;margin-bottom:8px}
 .sos ul{margin:0;padding-left:20px}
 .src li{margin-bottom:8px}
+.photos{margin:4px 0 18px}.photos h3{font-size:22px;margin-bottom:8px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.phb{display:block;width:100%;padding:0;border:0;background:var(--plate);cursor:zoom-in}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{font-size:13px;line-height:1.35;padding:7px 10px;color:var(--mute);overflow-wrap:anywhere}
+.galnav{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--mute);font-size:14px}
+.galnav button,.lb button{font:inherit;font-size:22px;min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.phmsg{color:var(--mute);margin:8px 0;padding:14px;display:block}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,9,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(56px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:6px}
+.lbc{color:#dfe7de;font-size:14px;text-align:center;margin:0;max-width:60ch}.lbc a{color:#b9e3c4}
+.lbx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px}.lbn{display:flex;gap:16px}
+.dl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}.dl h3{font-size:21px;margin-bottom:6px}.dl p{margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){.gal{scroll-behavior:auto}}
 @media(max-width:820px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tt .mini{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tox dl,.cols dl{grid-template-columns:minmax(0,1fr);gap:2px}.tox dd,.cols dd{margin-bottom:8px}.plates{gap:8px}.filters{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -203,6 +218,8 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
    <li><a href="https://it.vlex.com/vid/divieto-fungo-epigeo-tricholoma-equestre-20711861">Ordinanza del Ministero della Salute del 20 agosto 2002</a>: divieto per il <i>Tricholoma equestre</i>.</li>
    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7599650">Rassegna scientifica sul potenziale tossico delle specie consumate tradizionalmente (Toxins, 2020)</a>.</li>
   </ul>
+  <div class="dl" id="dlbox" hidden><h3>Foto per l'uso offline</h3><p>Scarica in una volta le foto principali di tutte le specie (circa 4 per specie), così le vedi anche senza rete. Serve una connessione, meglio il Wi-Fi.</p><button type="button" class="chip" id="dlbtn">Scarica le foto</button> <span id="dlout" class="note" role="status"></span></div>
+  <p class="note">Le foto vengono da Wikimedia Commons e Wikidata, con licenze libere (CC BY, CC BY-SA, pubblico dominio). Sotto ogni foto sono indicati l'autore e la licenza, con il collegamento alla pagina originale.</p>
   <p class="note">L'atlante comprende le specie più importanti per chi raccoglie in Italia, tra cui tutte le principali specie mortali. Non è una flora completa: in Italia vivono diverse migliaia di specie di macromiceti.</p>
  </section>
 </main>
@@ -1061,7 +1078,9 @@ function detail(s){
  return`<a class="back" href="#specie">← Tutte le specie</a>
  <div class="dh"><p class="fm">${esc(s.fa)} · ${esc(s.or)} · ${esc(TP[s.tp])}</p><h2>${esc(s.la)} <small>${esc(s.au)}</small></h2><p class="vo">${esc(s.it.join(" · "))}</p>${badge(s.ed)}</div>
  <div class="plates"><figure>${art(s,1,"d")}<figcaption>Stadio giovane</figcaption></figure><figure>${art(s,0,"d")}<figcaption>Stadio maturo</figcaption></figure></div>
- <p class="note">Illustrazioni schematiche dei caratteri distintivi, non fotografie. Foto reali di esemplari giovani e maturi: <a href="https://commons.wikimedia.org/w/index.php?search=${qn}&title=Special:MediaSearch&type=image">Wikimedia Commons</a> · <a href="https://it.wikipedia.org/w/index.php?search=${qn}">Wikipedia</a></p>
+ <p class="note">Illustrazioni schematiche dei caratteri distintivi.</p>
+ <section class="photos"><h3>Foto reali</h3><div id="gal" data-id="${s.id}"><p class="phmsg">Caricamento delle foto…</p></div>
+ <p class="note">Foto dalla categoria della specie su Wikimedia Commons: prima l'immagine scelta su Wikidata, poi quelle premiate da Commons per qualità e correttezza. Le identificazioni di Wikimedia possono contenere errori: confronta sempre con i caratteri descritti nella scheda. Altre foto: <a href="https://commons.wikimedia.org/w/index.php?search=${qn}&title=Special:MediaSearch&type=image">Wikimedia Commons</a> · <a href="https://it.wikipedia.org/w/index.php?search=${qn}">Wikipedia</a></p></section>
  <section class="tox${bad||s.ed==="con"?" bad":""}"><h3>${ED[s.ed]}</h3><dl>
   ${syn.length?`<dt>Sindrome</dt><dd>${syn.map(x=>`<a href="#sindromi">${esc(x.n)}</a>`).join(", ")}${s.ed==="con"?" se crudo o poco cotto":""}</dd><dt>Latenza</dt><dd>${esc(syn.map(x=>x.lat).join("; "))}</dd><dt>Sostanze</dt><dd>${esc(syn.map(x=>x.tx).join(" "))}</dd>`:`<dt>Tossicità</dt><dd>Nessuna sostanza tossica nota se ben identificato, sano e cucinato correttamente.</dd>`}
   <dt>Precauzioni</dt><dd>${linkify(s.pr)}</dd></dl></section>
@@ -1079,12 +1098,73 @@ function tax(){const T={};for(const s of S){(T[div(s.or)]??={});(T[div(s.or)][s.
 function syn(){const ord=["fal","ore","gir","pax","rab","pan","mus","gas","cop","neu"];
  return ord.map(k=>{const x=SY[k],sp=S.filter(s=>s.sy.includes(k));return`<section><h3>${esc(x.n)}</h3><p class="lat">${badge(x.g)} ${esc(x.lat)}</p><p><b>Sostanze:</b> ${esc(x.tx)}</p><p><b>Sintomi:</b> ${esc(x.si)}</p><p><b>Specie nell'atlante:</b> ${sp.map(s=>`<a href="#${s.id}"><i>${esc(s.la)}</i></a>`).join(", ")}</p></section>`}).join("")}
 $("#tax").innerHTML=tax();$("#syn").innerHTML=syn();
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.hostname)){$("#dlbox").hidden=false;$("#dlbtn").addEventListener("click",e=>downloadAll(e.currentTarget,$("#dlout")))}
+
+/* ---------- foto reali (Wikidata + Wikimedia Commons) ---------- */
+const SYN={"butyriboletus-regius":["Boletus regius"],"rubroboletus-satanas":["Boletus satanas"],"neoboletus-luridiformis":["Boletus erythropus","Neoboletus erythropus"],"boletus-reticulatus":["Boletus aestivalis"],"cyclocybe-aegerita":["Agrocybe aegerita","Cyclocybe cylindracea"],"desarmillaria-tabescens":["Armillaria tabescens"],"kuehneromyces-mutabilis":["Pholiota mutabilis"],"clitocybe-nebularis":["Lepista nebularis"],"inocybe-erubescens":["Inocybe patouillardii"],"cortinarius-rubellus":["Cortinarius speciosissimus"],"entoloma-sinuatum":["Entoloma lividum"],"morchella-semilibera":["Mitrophora semilibera"],"morchella-elata":["Morchella conica"],"verpa-bohemica":["Ptychoverpa bohemica"],"craterellus-tubaeformis":["Cantharellus tubaeformis"],"craterellus-lutescens":["Cantharellus lutescens"],"lepista-nuda":["Clitocybe nuda"],"coprinopsis-atramentaria":["Coprinus atramentarius"],"galerina-marginata":["Galerina autumnalis"],"suillus-luteus":[],"amanita-verna":[]};
+const PHV=1,MAXPH=8;
+const BADPH=/(map\b|mappa|distribution|distribuz|verbreitung|spore|micro|basidi|cystid|hyph|ascus|\basci\b|stamp|briefmarke|francobollo|herbar|exsiccat|drawing|disegno|illustr|plate|planche|tafel|l[aá]mina|bulliard|sowerby|krombholz|schaeffer|atlas|icon|logo|diagram|chart|\.svg|\.tiff?$|\.gif$|cooked|dish|recipe|soup|market|mercato|dried|essicc)/i;
+const strip=v=>(v&&v.value?String(v.value):"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+const fname=u=>decodeURIComponent(String(u).split("/").pop()).replace(/_/g," ");
+async function getJ(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
+const PHCACHE={};
+async function photos(s){
+ if(PHCACHE[s.id])return PHCACHE[s.id];
+ const key="ph"+PHV+"-"+s.id;
+ try{const c=JSON.parse(localStorage.getItem(key)||"null");if(Array.isArray(c)&&c.length)return PHCACHE[s.id]=c}catch(e){}
+ const names=[s.la,...(SYN[s.id]||[])];
+ const q=`SELECT ?img ?cat WHERE { VALUES ?n { ${names.map(n=>JSON.stringify(n)).join(" ")} } ?t wdt:P225 ?n . OPTIONAL{?t wdt:P18 ?img} OPTIONAL{?t wdt:P373 ?cat} }`;
+ const p18=new Set(),cats=new Set();
+ try{const w=await getJ("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q));for(const b of w.results.bindings){if(b.img)p18.add(fname(b.img.value));if(b.cat)cats.add(b.cat.value)}}catch(e){}
+ for(const n of names)cats.add(n);
+ const API="https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo|categories&iiprop=url|extmetadata|size|mime&iiurlwidth=640&cllimit=max";
+ const files=new Map();
+ const add=(pages,base)=>{for(const p of Object.values(pages||{})){const ii=p.imageinfo&&p.imageinfo[0];if(!ii||!/image\/(jpeg|png|webp)/.test(ii.mime||"")||(ii.width||0)<500||BADPH.test(p.title||""))continue;
+  const t=String(p.title).replace(/^File:/,""),cs=(p.categories||[]).map(c=>c.title).join("|"),m=ii.extmetadata||{};
+  let sc=base;if(p18.has(t))sc+=10;if(/Valued images/i.test(cs))sc+=4;if(/Quality images/i.test(cs))sc+=3;if(/Featured pictures/i.test(cs))sc+=3;sc+=Math.min(1.5,(ii.width||0)/2500);
+  const lic=strip(m.LicenseShortName);if(!lic)continue;
+  const o={t,sc,th:ii.thumburl||ii.url,w:ii.width,url:ii.url,page:ii.descriptionurl,a:strip(m.Artist)||"Autore indicato sulla pagina del file",l:lic,lu:m.LicenseUrl?strip(m.LicenseUrl):"",desc:strip(m.ImageDescription).slice(0,160)};
+  const old=files.get(t);if(!old||old.sc<sc)files.set(t,o)}};
+ for(const c of [...cats].slice(0,4)){try{const r=await getJ(API+"&generator=categorymembers&gcmtype=file&gcmlimit=80&gcmtitle="+encodeURIComponent("Category:"+c));add(r.query&&r.query.pages,2)}catch(e){}}
+ if(p18.size){try{const r=await getJ(API+"&titles="+encodeURIComponent([...p18].map(t=>"File:"+t).join("|")));add(r.query&&r.query.pages,2)}catch(e){}}
+ if(files.size<3)for(const n of names.slice(0,2)){try{const r=await getJ(API+"&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="+encodeURIComponent('intitle:"'+n+'"'));add(r.query&&r.query.pages,0)}catch(e){}}
+ const out=[...files.values()].sort((a,b)=>b.sc-a.sc).slice(0,MAXPH);
+ if(out.length){PHCACHE[s.id]=out;try{localStorage.setItem(key,JSON.stringify(out))}catch(e){}}
+ return out}
+const big=p=>p.w>1280&&/\/\d+px-/.test(p.th)?p.th.replace(/\/\d+px-/,"/1280px-"):p.url;
+function credit(p){return`<a href="${esc(p.page)}">${esc(p.a)}</a> · ${p.lu?`<a href="${esc(p.lu)}">${esc(p.l)}</a>`:esc(p.l)}`}
+async function showPhotos(s){
+ const box=document.getElementById("gal");if(!box)return;
+ let L=[];try{L=await photos(s)}catch(e){}
+ if(!document.getElementById("gal")||box.dataset.id!==s.id)return;
+ const qn=encodeURIComponent(s.la),cl=`https://commons.wikimedia.org/w/index.php?search=${qn}&title=Special:MediaSearch&type=image`;
+ if(!L.length){box.innerHTML=`<p class="phmsg">${navigator.onLine===false?"Sei offline e le foto di questa specie non sono ancora salvate sul telefono. Aprila una volta con la rete, oppure usa «Scarica le foto» nella sezione Fonti.":`Foto non disponibili in questa versione. Si vedono nell'app installata; intanto puoi vederle su <a href="${cl}">Wikimedia Commons</a>.`}</p>`;return}
+ box.innerHTML=`<div class="gal" id="galr">${L.map((p,i)=>`<figure><button class="phb" type="button" data-i="${i}" aria-label="Ingrandisci foto ${i+1}"><img src="${esc(p.th)}" alt="${esc(s.la)}, foto ${i+1}" loading="lazy" crossorigin="anonymous"></button><figcaption>${i===0?"<b>Foto di riferimento</b> · ":""}${credit(p)}</figcaption></figure>`).join("")}</div>${L.length>1?`<div class="galnav"><button type="button" class="gp" aria-label="Foto precedente">‹</button><span>${L.length} foto</span><button type="button" class="gn" aria-label="Foto successiva">›</button></div>`:""}`;
+ const sc=box.querySelector("#galr"),step=d=>{const f=sc.querySelector("figure");sc.scrollBy({left:d*(f?f.offsetWidth+10:300),behavior:"smooth"})};
+ box.querySelector(".gp")?.addEventListener("click",()=>step(-1));box.querySelector(".gn")?.addEventListener("click",()=>step(1));
+ sc.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+ sc.addEventListener("click",e=>{const b=e.target.closest(".phb");if(b)openLB(s,L,+b.dataset.i)});
+ for(const im of sc.querySelectorAll("img"))im.addEventListener("error",()=>{const f=im.closest("figure");if(f)f.querySelector(".phb").innerHTML=`<span class="phmsg">Foto non caricata</span>`})}
+let LB=null;
+function openLB(s,L,i){
+ if(!LB){LB=document.createElement("div");LB.className="lb";LB.setAttribute("role","dialog");LB.setAttribute("aria-modal","true");LB.innerHTML=`<button type="button" class="lbx" aria-label="Chiudi">✕</button><img alt=""><p class="lbc"></p><div class="lbn"><button type="button" class="lbp" aria-label="Precedente">‹</button><button type="button" class="lbq" aria-label="Successiva">›</button></div>`;document.body.appendChild(LB);
+  LB.querySelector(".lbx").addEventListener("click",closeLB);LB.addEventListener("click",e=>{if(e.target===LB)closeLB()});
+  addEventListener("keydown",e=>{if(!LB.classList.contains("on"))return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")LB.querySelector(".lbp").click();if(e.key==="ArrowRight")LB.querySelector(".lbq").click()})}
+ const set=k=>{i=(k+L.length)%L.length;const p=L[i],im=LB.querySelector("img");im.src=big(p);im.alt=`${s.la}, foto ${i+1} di ${L.length}`;LB.querySelector(".lbc").innerHTML=`<i>${esc(s.la)}</i> · foto ${i+1} di ${L.length}<br>${credit(p)}`};
+ LB.querySelector(".lbp").onclick=()=>set(i-1);LB.querySelector(".lbq").onclick=()=>set(i+1);
+ set(i);LB.classList.add("on");LB.querySelector(".lbx").focus()}
+function closeLB(){if(LB)LB.classList.remove("on")}
+async function downloadAll(btn,out){
+ btn.disabled=true;let n=0,ok=0;
+ for(const s of S){n++;out.textContent=`Scarico le foto: ${n} di ${S.length} specie…`;
+  try{const L=await photos(s);for(const p of L.slice(0,4)){try{await fetch(p.th,{mode:"cors"});ok++}catch(e){}}}catch(e){}}
+ out.textContent=ok?`Fatto: ${ok} foto salvate per l'uso offline. Le altre si salvano quando apri le schede.`:"Non è stato possibile scaricare le foto: controlla la connessione e riprova.";btn.disabled=false}
 
 const VIEWS=["specie","famiglie","sindromi","sicurezza","fonti"];
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v=VIEWS.includes(h)?h:BY[h]?"det":"specie";
  for(const el of document.querySelectorAll(".view"))el.classList.toggle("on",el.id==="v-"+v);
  for(const a of document.querySelectorAll("nav.tabs a")){if(a.dataset.v===(v==="det"?"specie":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
- if(v==="det"){$("#v-det").innerHTML=detail(BY[h]);document.title=BY[h].la+" · Atlante dei funghi"}else document.title="Atlante dei funghi";
+ closeLB();if(v==="det"){$("#v-det").innerHTML=detail(BY[h]);document.title=BY[h].la+" · Atlante dei funghi";showPhotos(BY[h])}else document.title="Atlante dei funghi";
  if(v==="specie")list();
  window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
