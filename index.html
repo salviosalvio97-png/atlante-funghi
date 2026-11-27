@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3a29">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Funghi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>Atlante dei funghi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE: guida da campo seria e precisa, come un atlante micologico
+   IDEA: le tavole illustrate di un atlante, ogni specie con stadio giovane e maturo
+   PICTURE: la griglia di tavole stessa; ogni fungo disegnato dai suoi caratteri distintivi
+   COLOUR and TYPE: verde bosco dominante, carta chiara, rosso amanita solo per il pericolo; Fraunces + Source Sans 3
+   LAYOUT: testata compatta, avviso di sicurezza, filtri, griglia; scheda dettaglio a due tavole */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f2,#0f1511);--card:light-dark(#ffffff,#172019);--ink:light-dark(#17211a,#e4ebe3);
+--mute:light-dark(#566258,#9caa9e);--line:light-dark(#dde3d8,#29352b);--forest:light-dark(#1d3a29,#132619);
+--leaf:light-dark(#2f6a3f,#7fbf8d);--soil:light-dark(#dccfb5,#3b3326);--moss:light-dark(#6c8d3a,#4c6a2c);
+--plate:light-dark(#eef1e6,#1c261e);--warn:light-dark(#fff1ec,#2a1714);--warnk:light-dark(#8a1e12,#ffb3a6);
+--e-ott:#23743a;--e-com:#4f8f36;--e-con:#b77a0a;--e-sco:#6c737b;--e-tox:#cf5a12;--e-vel:#b9261c;--e-mor:#2a0707}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--leaf)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+header.top{background:var(--forest);color:#eef4ea;padding:calc(22px + env(safe-area-inset-top)) 0 0}
+.tt{display:flex;gap:18px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.tt h1{font-size:clamp(30px,5vw,46px)}
+.tt p{margin:6px 0 0;color:#bcd0bf;max-width:60ch}
+.tt .mini{display:flex;gap:2px;height:84px}.tt .mini svg{height:84px;width:84px}
+nav.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;color:#d6e3d6;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px}
+nav.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+.alert{background:var(--warn);color:var(--warnk);border-bottom:1px solid var(--line)}
+.alert .wrap{padding-block:10px;font-size:15px}
+.alert b{font-weight:700}
+main{padding:26px 0 60px}
+.view{display:none}.view.on{display:block}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.chip{font:inherit;font-size:14.5px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:14.5px;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .art{background:var(--plate);aspect-ratio:1/0.82;display:grid;place-items:center}
+.card .art svg{width:100%;height:100%}
+.card .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .la{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.15}
+.card .it{color:var(--mute);font-size:14px;line-height:1.3}
+.b{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:#fff;font-weight:700;font-size:13px;padding:3px 9px;border-radius:6px;white-space:nowrap;margin-top:auto}
+.b-ott{background:var(--e-ott)}.b-com{background:var(--e-com)}.b-con{background:var(--e-con)}.b-sco{background:var(--e-sco)}.b-tox{background:var(--e-tox)}.b-vel{background:var(--e-vel)}.b-mor{background:var(--e-mor);box-shadow:inset 0 0 0 2px #d7261a}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+/* dettaglio */
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-decoration:none}
+.dh{display:flex;flex-direction:column;gap:6px;margin:6px 0 16px}
+.dh .fm{color:var(--mute);font-size:14.5px;margin:0}
+.dh h2{font-size:clamp(30px,5vw,46px);font-style:italic;font-weight:500}
+.dh h2 small{font-style:normal;font-family:"Source Sans 3",sans-serif;font-size:15px;color:var(--mute);font-weight:400}
+.dh .vo{margin:0;font-size:18px}
+.dh .b{font-size:15px;padding:6px 12px;margin-top:4px}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px}
+.plates figure{margin:0;background:var(--plate);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.plates svg{display:block;width:100%;aspect-ratio:1/.88;height:auto}
+.plates figcaption{padding:8px 12px;font-weight:600;font-size:14.5px;border-top:1px solid var(--line);background:var(--card)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 18px}
+.tox{border-radius:14px;padding:16px 18px;margin-bottom:18px;border:1px solid var(--line);background:var(--card)}
+.tox.bad{background:var(--warn);border-color:light-dark(#f2c4b8,#5a2a22)}
+.tox h3{font-size:22px;margin-bottom:8px}
+.tox dl,.cols dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 14px;margin:0}
+.tox dt,.cols dt{font-weight:700;color:var(--mute);font-size:14.5px}
+.tox dd,.cols dd{margin:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cols section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cols h3{font-size:21px;margin-bottom:10px}
+.cols p{margin:0 0 8px}
+.cols .wide{grid-column:1/-1}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pn a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+/* altre viste */
+.lead{font-size:18px;max-width:70ch;margin:0 0 18px}
+.vh{font-size:clamp(28px,4vw,40px);margin:4px 0 10px}
+.tax details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.tax summary{padding:14px 18px;cursor:pointer;font-family:Fraunces,Georgia,serif;font-size:21px;min-height:44px}
+.tax .in{padding:0 18px 14px}
+.tax h4{margin:14px 0 6px;font-size:16px}
+.tax h4 span{color:var(--mute);font-weight:400}
+.tax ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px}
+.tax li a{display:flex;gap:8px;align-items:baseline;padding:5px 0;text-decoration:none;color:var(--ink)}
+.tax li i{font-family:Fraunces,Georgia,serif}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.syn{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.syn section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.syn h3{font-size:21px;margin-bottom:4px}
+.syn .lat{font-weight:700;margin:0 0 8px}
+.syn p{margin:0 0 8px}
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:0;list-style:none}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.rules b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:650;margin-bottom:4px}
+.sos{background:var(--warn);color:var(--ink);border:1px solid light-dark(#f2c4b8,#5a2a22);border-radius:14px;padding:18px 20px;margin:20px 0}
+.sos h3{color:var(--warnk);font-size:24px;margin-bottom:8px}
+.sos ul{margin:0;padding-left:20px}
+.src li{margin-bottom:8px}
+@media(max-width:820px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tt .mini{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tox dl,.cols dl{grid-template-columns:minmax(0,1fr);gap:2px}.tox dd,.cols dd{margin-bottom:8px}.plates{gap:8px}.filters{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="tt">
+   <div><h1>Atlante dei funghi</h1><p id="sub">Specie d'Italia, dalle commestibili alle mortali</p></div>
+   <div class="mini" id="mini" aria-hidden="true"></div>
+  </div>
+  <nav class="tabs" aria-label="Sezioni">
+   <a href="#specie" data-v="specie">Specie</a>
+   <a href="#famiglie" data-v="famiglie">Famiglie</a>
+   <a href="#sindromi" data-v="sindromi">Avvelenamenti</a>
+   <a href="#sicurezza" data-v="sicurezza">Regole e emergenza</a>
+   <a href="#fonti" data-v="fonti">Fonti</a>
+  </nav>
+ </div>
+</header>
+<div class="alert"><div class="wrap"><b>Nessuna app basta per identificare un fungo.</b> Prima di mangiarli, fai controllare tutti i funghi raccolti all'Ispettorato micologico della tua ASL: il servizio è gratuito. <a href="#sicurezza">Regole e numeri di emergenza</a></div></div>
+
+<main class="wrap">
+ <section class="view" id="v-specie" aria-label="Elenco specie">
+  <div class="filters">
+   <input id="q" type="search" placeholder="Cerca per nome latino, volgare o famiglia" aria-label="Cerca">
+   <select id="fFam" aria-label="Famiglia"><option value="">Tutte le famiglie</option></select>
+   <select id="fTp" aria-label="Tipo"><option value="">Tutti i tipi</option></select>
+   <select id="fSe" aria-label="Stagione"><option value="">Ogni stagione</option><option value="pri">Primavera</option><option value="est">Estate</option><option value="aut">Autunno</option><option value="inv">Inverno</option></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Commestibilità"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="view" id="v-det" aria-live="polite"></section>
+
+ <section class="view" id="v-famiglie">
+  <h2 class="vh">Classificazione</h2>
+  <p class="lead">Le specie ordinate secondo la sistematica: divisione, ordine e famiglia. Tocca una specie per aprirne la scheda.</p>
+  <div class="tax" id="tax"></div>
+ </section>
+
+ <section class="view" id="v-sindromi">
+  <h2 class="vh">Le sindromi da avvelenamento</h2>
+  <p class="lead">Il tempo che passa tra il pasto e i primi sintomi (latenza) è l'indizio più importante. <b>Se i sintomi compaiono dopo più di 6 ore, sospetta un avvelenamento grave</b> (falloideo, orellanico, giromitrico) e vai subito in pronto soccorso, anche se ti senti meglio.</p>
+  <div class="syn" id="syn"></div>
+ </section>
+
+ <section class="view" id="v-sicurezza">
+  <h2 class="vh">Regole d'oro del raccoglitore</h2>
+  <ol class="rules">
+   <li><b>Fai controllare il raccolto</b>Porta tutti i funghi all'Ispettorato micologico dell'ASL prima di mangiarli o regalarli. Il controllo è gratuito. Libri, foto e app non bastano.</li>
+   <li><b>Le prove popolari sono false</b>L'aglio o il cucchiaino d'argento che anneriscono, il prezzemolo, il latte, i funghi rosicchiati da lumache o insetti, l'odore buono, il fatto che crescano sul legno: nessuna di queste prove dice se un fungo è commestibile.</li>
+   <li><b>Raccogli il fungo intero</b>Estrailo con delicatezza senza tagliarlo: la base del gambo, con l'eventuale volva, è spesso decisiva per riconoscerlo. Puliscilo sommariamente sul posto.</li>
+   <li><b>Usa un cesto rigido e aerato</b>Il cesto di vimini disperde le spore e non fa fermentare i funghi. Molte regioni vietano i sacchetti di plastica.</li>
+   <li><b>Non mescolare specie dubbie</b>Se nel cesto finisce anche un solo frammento di un fungo mortale, il micologo può farti scartare l'intero raccolto.</li>
+   <li><b>Solo esemplari sani</b>Scarta funghi troppo giovani (non mostrano ancora i caratteri), vecchi, molli, ammuffiti, larvati o bagnati di gelo. Un fungo commestibile alterato può causare intossicazioni.</li>
+   <li><b>Cuoci sempre a fondo</b>Molti funghi commestibili sono tossici da crudi. Cuoci almeno 15–20 minuti, salvo le poche specie che la tradizione consuma crude e solo se l'identificazione è certa.</li>
+   <li><b>Mangiane con moderazione</b>I funghi sono poco digeribili. Evita di darli a bambini piccoli, in gravidanza, a persone anziane o con malattie del fegato e dei reni.</li>
+   <li><b>Attento a dove raccogli</b>I funghi accumulano metalli pesanti e inquinanti: evita i bordi di strade trafficate, le aree industriali, le discariche e i campi trattati.</li>
+   <li><b>Conserve senza rischi</b>Prima di mettere i funghi sott'olio, sbollentali in acqua e aceto: le conserve fatte in casa possono contenere la tossina botulinica.</li>
+   <li><b>Rispetta le leggi</b>La L. 352/1993 e le leggi regionali regolano il tesserino, i quantitativi (al massimo 3 kg al giorno a persona) e gli orari. La raccolta dell'ovolo buono chiuso è vietata. Dal 2002 un'ordinanza del Ministero della Salute vieta di raccogliere e vendere il <i>Tricholoma equestre</i>.</li>
+  </ol>
+  <div class="sos">
+   <h3>Malessere dopo aver mangiato funghi?</h3>
+   <ul>
+    <li>Chiama subito il <b>112</b> (o il 118) oppure vai al pronto soccorso. Non aspettare che i sintomi passino.</li>
+    <li>Anche chi ha mangiato gli stessi funghi deve farsi visitare, pure se sta bene.</li>
+    <li>Porta con te gli avanzi: funghi crudi, scarti della pulizia, piatto cotto. Servono al micologo per riconoscere la specie.</li>
+    <li>Il Centro Antiveleni di Milano Niguarda risponde 24 ore su 24: 02 66101029.</li>
+    <li>Non prendere rimedi fatti in casa. La sindrome falloidea migliora dopo 1-2 giorni e poi peggiora: anche se ti senti meglio, il fegato può essere in pericolo.</li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="view" id="v-fonti">
+  <h2 class="vh">Fonti e metodo</h2>
+  <p class="lead">Le schede riassumono la letteratura micologica di riferimento e le indicazioni degli Ispettorati micologici. I nomi scientifici seguono la nomenclatura attuale di Index Fungorum e MycoBank, con i sinonimi più noti. Le illustrazioni mostrano in modo schematico i caratteri utili al riconoscimento: per vedere le foto di ogni stadio usa i link a Wikimedia Commons in ogni scheda.</p>
+  <ul class="src">
+   <li><a href="https://www.indexfungorum.org">Index Fungorum</a> e <a href="https://www.mycobank.org">MycoBank</a>: nomenclatura e sinonimi.</li>
+   <li><a href="https://www.ambbresadola.it">AMB – Associazione Micologica Bresadola</a> e il suo <i>Atlante fotografico dei funghi d'Italia</i> (Papetti, Consiglio, Simonini).</li>
+   <li><a href="https://www.regione.piemonte.it/web/media/29625/download">Regione Piemonte: classificazione della commestibilità per gli Ispettorati micologici</a>.</li>
+   <li><a href="https://faolex.fao.org/docs/pdf/ita22525.pdf">Legge 23 agosto 1993, n. 352</a>: legge quadro sulla raccolta dei funghi epigei.</li>
+   <li><a href="https://it.vlex.com/vid/divieto-fungo-epigeo-tricholoma-equestre-20711861">Ordinanza del Ministero della Salute del 20 agosto 2002</a>: divieto per il <i>Tricholoma equestre</i>.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7599650">Rassegna scientifica sul potenziale tossico delle specie consumate tradizionalmente (Toxins, 2020)</a>.</li>
+  </ul>
+  <p class="note">L'atlante comprende le specie più importanti per chi raccoglie in Italia, tra cui tutte le principali specie mortali. Non è una flora completa: in Italia vivono diverse migliaia di specie di macromiceti.</p>
+ </section>
+</main>
+
+<script>
+{
+const ED={ott:"Ottimo commestibile",com:"Commestibile",con:"Commestibile con cautela",sco:"Sconsigliato",tox:"Tossico",vel:"Velenoso",mor:"Mortale"};
+const EDC={ott:"var(--e-ott)",com:"var(--e-com)",con:"var(--e-con)",sco:"var(--e-sco)",tox:"var(--e-tox)",vel:"var(--e-vel)",mor:"var(--e-mor)"};
+const TP={lam:"Lamellati",bol:"Boleti (tubuli e pori)",can:"Cantarelli e trombette",acu:"Idnoidi (ad aculei)",pol:"Lignicoli a mensola",cor:"Coralloidi e a cavolfiore",gas:"Vesce e sclerodermi",asc:"Ascomiceti (spugnole, tartufi)",gel:"Gelatinosi"};
+const IML={lam:"Lamelle",bol:"Tubuli e pori",can:"Imenio",acu:"Aculei",pol:"Imenio",cor:"Rami",gas:"Gleba",asc:"Struttura",gel:"Imenio"};
+const SEA={pri:"Primavera",est:"Estate",aut:"Autunno",inv:"Inverno"};
+const ASC=["Pezizales"];
+
+const SY={
+fal:{n:"Sindrome falloidea",g:"mor",lat:"Lunga: 6–24 ore (di solito 8–12)",tx:"Amatossine (α-amanitina) e fallotossine; resistono a cottura, essiccazione e congelamento.",si:"Vomito e diarrea violenti, poi un falso miglioramento di 1–2 giorni, quindi danno al fegato (epatite acuta) e ai reni. Può essere mortale o richiedere il trapianto di fegato."},
+ore:{n:"Sindrome orellanica",g:"mor",lat:"Molto lunga: da 2 a 17 giorni",tx:"Orellanina.",si:"Sete intensa, stanchezza, dolori lombari, poca urina; insufficienza renale acuta, spesso irreversibile (dialisi o trapianto). La latenza lunghissima fa sì che il legame con i funghi sfugga."},
+gir:{n:"Sindrome giromitrica",g:"mor",lat:"Lunga: 6–12 ore",tx:"Giromitrina, che nell'organismo diventa monometilidrazina; anche i vapori di cottura sono tossici.",si:"Disturbi gastrointestinali, poi danno al fegato, distruzione dei globuli rossi, convulsioni e coma nei casi gravi."},
+pax:{n:"Sindrome paxillica",g:"mor",lat:"Breve: 1–3 ore",tx:"Antigeni che scatenano una reazione immunitaria, spesso dopo consumi ripetuti.",si:"Distruzione immunitaria dei globuli rossi (emolisi), dolori, calo della pressione, insufficienza renale. Può essere mortale."},
+rab:{n:"Sindrome rabdomiolitica",g:"vel",lat:"Lunga: 24–72 ore",tx:"Sostanza non ancora identificata; colpisce dopo pasti abbondanti e ripetuti.",si:"Stanchezza e dolori muscolari, urine scure, CPK molto alta; nei casi gravi danni al cuore e ai reni, con decessi descritti."},
+pan:{n:"Sindrome panterinica",g:"vel",lat:"Breve: 30 minuti – 3 ore",tx:"Acido ibotenico e muscimolo.",si:"Confusione, agitazione, euforia o allucinazioni, alternate a sonnolenza profonda; nei casi gravi convulsioni e coma."},
+mus:{n:"Sindrome muscarinica",g:"vel",lat:"Breve: 15 minuti – 2 ore",tx:"Muscarina.",si:"Sudorazione abbondante, saliva e lacrime, pupille strette, rallentamento del cuore, calo della pressione, vomito e diarrea. In ospedale esiste un antidoto (atropina)."},
+gas:{n:"Sindrome gastrointestinale",g:"tox",lat:"Breve: 15 minuti – 4 ore",tx:"Sostanze diverse; in molte specie commestibili sono presenti tossine che la cottura distrugge.",si:"Nausea, vomito, diarrea e crampi. Di solito si risolve in 1–2 giorni, ma con alcune specie (Entoloma, Tricholoma pardinum, Omphalotus) può causare una disidratazione grave."},
+cop:{n:"Sindrome coprinica",g:"tox",lat:"Pochi minuti dopo aver bevuto alcol, fino a 3 giorni dopo il pasto",tx:"Coprina, che blocca lo smaltimento dell'alcol (effetto antabuse).",si:"Arrossamento del volto e del collo, palpitazioni, nausea, calo della pressione. Senza alcol il fungo non dà disturbi."},
+neu:{n:"Sindrome neurologica da spugnole",g:"tox",lat:"6–12 ore",tx:"Causa non chiarita; colpisce dopo pasti abbondanti, anche con funghi ben cotti.",si:"Tremori, vertigini, sbandamento e disturbi della vista, che passano in genere entro 1–2 giorni."}
+};
+
+/* d: parametri dell'illustrazione */
+const S=[
+{id:"amanita-phalloides",la:"Amanita phalloides",au:"(Vaill. ex Fr.) Link",it:["Tignosa verdognola","Amanita falloide"],fa:"Amanitaceae",or:"Agaricales",tp:"lam",ed:"mor",sy:["fal"],
+ca:"5–15 cm, da ovoidale a disteso; verde oliva o giallo-verdastro con fibrille radiali scure, raramente biancastro; margine liscio.",im:"Lamelle libere, fitte, bianche.",ga:"Bianco con zigrinature verdastre; anello membranoso bianco pendente; bulbo avvolto da una volva bianca a sacco.",cn:"Bianca; odore lieve, dolciastro di rosa appassita negli esemplari vecchi.",sp:"Bianca",
+ha:"Simbionte soprattutto di latifoglie (querce, castagno, faggio, nocciolo), più raro sotto conifere; boschi, parchi e giardini alberati, dalla pianura alla montagna.",se:"Da giugno a novembre",st:["est","aut"],
+co:"Russula verdi (Russula cyanoxantha, R. virescens), Tricholoma equestre, prataioli giovani (Agaricus campestris). Allo stadio di ovolo chiuso può sembrare una vescia (Lycoperdon perlatum).",
+pr:"È la prima causa di morte per funghi in Europa: un solo esemplare può uccidere un adulto. Le tossine non si distruggono cuocendo, essiccando o congelando. Controlla sempre la base del gambo di ogni fungo a lamelle bianche. Se pensi di averla mangiata vai subito in pronto soccorso, anche senza sintomi.",
+d:{s:"ag",cap:"#8e9a58",g:"#f6f5ee",st:"#eeede2",ring:1,volva:"sac",bulb:1,egg:1,R:54,H:80,w:15}},
+
+{id:"amanita-verna",la:"Amanita verna",au:"(Bull.) Lam.",it:["Tignosa primaverile","Amanita primaverile"],fa:"Amanitaceae",or:"Agaricales",tp:"lam",ed:"mor",sy:["fal"],
+ca:"4–10 cm, interamente bianco o crema al centro, liscio e sericeo.",im:"Lamelle libere, fitte, bianche.",ga:"Bianco e slanciato, anello membranoso bianco, volva bianca a sacco.",cn:"Bianca, senza odore particolare. Con la potassa (KOH) non ingiallisce, a differenza di Amanita virosa.",sp:"Bianca",
+ha:"Latifoglie termofile (querce, castagno) su terreni calcarei; più diffusa nel Centro-Sud.",se:"Da aprile a giugno, a volte in autunno",st:["pri","est"],
+co:"Prataioli (Agaricus campestris), che però hanno lamelle rosa o brune e niente volva; Calocybe gambosa, che esce nello stesso periodo.",
+pr:"Mortale come Amanita phalloides. Non raccogliere mai funghi bianchi a lamelle bianche senza aver controllato la base del gambo.",
+d:{s:"ag",cap:"#f3f1e8",g:"#f8f7f1",st:"#f2f0e8",ring:1,volva:"sac",bulb:1,egg:1,R:46,H:78,w:13}},
+
+{id:"amanita-virosa",la:"Amanita virosa",au:"Bertill.",it:["Tignosa bianca","Angelo distruttore"],fa:"Amanitaceae",or:"Agaricales",tp:"lam",ed:"mor",sy:["fal"],
+ca:"5–10 cm, conico-campanulato e spesso asimmetrico, bianco puro, un po' viscido con l'umidità.",im:"Lamelle libere, bianche.",ga:"Bianco e fioccoso, anello fragile spesso lacerato, volva a sacco.",cn:"Bianca; odore sgradevole negli esemplari vecchi. Con la potassa (KOH) diventa gialla.",sp:"Bianca",
+ha:"Boschi acidi di conifere e latifoglie (abete, faggio, betulla), soprattutto in montagna.",se:"Da luglio a ottobre",st:["est","aut"],
+co:"Prataioli bianchi (Agaricus), Leucoagaricus bianchi, giovani Macrolepiota procera.",
+pr:"Mortale. Il cappello conico e il gambo fioccoso la distinguono da Amanita verna, ma il pericolo è lo stesso.",
+d:{s:"ag",cap:"#f5f4ef",g:"#f8f7f2",st:"#f3f1ea",ring:1,volva:"sac",bulb:1,egg:1,cs:"cm",R:40,H:86,w:12}},
+
+{id:"amanita-muscaria",la:"Amanita muscaria",au:"(L.) Lam.",it:["Ovolo malefico","Agarico moscario"],fa:"Amanitaceae",or:"Agaricales",tp:"lam",ed:"vel",sy:["pan"],
+ca:"8–20 cm, rosso scarlatto o arancio, coperto di verruche bianche (resti del velo) che la pioggia può lavare via; margine striato.",im:"Lamelle libere, bianche.",ga:"Bianco, anello membranoso bianco; bulbo con residui della volva a cercini concentrici, non a sacco.",cn:"Bianca, gialla sotto la cuticola.",sp:"Bianca",
+ha:"Simbionte di betulle, abeti e pini, soprattutto in montagna.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Amanita caesarea, che però ha lamelle e gambo gialli e una volva bianca a sacco. Gli esemplari lavati dalla pioggia, senza verruche, sono i più ingannevoli.",
+pr:"Velenosa. Non esistono metodi sicuri per eliminarne le tossine. Il pericolo maggiore è scambiarla per l'ovolo buono.",
+d:{s:"ag",cap:"#d6311e",warts:"#fbf7ea",g:"#fbf8ef",st:"#f6f2e6",ring:1,volva:"rings",bulb:1,stri:1,ys:"gl",R:56,H:82,w:15}},
+
+{id:"amanita-pantherina",la:"Amanita pantherina",au:"(DC.) Krombh.",it:["Tignosa bruna","Agarico panterino"],fa:"Amanitaceae",or:"Agaricales",tp:"lam",ed:"vel",sy:["pan"],
+ca:"5–12 cm, bruno nocciola, coperto di piccole verruche bianche regolari; margine striato.",im:"Lamelle libere, bianche.",ga:"Bianco, anello liscio (non striato) posto in basso; bulbo con un orlo netto, come un calzino rimboccato, e cercini sopra.",cn:"Bianca, non cambia colore al taglio.",sp:"Bianca",
+ha:"Latifoglie e conifere, dalla pianura alla montagna.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Amanita rubescens, che però ha la carne che arrossa e l'anello striato; Amanita spissa.",
+pr:"Più tossica di Amanita muscaria: l'avvelenamento può essere grave. Diffida di ogni Amanita bruna con verruche bianche.",
+d:{s:"ag",cap:"#7b5a3c",warts:"#f6f2e8",g:"#faf7f0",st:"#f3efe6",ring:1,volva:"rings",bulb:1,stri:1,R:48,H:76,w:13}},
+
+{id:"amanita-caesarea",la:"Amanita caesarea",au:"(Scop.) Pers.",it:["Ovolo buono","Fungo reale","Cocco"],fa:"Amanitaceae",or:"Agaricales",tp:"lam",ed:"ott",sy:[],
+ca:"8–20 cm, nasce da un uovo bianco; arancio-rosso vivo, liscio, a volte con un lembo di velo bianco; margine striato.",im:"Lamelle libere, gialle.",ga:"Giallo, anello giallo ampio e pendente, volva bianca a sacco ampia e membranosa.",cn:"Bianca, gialla sotto la cuticola; odore e sapore gradevoli.",sp:"Bianca",
+ha:"Latifoglie termofile (querce, castagno) in zone calde e soleggiate.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Amanita muscaria (lamelle e gambo bianchi, verruche bianche). Da chiuso, l'ovolo si può confondere con gli ovoli di Amanita phalloides e Amanita muscaria.",
+pr:"La legge vieta di raccogliere l'ovolo chiuso: oltre a proteggere la specie, è lo stadio in cui lo scambio con le amanite mortali è più facile. Raccogli solo esemplari con il cappello già uscito, con lamelle e gambo gialli ben visibili.",
+cu:"Uno dei pochi funghi che la tradizione mangia crudi: a fettine sottili in insalata con olio, limone e scaglie di grana, solo se un micologo lo ha identificato. Ottimo anche alla griglia o in padella con poca cottura.",
+d:{s:"ag",cap:"#e85d1b",g:"#f2bf2c",st:"#f2ca44",ringc:"#f0c43a",ring:1,volva:"sac",bulb:1,egg:1,stri:1,R:56,H:80,w:16}},
+
+{id:"amanita-rubescens",la:"Amanita rubescens",au:"Pers.",it:["Tignosa vinata","Amanita rossastra"],fa:"Amanitaceae",or:"Agaricales",tp:"lam",ed:"con",sy:["gas"],
+ca:"5–15 cm, bruno-rosato o vinoso, con verruche grigio-rosate.",im:"Lamelle libere, bianche, con macchie rossastre.",ga:"Bianco-rosato, anello ampio e striato in alto; bulbo senza volva a sacco.",cn:"Bianca, arrossa lentamente al taglio e nelle gallerie delle larve.",sp:"Bianca",
+ha:"Comunissima sotto conifere e latifoglie.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Amanita pantherina (carne che non arrossa, anello liscio, bulbo con orlo netto): confusione pericolosa.",
+pr:"Tossica da cruda per la presenza di sostanze che distruggono i globuli rossi, eliminate dalla cottura. Da raccogliere solo da esperti.",
+cu:"Solo ben cotta, almeno 20 minuti. Eliminare la cuticola.",
+d:{s:"ag",cap:"#9a6a56",warts:"#dcc4ba",g:"#f6efe9",st:"#eadbd2",ring:1,bulb:1,R:52,H:74,w:15}},
+
+{id:"boletus-edulis",la:"Boletus edulis",au:"Bull.",it:["Porcino","Brisa","Ceppatello"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"ott",sy:[],
+ca:"8–25 cm, carnoso, bruno nocciola, liscio e appena viscido col bagnato; margine spesso più chiaro.",im:"Tubuli e pori bianchi, poi gialli e infine verde oliva; non cambiano colore al tocco.",ga:"Panciuto, biancastro o nocciola chiaro, con un reticolo bianco nella parte alta.",cn:"Bianca, soda, immutabile; odore e sapore gradevoli, di nocciola.",sp:"Bruno oliva",
+ha:"Simbionte di abete rosso, faggio, castagno, pino, betulla; dalla collina alla montagna.",se:"Da giugno a novembre",st:["est","aut"],
+co:"Tylopilus felleus (pori rosa, reticolo scuro, sapore amarissimo): non è tossico ma rovina il piatto. Boleti con pori rossi o carne che diventa blu.",
+pr:"Scarta gli esemplari vecchi, molli o pieni di larve: si alterano facilmente e possono causare intossicazioni. Nei vecchi elimina tubuli e pori, che si inzuppano.",
+cu:"Trifolato, alla griglia, fritto, nei risotti; si essicca benissimo. Gli esemplari giovani e sodi si mangiano anche crudi in insalata.",
+d:{s:"ag",pores:1,cap:"#8a5a33",g:"#ede4bf",st:"#e8dcc4",ret:"#fbf7ee",belly:1,ys:"gl",R:56,H:64,w:30}},
+
+{id:"boletus-aereus",la:"Boletus aereus",au:"Bull.",it:["Porcino nero","Moreccio","Bronzino"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"ott",sy:[],
+ca:"8–20 cm, bruno scuro quasi nero con riflessi bronzei, vellutato e asciutto.",im:"Tubuli e pori bianchi, poi giallo-verdi, immutabili.",ga:"Panciuto, bruno nocciola con un reticolo fine.",cn:"Bianca, molto soda, immutabile; profumo intenso.",sp:"Bruno oliva",
+ha:"Latifoglie termofile (querce, castagno, faggio) in zone calde.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Altri porcini; boleti scuri con pori che diventano blu.",
+pr:"Come tutti i porcini: solo esemplari sani e sodi.",
+cu:"Considerato da molti il porcino migliore: crudo in insalata, alla griglia, trifolato, essiccato.",
+d:{s:"ag",pores:1,cap:"#3d2a1f",g:"#efe7c4",st:"#8a6a4b",ret:"#5e4433",belly:1,ys:"gl",R:54,H:62,w:30}},
+
+{id:"boletus-reticulatus",la:"Boletus reticulatus",au:"Schaeff.",it:["Porcino estivo","Porcino d'estate"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"ott",sy:[],
+ca:"8–20 cm, nocciola chiaro, opaco, spesso screpolato col secco.",im:"Tubuli e pori bianchi, poi gialli e verde oliva.",ga:"Nocciola chiaro, con un reticolo ben marcato fino alla base.",cn:"Bianca, meno soda degli altri porcini, spesso visitata dalle larve.",sp:"Bruno oliva",
+ha:"Latifoglie (querce, faggio, castagno, carpino).",se:"Da maggio a settembre",st:["pri","est"],
+co:"Tylopilus felleus; altri porcini.",
+pr:"Le larve lo attaccano presto: controlla la carne tagliando il gambo.",
+cu:"Trifolato, essiccato, in sughi e risotti.",
+d:{s:"ag",pores:1,cap:"#a8845a",g:"#ebe1be",st:"#d2bc98",ret:"#f2ead8",retfull:1,belly:1,ys:"gl",R:56,H:66,w:28}},
+
+{id:"boletus-pinophilus",la:"Boletus pinophilus",au:"Pilát & Dermek",it:["Porcino rosso","Porcino dei pini"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"ott",sy:[],
+ca:"8–25 cm, bruno rossastro o vinoso, a volte granuloso.",im:"Tubuli e pori bianchi, poi gialli e verde oliva.",ga:"Massiccio, bruno-rossastro con reticolo rossiccio.",cn:"Bianca, soda, vinosa sotto la cuticola.",sp:"Bruno oliva",
+ha:"Conifere (pini, abeti) e talvolta latifoglie, in montagna.",se:"Da giugno a novembre",st:["est","aut"],
+co:"Altri porcini; boleti a pori rossi.",
+pr:"Come tutti i porcini: solo esemplari sani e sodi.",
+cu:"Come il porcino: trifolato, griglia, essiccato.",
+d:{s:"ag",pores:1,cap:"#7e3524",g:"#eee5c2",st:"#d8b598",ret:"#a8664a",belly:1,ys:"gl",R:56,H:62,w:30}},
+
+{id:"tylopilus-felleus",la:"Tylopilus felleus",au:"(Bull.) P. Karst.",it:["Porcino amaro","Boleto fiele"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"sco",sy:[],
+ca:"6–15 cm, bruno nocciola, asciutto.",im:"Tubuli e pori bianchi, poi rosa.",ga:"Bruno chiaro con un reticolo scuro a maglie larghe.",cn:"Bianca, sapore amarissimo.",sp:"Rosa",
+ha:"Conifere e latifoglie su terreni acidi.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Boletus edulis e Boletus reticulatus: si distingue per i pori rosa e il reticolo scuro.",
+pr:"Non è velenoso ma è così amaro che un solo esemplare rende immangiabile un intero piatto di porcini.",
+d:{s:"ag",pores:1,cap:"#9a7550",g:"#e8cfcc",yg:"#f1ebe6",st:"#d7c2a0",ret:"#5a4030",retfull:1,belly:1,ys:"gl",R:52,H:62,w:26}},
+
+{id:"rubroboletus-satanas",la:"Rubroboletus satanas",au:"(Lenz) Kuan Zhao & Zhu L. Yang",it:["Porcino malefico","Boleto satana"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"tox",sy:["gas"],
+ca:"10–30 cm, massiccio, biancastro o grigio pallido.",im:"Tubuli gialli, pori rossi; diventano blu al tocco.",ga:"Molto panciuto, giallo in alto e rosso in basso, con reticolo rosso.",cn:"Giallina, diventa leggermente blu al taglio; negli esemplari vecchi odore sgradevole.",sp:"Bruno oliva",
+ha:"Latifoglie termofile (querce, faggio) su terreni calcarei, in zone calde.",se:"Da giugno a settembre",st:["est"],
+co:"Porcini, che però hanno pori bianchi o gialli e mai rossi.",
+pr:"Causa una sindrome gastrointestinale violenta. Diffida dei boleti con pori rossi.",
+d:{s:"ag",pores:1,cap:"#d8d5cb",g:"#c8261d",yg:"#d6532a",st:"#e1a03b",ret:"#c83122",retfull:1,belly:1,ys:"gl",R:60,H:58,w:38}},
+
+{id:"neoboletus-luridiformis",la:"Neoboletus luridiformis",au:"(Rostk.) Gelardi, Simonini & Vizzini",it:["Boleto dal piede rosso","Boletus erythropus"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"con",sy:["gas"],
+ca:"6–20 cm, bruno scuro, vellutato.",im:"Tubuli gialli e pori rossi; diventano subito blu scuro al tocco.",ga:"Giallo, fittamente punteggiato di rosso, senza reticolo.",cn:"Gialla, diventa istantaneamente blu intenso al taglio.",sp:"Bruno oliva",
+ha:"Conifere e latifoglie su terreni acidi.",se:"Da maggio a novembre",st:["pri","est","aut"],
+co:"Rubroboletus satanas e altri boleti a pori rossi tossici, come Suillellus luridus: l'identificazione richiede un esperto.",
+pr:"Tossico da crudo o poco cotto. Il viraggio al blu della carne non indica tossicità, ma tra i boleti a pori rossi ci sono specie velenose.",
+cu:"Solo dopo identificazione certa e cottura prolungata (almeno 20 minuti); la carne diventa gialla in cottura.",
+d:{s:"ag",pores:1,cap:"#5b3a22",g:"#c22a17",st:"#e0a82c",dots:"#b52314",belly:1,ys:"gl",R:54,H:64,w:26}},
+
+{id:"suillus-luteus",la:"Suillus luteus",au:"(L.) Roussel",it:["Pinarolo","Boleto giallo"],fa:"Suillaceae",or:"Boletales",tp:"bol",ed:"com",sy:[],
+ca:"5–12 cm, bruno cioccolato, coperto da una cuticola molto viscida.",im:"Tubuli e pori piccoli, gialli.",ga:"Giallastro, granuloso sopra l'anello; anello membranoso biancastro con riflessi violacei.",cn:"Gialla, tenera, immutabile.",sp:"Bruno ocra",
+ha:"Sotto pini (silvestre, nero), anche in rimboschimenti e parchi.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Altri Suillus, tutti commestibili ma di qualità diversa.",
+pr:"La cuticola viscida può avere effetto lassativo: va tolta. Mangiane in quantità moderate.",
+cu:"Togli la cuticola e, negli esemplari grandi, i tubuli. Buono in umido, in sughi, sott'olio dopo la sbollentatura.",
+d:{s:"ag",pores:1,cap:"#6a3e1f",g:"#e9cc4a",st:"#efe1b4",ring:1,ringc:"#c8b6d0",ys:"gl",R:48,H:52,w:16}},
+
+{id:"leccinum-scabrum",la:"Leccinum scabrum",au:"(Bull.) Gray",it:["Porcinello","Porcino di betulla"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"con",sy:["gas"],
+ca:"5–15 cm, bruno grigiastro, liscio.",im:"Tubuli e pori bianco-grigi.",ga:"Slanciato, biancastro, coperto di squamette nere (scabrosità).",cn:"Bianca, molle, scurisce appena al taglio.",sp:"Bruna",
+ha:"Esclusivamente sotto betulle.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Altri Leccinum, commestibili con le stesse precauzioni.",
+pr:"Poco cotto può dare disturbi gastrointestinali. Scarta i gambi fibrosi degli esemplari adulti.",
+cu:"Solo ben cotto, almeno 20 minuti; diventa scuro in cottura. Buono in umido e misto con altri funghi.",
+d:{s:"ag",pores:1,cap:"#8a6a4a",g:"#ede7dc",st:"#efeae2",dots:"#2b2522",ys:"gl",R:46,H:84,w:17}},
+
+{id:"cantharellus-cibarius",la:"Cantharellus cibarius",au:"Fr.",it:["Gallinaccio","Finferlo","Galletto"],fa:"Cantharellaceae",or:"Cantharellales",tp:"can",ed:"ott",sy:[],
+ca:"2–10 cm, giallo tuorlo, prima convesso poi a imbuto con il margine ondulato.",im:"False lamelle (pliche) spesse, biforcate, che scendono lungo il gambo, dello stesso colore del cappello.",ga:"Pieno, sodo, giallo, che si allarga verso il cappello.",cn:"Bianco-giallina, soda, fibrosa; odore di albicocca.",sp:"Crema",
+ha:"Conifere e latifoglie, spesso nel muschio e su terreni acidi.",se:"Da giugno a novembre",st:["est","aut"],
+co:"Hygrophoropsis aurantiaca (falso gallinaccio, con lamelle vere fitte e arancio); Omphalotus olearius, cespitoso alla base di ulivi e querce, con lamelle vere.",
+pr:"Controlla che sotto il cappello ci siano pliche e non lamelle sottili e fitte. Molte regioni vietano la raccolta di esemplari sotto i 2 cm.",
+cu:"Non lavarlo: puliscilo con un pennello. Cuocilo a lungo e a fuoco lento perché è fibroso. Si congela meglio già cotto; essiccato diventa duro.",
+d:{s:"fu",cap:"#f2b42c",g:"#f0ae28",R:42,H:46}},
+
+{id:"omphalotus-olearius",la:"Omphalotus olearius",au:"(DC.) Singer",it:["Fungo dell'olivo","Fungo dell'ulivo"],fa:"Omphalotaceae",or:"Agaricales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"5–12 cm, arancio-rossastro brillante, a imbuto, con il margine involuto.",im:"Lamelle vere, fitte, arancioni, che scendono sul gambo; al buio emettono una debole luce.",ga:"Arancio, spesso eccentrico, unito ad altri alla base.",cn:"Giallo-arancio, fibrosa.",sp:"Crema",
+ha:"Cespitoso su ceppaie e radici di ulivo, quercia, castagno, nelle zone mediterranee.",se:"Da luglio a dicembre",st:["est","aut","inv"],
+co:"Cantharellus cibarius, che però cresce sul terreno, isolato, e ha pliche e non lamelle.",
+pr:"Causa una sindrome gastrointestinale violenta, con vomito ripetuto.",
+d:{s:"ag",cap:"#e3641c",g:"#ec8a2a",st:"#e5772a",cs:"dp",dec:1,cesp:1,wood:1,R:34,H:46,w:11}},
+
+{id:"craterellus-cornucopioides",la:"Craterellus cornucopioides",au:"(L.) Pers.",it:["Trombetta dei morti","Trombetta nera"],fa:"Cantharellaceae",or:"Cantharellales",tp:"can",ed:"ott",sy:[],
+ca:"Fungo a forma di trombetta cava, alto 5–12 cm; interno grigio-nero, margine ondulato.",im:"Faccia esterna liscia o appena rugosa, grigio cenere.",ga:"Non distinto: il cappello si restringe in un tubo cavo fino alla base.",cn:"Sottile, elastica, grigia; profumo intenso, soprattutto da secco.",sp:"Bianca",
+ha:"Latifoglie (faggio, castagno, querce), spesso in gruppi numerosi tra le foglie.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Le parenti Craterellus lutescens e Craterellus tubaeformis, anch'esse commestibili; nessuna confusione pericolosa nota in Italia.",
+pr:"Aprila per pulire l'interno da terra e insetti.",
+cu:"Ottima essiccata e ridotta in polvere per insaporire sughi e risotti; buona in padella con aglio e prezzemolo.",
+d:{s:"fu",cap:"#3a3438",g:"#6a6468",hole:1,R:26,H:72}},
+
+{id:"macrolepiota-procera",la:"Macrolepiota procera",au:"(Scop.) Singer",it:["Mazza di tamburo","Bubbola maggiore"],fa:"Agaricaceae",or:"Agaricales",tp:"lam",ed:"ott",sy:[],
+ca:"10–30 cm; da giovane chiuso e ovale (come una mazza di tamburo), poi disteso, con un umbone bruno e squame brune su fondo biancastro.",im:"Lamelle libere, fitte, bianche.",ga:"Alto fino a 40 cm, cavo e fibroso, con una zebratura bruna a pelle di serpente; anello doppio che scorre lungo il gambo; bulbo alla base.",cn:"Bianca, immutabile; odore gradevole di nocciola.",sp:"Bianca",
+ha:"Radure, prati ai margini dei boschi, boschi luminosi.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Le piccole Lepiota mortali come Lepiota brunneoincarnata; Chlorophyllum rhacodes, con carne che arrossa, sconsigliato.",
+pr:"Raccogli solo esemplari con il cappello più grande di 10 cm: sotto quella misura il rischio di scambio con le Lepiota mortali è alto.",
+cu:"Si mangia solo il cappello: il gambo è fibroso. Ottimo impanato e fritto come una cotoletta, oppure alla griglia. Sempre cotto.",
+d:{s:"ag",cap:"#e8dcc6",scales:"#6b4a33",cs:"um",ys:"ov",yH:.85,g:"#fbf8f0",st:"#efe6d6",snake:"#8a6a50",ring:1,bulb:1,R:66,H:112,w:12}},
+
+{id:"lepiota-brunneoincarnata",la:"Lepiota brunneoincarnata",au:"Chodat & C. Martín",it:["Lepiota bruno-incarnata"],fa:"Agaricaceae",or:"Agaricales",tp:"lam",ed:"mor",sy:["fal"],
+ca:"2–5 cm, con squame bruno-vinose disposte in cerchi concentrici su fondo rosato; centro più scuro.",im:"Lamelle libere, bianche.",ga:"Bianco-rosato, con bande di squamette bruno-rosate sotto una zona anulare poco evidente.",cn:"Bianca o rosata; odore fruttato.",sp:"Bianca",
+ha:"Prati, giardini, parchi, margini dei boschi, spesso in zone calde.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Giovani Macrolepiota procera; Marasmius oreades nei prati.",
+pr:"Contiene le stesse tossine di Amanita phalloides. Tutte le piccole lepiote con il cappello sotto i 10 cm vanno considerate potenzialmente mortali.",
+d:{s:"ag",cap:"#efd7cb",scales:"#7a3e3a",g:"#fbf7f0",st:"#efe0d8",snake:"#8a4a44",R:30,H:42,w:8}},
+
+{id:"agaricus-campestris",la:"Agaricus campestris",au:"L.",it:["Prataiolo","Pratarolo"],fa:"Agaricaceae",or:"Agaricales",tp:"lam",ed:"com",sy:[],
+ca:"4–10 cm, bianco, sericeo o con piccole squame.",im:"Lamelle libere, rosa vivo da giovani, poi bruno cioccolato; mai bianche negli adulti.",ga:"Bianco, corto, con un anello semplice e fugace; nessuna volva.",cn:"Bianca, appena rosata al taglio; odore gradevole.",sp:"Bruno cioccolato",
+ha:"Prati concimati e pascoli, spesso a gruppi o in cerchio.",se:"Da giugno a novembre",st:["est","aut"],
+co:"Amanite bianche mortali (Amanita verna, Amanita virosa): hanno lamelle sempre bianche e la volva alla base. Agaricus xanthodermus: ingiallisce graffiandolo e ha odore di inchiostro.",
+pr:"Controlla sempre il colore delle lamelle e la base del gambo. Evita i prati vicino a strade o trattati con pesticidi.",
+cu:"Ottimo trifolato, in frittate, sui crostini.",
+d:{s:"ag",cap:"#f5f1ea",g:"#c99183",yg:"#eab7ae",st:"#f3efe8",ring:1,R:46,H:42,w:16,grass:1}},
+
+{id:"agaricus-xanthodermus",la:"Agaricus xanthodermus",au:"Genev.",it:["Prataiolo ingiallente","Prataiolo velenoso"],fa:"Agaricaceae",or:"Agaricales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"5–15 cm, bianco, da giovane quasi squadrato; graffiato diventa subito giallo cromo.",im:"Lamelle libere, rosa pallido poi bruno scure.",ga:"Bianco, anello ampio e doppio; la base, tagliata, diventa giallo intenso.",cn:"Bianca, gialla alla base del gambo; odore sgradevole di inchiostro o fenolo, più forte in cottura.",sp:"Bruno cioccolato",
+ha:"Giardini, parchi, siepi, boschi di latifoglie.",se:"Da giugno a novembre",st:["est","aut"],
+co:"Agaricus campestris e altri prataioli commestibili.",
+pr:"Causa disturbi gastrointestinali. Graffia sempre la base del gambo dei prataioli: se ingiallisce subito, scartalo.",
+d:{s:"ag",cap:"#f3f0e8",g:"#c4958d",yg:"#e4c4bd",st:"#f3efe8",stain:"#f0cf32",ring:1,bulb:1,R:48,H:56,w:16}},
+
+{id:"pleurotus-ostreatus",la:"Pleurotus ostreatus",au:"(Jacq.) P. Kumm.",it:["Orecchione","Gelone","Fungo ostrica"],fa:"Pleurotaceae",or:"Agaricales",tp:"pol",ed:"com",sy:[],
+ca:"5–15 cm, a conchiglia o a ventaglio, grigio, bruno o bluastro, in gruppi sovrapposti.",im:"Lamelle bianche che scendono sul gambo.",ga:"Corto, laterale, a volte assente.",cn:"Bianca, tenera; odore gradevole.",sp:"Bianca o lilla pallido",
+ha:"Su tronchi e ceppi di latifoglie (pioppo, faggio, salice); si coltiva comunemente.",se:"Da ottobre a febbraio, anche dopo le gelate",st:["aut","inv"],
+co:"Altri funghi a mensola; nessuna confusione mortale nota.",
+pr:"Scarta gli esemplari vecchi e coriacei.",
+cu:"Alla griglia, impanato e fritto, in padella. Sempre cotto.",
+d:{s:"sh",cap:"#6f7477",g:"#f1efe9"}},
+
+{id:"pleurotus-eryngii",la:"Pleurotus eryngii",au:"(DC.) Quél.",it:["Cardoncello","Fungo di ferla"],fa:"Pleurotaceae",or:"Agaricales",tp:"lam",ed:"ott",sy:[],
+ca:"3–12 cm, bruno nocciola, convesso poi depresso.",im:"Lamelle bianco-crema che scendono lungo il gambo.",ga:"Sodo, bianco, spesso eccentrico.",cn:"Bianca, soda, profumata.",sp:"Bianca",
+ha:"Pascoli e incolti, sulle radici della calcatreppola (Eryngium campestre); soprattutto in Puglia, Basilicata, Sardegna e Sicilia.",se:"Primavera e autunno",st:["pri","aut"],
+co:"Poche confusioni nel suo ambiente tipico.",
+pr:"Raccogli solo nell'ambiente tipico, legato alla calcatreppola.",
+cu:"Alla griglia, al forno con patate, in padella. Sempre cotto.",
+d:{s:"ag",cap:"#8a6d50",g:"#efe6d6",st:"#efe8de",cs:"dp",dec:1,R:44,H:40,w:18,grass:1}},
+
+{id:"armillaria-mellea",la:"Armillaria mellea",au:"(Vahl) P. Kumm.",it:["Chiodino","Famigliola buona","Fungo di ceppo"],fa:"Physalacriaceae",or:"Agaricales",tp:"lam",ed:"con",sy:["gas"],
+ca:"3–10 cm, giallo miele, con squamette scure al centro.",im:"Lamelle biancastre, poi macchiate di bruno.",ga:"Lungo, fibroso, unito ad altri alla base; anello membranoso bianco-giallastro.",cn:"Bianca; sapore un po' amarognolo da crudo.",sp:"Bianca",
+ha:"In grandi cespi su ceppaie, radici e tronchi di latifoglie e conifere, di cui è parassita.",se:"Da settembre a novembre",st:["aut"],
+co:"Hypholoma fasciculare (lamelle verdastre, sapore amarissimo); Galerina marginata, mortale; Gymnopilus junonius. Altri chiodini: Armillaria ostoyae e Desarmillaria tabescens, senza anello.",
+pr:"Tossico crudo o poco cotto. Raccogli solo esemplari giovani e scarta i gambi.",
+cu:"Prima sbollentalo per almeno 15 minuti e butta via l'acqua, poi cucinalo. Ottimo in umido, con la polenta, sott'olio.",
+d:{s:"ag",cap:"#c99a45",scales:"#5a4026",g:"#efe5cf",st:"#d8b47a",ring:1,ringc:"#f1e4a8",cesp:1,wood:1,R:34,H:70,w:9}},
+
+{id:"hypholoma-fasciculare",la:"Hypholoma fasciculare",au:"(Huds.) P. Kumm.",it:["Falso chiodino","Ifoloma fascicolato"],fa:"Strophariaceae",or:"Agaricales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"2–7 cm, giallo zolfo con il centro arancio.",im:"Lamelle giallo-verdastre, poi nero-violacee.",ga:"Giallo, sottile, con una cortina fugace (nessun anello membranoso).",cn:"Gialla, amarissima.",sp:"Bruno violacea",
+ha:"In cespi fitti su ceppaie di latifoglie e conifere.",se:"Tutto l'anno, soprattutto in autunno",st:["pri","est","aut","inv"],
+co:"Armillaria mellea, Desarmillaria tabescens (chiodini) e Cyclocybe aegerita (pioppino).",
+pr:"Causa disturbi gastrointestinali, a volte gravi. Le lamelle verdi e il sapore amaro sono i segnali da riconoscere.",
+d:{s:"ag",cap:"#e2c234",g:"#8f9c3e",yg:"#d9d46a",st:"#e8cf5a",cesp:1,wood:1,R:26,H:56,w:7}},
+
+{id:"galerina-marginata",la:"Galerina marginata",au:"(Batsch) Kühner",it:["Galerina marginata"],fa:"Hymenogastraceae",or:"Agaricales",tp:"lam",ed:"mor",sy:["fal"],
+ca:"2–5 cm, bruno ocra, più chiaro col secco.",im:"Lamelle ocra, poi bruno ruggine.",ga:"Bruno, con un anello membranoso fragile; sotto l'anello fibrille argentee.",cn:"Bruna, odore di farina.",sp:"Bruno ruggine",
+ha:"In gruppi o piccoli cespi su legno morto di conifere e latifoglie.",se:"Da giugno a dicembre",st:["est","aut","inv"],
+co:"Kuehneromyces mutabilis (famigliola mutevole, con squamette sotto l'anello) e Armillaria mellea.",
+pr:"Contiene le stesse tossine di Amanita phalloides. Non raccogliere piccoli funghi bruni su legno se non sei un esperto.",
+d:{s:"ag",cap:"#b8752f",g:"#a8692c",st:"#b98a5a",ring:1,ringc:"#7a4a22",cesp:1,wood:1,R:22,H:46,w:6}},
+
+{id:"russula-cyanoxantha",la:"Russula cyanoxantha",au:"(Schaeff.) Fr.",it:["Colombina maggiore","Russula carbonaia"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"5–15 cm, di colore variabile: viola, verde, grigio-bluastro, spesso mescolati.",im:"Lamelle bianche, flessibili e untuose al tatto: non si spezzano come nelle altre russule.",ga:"Bianco, sodo, senza anello né volva.",cn:"Bianca, soda, sapore dolce.",sp:"Bianca",
+ha:"Latifoglie (faggio, querce, castagno).",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Amanita phalloides, soprattutto negli esemplari verdi: controlla la base del gambo (volva) e l'assenza di anello.",
+pr:"Prima di raccogliere qualsiasi russula verde, estrai il gambo intero e controlla che non ci siano volva e anello.",
+cu:"Ottima alla griglia e in padella.",
+d:{s:"ag",cap:"#6f5b8a",g:"#f7f4ee",st:"#f6f3ee",cs:"dp",R:50,H:50,w:20}},
+
+{id:"russula-emetica",la:"Russula emetica",au:"(Schaeff.) Pers.",it:["Colombina rossa","Russula emetica"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"3–10 cm, rosso vivo, lucido; la cuticola si stacca facilmente.",im:"Lamelle bianche, fragili.",ga:"Bianco, fragile.",cn:"Bianca, sapore molto acre e bruciante.",sp:"Bianca",
+ha:"Boschi umidi di conifere, torbiere e sfagni.",se:"Da luglio a ottobre",st:["est","aut"],
+co:"Russule rosse commestibili.",
+pr:"Causa vomito e diarrea. Le russule rosse sono difficili da distinguere: lasciale agli esperti.",
+d:{s:"ag",cap:"#d8202e",g:"#f8f6f0",st:"#f7f4ef",cs:"dp",R:40,H:50,w:14}},
+
+{id:"lactarius-deliciosus",la:"Lactarius deliciosus",au:"(L.) Gray",it:["Sanguinello","Lapacendro buono","Fungo del pino"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"4–12 cm, arancio con zone concentriche più scure, depresso al centro; macchie verdi col tempo.",im:"Lamelle arancioni, fitte.",ga:"Corto, arancio, con fossette più scure.",cn:"Al taglio esce un lattice arancio carota.",sp:"Crema",
+ha:"Sotto pini.",se:"Da settembre a novembre",st:["aut"],
+co:"Lactarius torminosus (lattice bianco, margine peloso).",
+pr:"Dopo averlo mangiato le urine possono diventare arancio-rossastre: è innocuo.",
+cu:"Tradizionale alla griglia e sott'olio. Spesso le larve lo attaccano: controlla la carne.",
+d:{s:"ag",cap:"#e08a3e",zones:"#c2621f",g:"#e38a3a",st:"#e49a56",cs:"dp",R:46,H:40,w:18}},
+
+{id:"lactarius-torminosus",la:"Lactarius torminosus",au:"(Schaeff.) Pers.",it:["Lattario villoso","Peveraccio delle coliche"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"4–12 cm, rosa salmone con zone concentriche; margine arrotolato e coperto di lunghi peli.",im:"Lamelle rosa pallido, fitte.",ga:"Rosato, cavo.",cn:"Al taglio esce un lattice bianco, acre e bruciante.",sp:"Crema",
+ha:"Sotto betulle.",se:"Da luglio a ottobre",st:["est","aut"],
+co:"Lactarius deliciosus, che ha però lattice arancio e margine non peloso.",
+pr:"Causa disturbi gastrointestinali.",
+d:{s:"ag",cap:"#e8a596",zones:"#d47c6c",fringe:1,g:"#f2e1d6",st:"#ecc6b8",cs:"dp",R:44,H:38,w:16}},
+
+{id:"morchella-esculenta",la:"Morchella esculenta",au:"(L.) Pers.",it:["Spugnola gialla","Spugnola rotonda"],fa:"Morchellaceae",or:"Pezizales",tp:"asc",ed:"con",sy:["gas","neu"],
+ca:"Testa (mitra) di 5–15 cm, ovale, giallo-ocra, con alveoli irregolari come un nido d'ape.",im:"Gli alveoli portano le spore; la testa è cava e unita direttamente al gambo.",ga:"Bianco-crema, cavo, granuloso.",cn:"Sottile, elastica, cerosa; internamente un'unica cavità continua.",sp:"Crema",
+ha:"Boschi lungo i fiumi, sotto frassini e olmi, frutteti abbandonati, terreni bruciati.",se:"Da marzo a maggio",st:["pri"],
+co:"Gyromitra esculenta e Gyromitra gigas (testa a cervello, interno diviso in camere); Verpa bohemica (testa staccata dal gambo). Altre spugnole commestibili: Morchella elata e Morchella semilibera.",
+pr:"Tossica cruda o poco cotta. Anche ben cotta, in grandi quantità, può dare disturbi neurologici passeggeri. Tagliala sempre a metà: deve avere un'unica cavità.",
+cu:"Lavala bene (terra e insetti negli alveoli), cuocila almeno 20 minuti. Ottima ripiena, con la panna, essiccata. Mangiane quantità moderate.",
+d:{s:"mo",cap:"#d2a65e",st:"#f1e8d4"}},
+
+{id:"gyromitra-esculenta",la:"Gyromitra esculenta",au:"(Pers.) Fr.",it:["Falsa spugnola","Giromitra"],fa:"Discinaceae",or:"Pezizales",tp:"asc",ed:"mor",sy:["gir"],
+ca:"Testa di 4–10 cm, bruno-rossastra, lobata e ripiegata come un cervello.",im:"Superficie della testa, con pieghe irregolari.",ga:"Biancastro, corto, solcato.",cn:"Fragile; interno diviso in camere irregolari.",sp:"Bianca",
+ha:"Conifere (soprattutto pini) su terreni sabbiosi, in montagna.",se:"Da marzo a maggio",st:["pri"],
+co:"Spugnole (Morchella esculenta), che hanno alveoli regolari e un'unica cavità.",
+pr:"Può essere mortale. Nessun trattamento (bollitura, essiccazione) la rende sicura; anche respirare i vapori di cottura è pericoloso.",
+d:{s:"gy",cap:"#7a3322",st:"#e9e0d6"}},
+
+{id:"clitocybe-nebularis",la:"Clitocybe nebularis",au:"(Batsch) P. Kumm.",it:["Ordinale","Grigione","Fungo delle nebbie"],fa:"Tricholomataceae",or:"Agaricales",tp:"lam",ed:"sco",sy:["gas"],
+ca:"6–20 cm, grigio-brunastro, coperto da una pruina chiara.",im:"Lamelle crema, fitte, che scendono un poco sul gambo.",ga:"Robusto, ingrossato alla base.",cn:"Bianca; odore forte e aromatico.",sp:"Crema",
+ha:"Boschi di latifoglie e conifere, spesso in grandi cerchi.",se:"Da ottobre a dicembre",st:["aut","inv"],
+co:"Entoloma sinuatum, velenoso.",
+pr:"Un tempo consumato, oggi gli Ispettorati lo sconsigliano: in molte persone causa disturbi gastrointestinali anche dopo la cottura.",
+d:{s:"ag",cap:"#9a958a",g:"#ece4cc",st:"#e9e3d6",dec:1,club:1,cs:"fl",R:56,H:58,w:22}},
+
+{id:"clitocybe-rivulosa",la:"Clitocybe rivulosa",au:"(Pers.) P. Kumm.",it:["Clitocibe dei prati","Clitocibe bianca"],fa:"Tricholomataceae",or:"Agaricales",tp:"lam",ed:"vel",sy:["mus"],
+ca:"2–5 cm, biancastro con una pruina che si screpola, depresso al centro.",im:"Lamelle bianche o crema, fitte, che scendono sul gambo.",ga:"Bianco, sottile.",cn:"Bianca, odore di farina.",sp:"Bianca",
+ha:"Prati, giardini, bordi delle strade, spesso in cerchio.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Marasmius oreades (gambesecche), che cresce negli stessi prati e negli stessi cerchi.",
+pr:"Contiene muscarina. Quando raccogli i gambesecche controlla un esemplare alla volta.",
+d:{s:"ag",cap:"#ede9e0",g:"#efe9de",st:"#ece6dc",cs:"dp",dec:1,R:26,H:30,w:7,grass:1}},
+
+{id:"inocybe-erubescens",la:"Inocybe erubescens",au:"A. Blytt",it:["Inocibe di Patouillard","Inocybe patouillardii"],fa:"Inocybaceae",or:"Agaricales",tp:"lam",ed:"vel",sy:["mus"],
+ca:"3–9 cm, conico poi disteso con un umbone; bianco-avorio e fibroso, si macchia di rosso vinoso.",im:"Lamelle rosate, poi grigio-olivastre e brune.",ga:"Bianco, si macchia di rosso.",cn:"Bianca, arrossa; odore fruttato.",sp:"Bruna",
+ha:"Latifoglie (faggio, tiglio) su terreni calcarei, parchi.",se:"Da maggio a luglio",st:["pri","est"],
+co:"Calocybe gambosa (prugnolo), che esce nello stesso periodo e ha lamelle bianche e odore di farina.",
+pr:"Una delle Inocybe più velenose: ad alte dosi l'avvelenamento può essere mortale.",
+d:{s:"ag",cap:"#efe1d4",stains:"#c8665a",g:"#a68a66",yg:"#e7c9bf",st:"#f1e7dc",cs:"cn",R:32,H:52,w:9}},
+
+{id:"cortinarius-orellanus",la:"Cortinarius orellanus",au:"Fr.",it:["Cortinario orellano"],fa:"Cortinariaceae",or:"Agaricales",tp:"lam",ed:"mor",sy:["ore"],
+ca:"3–8 cm, arancio-fulvo, fibroso e asciutto, con un umbone ottuso.",im:"Lamelle spaziate, arancio-ruggine.",ga:"Giallo-fulvo; da giovane una cortina gialla, come una ragnatela, unisce il cappello al gambo.",cn:"Giallina; odore di rapa.",sp:"Bruno ruggine",
+ha:"Latifoglie termofile (querce, castagno) su terreni acidi.",se:"Da agosto a ottobre",st:["est","aut"],
+co:"Funghi arancio a lamelle; è stato scambiato per Cantharellus cibarius e per specie del genere Laccaria.",
+pr:"Distrugge i reni. I sintomi compaiono anche dopo due settimane, quando il danno è già fatto.",
+d:{s:"ag",cap:"#c46a2a",g:"#b85a22",st:"#d39a52",cort:"#e3c24a",cs:"um",R:32,H:56,w:10}},
+
+{id:"cortinarius-rubellus",la:"Cortinarius rubellus",au:"Cooke",it:["Cortinario bellissimo","Cortinarius speciosissimus"],fa:"Cortinariaceae",or:"Agaricales",tp:"lam",ed:"mor",sy:["ore"],
+ca:"3–8 cm, conico con un umbone appuntito, bruno-arancio.",im:"Lamelle spaziate, bruno-arancio, poi ruggine.",ga:"Bruno-arancio, con bande gialle residue del velo.",cn:"Arancio-bruna; odore di rapa.",sp:"Bruno ruggine",
+ha:"Conifere (abete rosso) in zone muschiose e acide di montagna.",se:"Da agosto a ottobre",st:["est","aut"],
+co:"Funghi bruno-arancio dei boschi di montagna.",
+pr:"Mortale come Cortinarius orellanus: danno renale con latenza lunghissima.",
+d:{s:"ag",cap:"#9e4e2a",g:"#8a4a25",st:"#b8763e",bands:"#e2c24a",cort:"#e2c24a",cs:"cn",R:28,H:70,w:9}},
+
+{id:"entoloma-sinuatum",la:"Entoloma sinuatum",au:"(Bull.) P. Kumm.",it:["Entoloma livido","Entoloma lividum"],fa:"Entolomataceae",or:"Agaricales",tp:"lam",ed:"vel",sy:["gas"],
+ca:"8–20 cm, grigio avorio o grigio-ocraceo, liscio e lucente; margine involuto.",im:"Lamelle giallastre da giovani, poi rosa salmone.",ga:"Bianco, robusto, pieno.",cn:"Bianca; odore di farina rancida.",sp:"Rosa",
+ha:"Latifoglie (querce, faggio, castagno) su terreni calcarei.",se:"Da agosto a ottobre",st:["est","aut"],
+co:"Clitocybe nebularis, Calocybe gambosa e diversi Tricholoma.",
+pr:"Causa una sindrome gastrointestinale grave, con vomito e diarrea che possono richiedere il ricovero.",
+d:{s:"ag",cap:"#d8d2c2",g:"#d9a690",yg:"#e8d08a",st:"#f2eee6",cs:"fl",R:58,H:58,w:22}},
+
+{id:"calocybe-gambosa",la:"Calocybe gambosa",au:"(Fr.) Donk",it:["Prugnolo","Fungo di San Giorgio","Spinarolo"],fa:"Lyophyllaceae",or:"Agaricales",tp:"lam",ed:"ott",sy:[],
+ca:"5–12 cm, bianco-crema, carnoso, con il margine arrotolato verso il basso.",im:"Lamelle bianche, molto fitte e sottili.",ga:"Tozzo, bianco, pieno.",cn:"Bianca, soda; forte odore di farina fresca.",sp:"Bianca",
+ha:"Prati e margini dei boschi, sotto prugnolo selvatico, biancospino e altre rosacee, spesso in cerchio.",se:"Da aprile a giugno",st:["pri"],
+co:"Inocybe erubescens, Entoloma sinuatum, Entoloma saundersii (sotto rosacee) e Amanita verna, tutti presenti negli stessi mesi.",
+pr:"È il fungo di primavera più ricercato e il più scambiato. Molte regioni limitano la quantità raccoglibile.",
+cu:"Trifolato, in frittate, nei risotti, sott'olio.",
+d:{s:"ag",cap:"#efe6d2",g:"#f6f1e4",st:"#f1eadb",R:48,H:40,w:22,grass:1}},
+
+{id:"tricholoma-equestre",la:"Tricholoma equestre",au:"(L.) P. Kumm.",it:["Agarico equestre","Tricoloma equestre"],fa:"Tricholomataceae",or:"Agaricales",tp:"lam",ed:"vel",sy:["rab"],
+ca:"5–12 cm, giallo-verdastro con il centro più bruno e squamuloso, viscido col bagnato.",im:"Lamelle giallo zolfo.",ga:"Giallo.",cn:"Bianca o giallina; odore di farina.",sp:"Bianca",
+ha:"Pinete su terreni sabbiosi, anche litoranee.",se:"Da ottobre a dicembre",st:["aut","inv"],
+co:"Altri Tricholoma gialli; Amanita phalloides nelle forme giallastre.",
+pr:"Un tempo apprezzato, dal 2001 è stato collegato a casi di distruzione dei muscoli, alcuni mortali, dopo pasti abbondanti e ripetuti. In Italia un'ordinanza del Ministero della Salute del 2002 ne vieta raccolta, vendita e conservazione. Alcuni studi successivi mettono in dubbio la tossicità, ma il divieto resta in vigore.",
+d:{s:"ag",cap:"#c6b23a",scales:"#7a6a30",g:"#e9d43a",st:"#e5cf4a",R:46,H:44,w:16}},
+
+{id:"tricholoma-pardinum",la:"Tricholoma pardinum",au:"(Pers.) Quél.",it:["Tricoloma tigrino"],fa:"Tricholomataceae",or:"Agaricales",tp:"lam",ed:"vel",sy:["gas"],
+ca:"6–15 cm, grigio chiaro, coperto di squame grigio scure disposte in cerchi.",im:"Lamelle bianco-crema con riflessi verdastri, a volte con goccioline.",ga:"Bianco, robusto.",cn:"Bianca, soda; odore di farina.",sp:"Bianca",
+ha:"Faggete e abetaie su terreni calcarei, in montagna.",se:"Da agosto a ottobre",st:["est","aut"],
+co:"Tricholoma terreum (moretta), molto più piccolo e fragile.",
+pr:"Causa una sindrome gastrointestinale grave, con forte disidratazione.",
+d:{s:"ag",cap:"#a7a29a",scales:"#4b4641",g:"#efe9da",st:"#ece6da",R:56,H:54,w:22}},
+
+{id:"coprinus-comatus",la:"Coprinus comatus",au:"(O.F. Müll.) Pers.",it:["Coprino chiomato","Agarico chiomato"],fa:"Agaricaceae",or:"Agaricales",tp:"lam",ed:"com",sy:[],
+ca:"Alto 5–15 cm, cilindrico, bianco, coperto di squame lanose; apice bruno.",im:"Lamelle bianche, poi rosa e infine nere: dal margine si sciolgono in un liquido nero come inchiostro.",ga:"Bianco, alto, cavo, con un anello mobile.",cn:"Bianca, tenera.",sp:"Nera",
+ha:"Prati, bordi delle strade, terreni smossi, giardini.",se:"Dalla primavera all'autunno",st:["pri","est","aut"],
+co:"Coprinopsis atramentaria, tossica insieme all'alcol.",
+pr:"Solo esemplari giovani con lamelle completamente bianche, da cucinare entro poche ore. Evita i bordi delle strade, dove accumula metalli pesanti.",
+cu:"Delicato in padella, in frittata o nelle zuppe.",
+d:{s:"ag",cap:"#f5f2ea",scales:"#cbb595",g:"#2a2422",yg:"#f6f4ef",st:"#f6f3ee",ring:1,ink:1,cs:"cyl",ys:"cyl",R:26,H:92,w:11,grass:1}},
+
+{id:"coprinopsis-atramentaria",la:"Coprinopsis atramentaria",au:"(Bull.) Redhead, Vilgalys & Moncalvo",it:["Coprino dell'inchiostro","Coprino atramentario"],fa:"Psathyrellaceae",or:"Agaricales",tp:"lam",ed:"tox",sy:["cop"],
+ca:"3–7 cm, ovale poi campanulato, grigio con solchi radiali.",im:"Lamelle bianche, poi nere e deliquescenti.",ga:"Bianco, cavo, con un residuo di anello alla base.",cn:"Bianca, sottile.",sp:"Nera",
+ha:"In cespi su legno sepolto, ceppi, giardini.",se:"Dalla primavera all'autunno",st:["pri","est","aut"],
+co:"Coprinus comatus.",
+pr:"Insieme all'alcol, bevuto prima o fino a tre giorni dopo il pasto, provoca la sindrome coprinica.",
+d:{s:"ag",cap:"#a59d94",g:"#2a2422",yg:"#efece6",st:"#efebe4",ink:1,cs:"cm",ys:"cyl",cesp:1,R:26,H:60,w:9}},
+
+{id:"hydnum-repandum",la:"Hydnum repandum",au:"L.",it:["Steccherino dorato","Dentino"],fa:"Hydnaceae",or:"Cantharellales",tp:"acu",ed:"com",sy:[],
+ca:"4–15 cm, irregolare, crema o arancio pallido.",im:"Sotto il cappello non ci sono lamelle ma tanti aculei fragili, bianco-crema.",ga:"Corto, biancastro, spesso eccentrico.",cn:"Bianca, soda; negli esemplari vecchi un po' amarognola.",sp:"Bianca",
+ha:"Conifere e latifoglie.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Nessuna confusione pericolosa: in Italia non ci sono funghi tossici con aculei di questo aspetto.",
+pr:"Negli esemplari grandi togli gli aculei, che si staccano facilmente.",
+cu:"Buono in padella e in umido; sbollentalo se è amarognolo.",
+d:{s:"ag",spines:1,cap:"#e5b67a",g:"#f2dcb4",st:"#efe0c6",R:46,H:38,w:20}},
+
+{id:"fistulina-hepatica",la:"Fistulina hepatica",au:"(Schaeff.) With.",it:["Lingua di bue","Fegato di bue"],fa:"Fistulinaceae",or:"Agaricales",tp:"pol",ed:"com",sy:[],
+ca:"10–25 cm, a mensola o a lingua, rosso sangue, gelatinoso in superficie.",im:"Tubuli separati tra loro, pori crema che arrossano al tocco.",ga:"Corto, laterale.",cn:"Rossa, venata come carne cruda; succo rossastro; sapore acidulo.",sp:"Rosa",
+ha:"Su castagno e quercia, vivi o ceppaie.",se:"Da luglio a ottobre",st:["est","aut"],
+co:"Nessuna confusione pericolosa.",
+pr:"Scegli esemplari giovani e teneri.",
+cu:"A fette, in padella o impanato; l'acidità si attenua cuocendolo.",
+d:{s:"sh",cap:"#9a1f1f",g:"#f0dcc4",tongue:1}},
+
+{id:"laetiporus-sulphureus",la:"Laetiporus sulphureus",au:"(Bull.) Murrill",it:["Poliporo sulfureo","Pollo dei boschi"],fa:"Laetiporaceae",or:"Polyporales",tp:"pol",ed:"con",sy:["gas"],
+ca:"Mensole di 10–40 cm sovrapposte, arancio con margine giallo zolfo, carnose da giovani.",im:"Pori piccolissimi, giallo zolfo.",ga:"Assente.",cn:"Bianco-giallina, succosa da giovane, poi gessosa.",sp:"Bianca",
+ha:"Su tronchi di latifoglie (quercia, salice, ciliegio, castagno).",se:"Da maggio ad agosto",st:["pri","est"],
+co:"Altri polipori a mensola.",
+pr:"Solo esemplari giovani e teneri, sempre ben cotti. Alcune persone hanno disturbi gastrointestinali. Evita quelli che crescono su tasso, eucalipto e conifere.",
+cu:"Il margine tenero, impanato e fritto, ricorda la carne di pollo.",
+d:{s:"sh",cap:"#f19a1c",g:"#f4e04a",many:1}},
+
+{id:"lycoperdon-perlatum",la:"Lycoperdon perlatum",au:"Pers.",it:["Vescia gemmata","Vescia perlata"],fa:"Lycoperdaceae",or:"Agaricales",tp:"gas",ed:"com",sy:[],
+ca:"Corpo fruttifero a forma di pera, alto 3–8 cm, bianco, coperto di aculei conici che si staccano e lasciano un reticolo.",im:"Interno (gleba) bianco e sodo da giovane, poi giallo-olivastro e polveroso; a maturità le spore escono da un foro in cima.",ga:"Base sterile ristretta come un gambo.",cn:"Bianca e compatta solo negli esemplari giovani.",sp:"Bruno oliva",
+ha:"Boschi di conifere e latifoglie, prati.",se:"Da giugno a novembre",st:["est","aut"],
+co:"Ovoli chiusi di Amanita phalloides e Amanita muscaria; Scleroderma citrinum, tossico.",
+pr:"Tagliala sempre a metà dall'alto in basso: l'interno deve essere bianco e uniforme. Se vedi il profilo di un fungo (cappello e lamelle) è un ovolo di Amanita; se è scuro e marmorizzato è uno Scleroderma.",
+cu:"Solo da giovane: a fette impanate e fritte, in frittata.",
+d:{s:"pu",cap:"#f2ede2"}},
+
+{id:"scleroderma-citrinum",la:"Scleroderma citrinum",au:"Pers.",it:["Falso tartufo","Scleroderma"],fa:"Sclerodermataceae",or:"Boletales",tp:"gas",ed:"tox",sy:["gas"],
+ca:"Corpo globoso di 3–10 cm, con una scorza spessa giallo-ocra divisa in squame verrucose.",im:"Interno (gleba) presto nero-violaceo, marmorizzato di bianco.",ga:"Assente; base con filamenti radicali.",cn:"Soda; odore metallico.",sp:"Bruno nera",
+ha:"Boschi su terreni acidi e sabbiosi.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Tartufi e vesce; è stato usato per contraffare il tartufo.",
+pr:"Causa disturbi gastrointestinali anche in piccole quantità.",
+d:{s:"pu",cap:"#c9a659",scl:1}},
+
+{id:"tuber-magnatum",la:"Tuber magnatum",au:"Pico",it:["Tartufo bianco","Tartufo bianco d'Alba"],fa:"Tuberaceae",or:"Pezizales",tp:"asc",ed:"ott",sy:[],
+ca:"Corpo sotterraneo di 2–12 cm, irregolare e bitorzoluto; scorza liscia, giallo-ocra.",im:"Polpa (gleba) nocciola-rosata con sottili venature bianche.",ga:"Assente.",cn:"Profumo intensissimo e caratteristico.",sp:"Spore giallo-brune in aschi",
+ha:"Sotto terra, in simbiosi con querce, pioppi, salici e tigli, su terreni calcareo-marnosi umidi.",se:"Da settembre a dicembre",st:["aut","inv"],
+co:"Tuber borchii (bianchetto), di minor pregio.",
+pr:"La raccolta è regolata dalla legge sui tartufi (L. 752/1985) e dalle leggi regionali: servono tesserino, cane addestrato e vanghetto, solo nei periodi consentiti.",
+cu:"Solo crudo, a lamelle sottili su piatti caldi: tajarin al burro, uova, risotto. La cottura ne disperde il profumo.",
+d:{s:"tu",cap:"#cfb27a",gl:"#c9a88a"}},
+
+{id:"tuber-melanosporum",la:"Tuber melanosporum",au:"Vittad.",it:["Tartufo nero pregiato","Tartufo di Norcia"],fa:"Tuberaceae",or:"Pezizales",tp:"asc",ed:"ott",sy:[],
+ca:"Corpo sotterraneo di 2–10 cm, globoso; scorza nera coperta di piccole verruche piramidali.",im:"Polpa (gleba) nero-violacea con sottili venature bianche.",ga:"Assente.",cn:"Profumo intenso e aromatico.",sp:"Spore brune in aschi",
+ha:"Sotto terra, in simbiosi con querce, carpino nero e nocciolo, su terreni calcarei.",se:"Da dicembre a marzo",st:["inv","pri"],
+co:"Tuber brumale e Tuber aestivum (scorzone), di minor pregio.",
+pr:"Raccolta regolata dalla L. 752/1985 e dalle leggi regionali.",
+cu:"Grattugiato su pasta, uova, carne; sopporta una breve cottura, ottimo nelle salse.",
+d:{s:"tu",cap:"#26201e",gl:"#3b2a32",warts:1}},
+
+{id:"sparassis-crispa",la:"Sparassis crispa",au:"(Wulfen) Fr.",it:["Sparassi crespa","Fungo cavolfiore"],fa:"Sparassidaceae",or:"Polyporales",tp:"cor",ed:"com",sy:[],
+ca:"Massa globosa di 10–40 cm formata da lamine arricciate, crema o giallo pallido.",im:"Le spore si formano sulla superficie delle lamine.",ga:"Base corta e radicante.",cn:"Elastica, bianca; profumo gradevole.",sp:"Crema",
+ha:"Alla base di pini, sulle radici.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Nessuna confusione pericolosa.",
+pr:"Scegli esemplari freschi e chiari.",
+cu:"Lavalo con cura (aghi e terra tra le lamine). Ottimo in umido e in brodo.",
+d:{s:"sp",cap:"#eadcb0"}},
+
+{id:"hygrophorus-marzuolus",la:"Hygrophorus marzuolus",au:"(Fr.) Bres.",it:["Dormiente","Marzuolo","Fungo di marzo"],fa:"Hygrophoraceae",or:"Agaricales",tp:"lam",ed:"ott",sy:[],
+ca:"4–12 cm, carnoso, grigio-nerastro, da giovane quasi bianco.",im:"Lamelle spesse e spaziate, bianco-grigie.",ga:"Tozzo, bianco-grigio.",cn:"Bianca, soda; sapore delicato.",sp:"Bianca",
+ha:"Semi-sepolto sotto aghi e muschio, a volte sotto la neve; abete bianco, abete rosso, faggio, in montagna.",se:"Da febbraio a maggio",st:["inv","pri"],
+co:"Poche confusioni nel suo periodo di crescita.",
+pr:"Cresce nascosto: raccoglilo senza smuovere troppo il terreno.",
+cu:"Trifolato, nei risotti, con la polenta.",
+d:{s:"ag",cap:"#4a4a4c",g:"#e6e3de",yg:"#f0eeea",st:"#eae7e2",R:46,H:36,w:20}},
+
+{id:"paxillus-involutus",la:"Paxillus involutus",au:"(Batsch) Fr.",it:["Paxillo involuto"],fa:"Paxillaceae",or:"Boletales",tp:"lam",ed:"mor",sy:["pax","gas"],
+ca:"5–15 cm, bruno oliva, depresso al centro, con il margine fortemente arrotolato e scanalato.",im:"Lamelle giallo-brunastre che scendono sul gambo; si staccano facilmente dalla carne e si macchiano di bruno al tocco.",ga:"Corto, bruno.",cn:"Giallastra, diventa bruna al taglio.",sp:"Bruno ocra",
+ha:"Betulle, conifere e latifoglie su terreni acidi.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Lattari e altri funghi bruni a lamelle che scendono sul gambo.",
+pr:"Tossico da crudo e, anche cotto, può scatenare dopo pasti ripetuti una reazione immunitaria mortale. Un tempo considerato commestibile in alcuni paesi.",
+d:{s:"ag",cap:"#8b6a42",g:"#c9a65a",st:"#a88a5a",cs:"dp",dec:1,R:50,H:40,w:16}},
+
+{id:"ramaria-formosa",la:"Ramaria formosa",au:"(Pers.) Quél.",it:["Ditola rosata","Manina"],fa:"Gomphaceae",or:"Gomphales",tp:"cor",ed:"tox",sy:["gas"],
+ca:"Corpo coralloide alto 8–20 cm, molto ramificato, rosa-salmone con le punte gialle.",im:"Le spore si formano sulla superficie dei rami.",ga:"Base biancastra, massiccia.",cn:"Bianca, amarognola.",sp:"Ocra",
+ha:"Latifoglie, soprattutto faggio.",se:"Da agosto a ottobre",st:["est","aut"],
+co:"Ramarie commestibili come Ramaria botrytis e Ramaria flava, difficili da distinguere senza microscopio.",
+pr:"Ha forte effetto lassativo. Le ramarie in genere sono sconsigliate a chi non è un esperto.",
+d:{s:"co",cap:"#e8a08e",tip:"#f0d050"}},
+
+{id:"lepista-nuda",la:"Lepista nuda",au:"(Bull.) Cooke",it:["Agarico violetto","Piede blu"],fa:"Tricholomataceae",or:"Agaricales",tp:"lam",ed:"con",sy:["gas"],
+ca:"5–15 cm, violetto o lilla, poi brunastro, liscio.",im:"Lamelle lilla, fitte, che si staccano facilmente.",ga:"Violetto, fibroso, ingrossato alla base.",cn:"Lilla, tenera; odore fruttato.",sp:"Rosa pallido",
+ha:"Lettiere di boschi, giardini, mucchi di compost.",se:"Da ottobre a dicembre, anche d'inverno",st:["aut","inv"],
+co:"Cortinarius violacei, con cortina e sporata ruggine.",
+pr:"Tossico crudo. Controlla che non ci sia una cortina a ragnatela tra cappello e gambo.",
+cu:"Solo ben cotto: in padella, in umido, sott'olio dopo la sbollentatura.",
+d:{s:"ag",cap:"#8a6a9a",g:"#b49ac6",st:"#a88cbc",club:1,cs:"fl",R:46,H:44,w:16}},
+
+{id:"marasmius-oreades",la:"Marasmius oreades",au:"(Bolton) Fr.",it:["Gambesecche","Fungo dei prati","Marasmio"],fa:"Marasmiaceae",or:"Agaricales",tp:"lam",ed:"com",sy:[],
+ca:"2–5 cm, camoscio-ocra, con un umbone, più chiaro col secco.",im:"Lamelle spaziate, crema.",ga:"Sottile, tenace: si torce senza rompersi.",cn:"Sottile; odore di mandorla amara.",sp:"Bianca",
+ha:"Prati e pascoli, in cerchi (cerchi delle streghe).",se:"Da maggio a novembre",st:["pri","est","aut"],
+co:"Clitocybe rivulosa, velenosa, negli stessi prati; piccole Lepiota mortali.",
+pr:"Controlla ogni esemplare: le Clitocybe bianche crescono spesso negli stessi cerchi.",
+cu:"Si usano solo i cappelli: ottimi nei sughi e nelle zuppe, si essiccano benissimo.",
+d:{s:"ag",cap:"#d8b98c",g:"#f0e2c6",st:"#e6d2b2",cs:"um",cesp:1,R:24,H:54,w:5,grass:1}},
+
+{id:"desarmillaria-tabescens",la:"Desarmillaria tabescens",au:"(Scop.) R.A. Koch & Aime",it:["Chiodino senza anello","Famigliola senza anello","Armillaria tabescens"],fa:"Physalacriaceae",or:"Agaricales",tp:"lam",ed:"con",sy:["gas"],
+ca:"3–8 cm, bruno miele o ocra, con piccole squame più scure al centro.",im:"Lamelle biancastre, poi rosate o brunastre, che scendono un poco sul gambo.",ga:"Lungo, fibroso, unito ad altri alla base in grandi cespi; senza anello.",cn:"Bianca; sapore un po' amarognolo da crudo.",sp:"Bianca",
+ha:"In cespi alla base di querce e altre latifoglie, su radici e ceppaie; più frequente nelle zone calde.",se:"Da luglio a ottobre",st:["est","aut"],
+co:"Hypholoma fasciculare (lamelle verdastre, sapore amaro); Galerina marginata; Omphalotus olearius, arancio e con lamelle fitte.",
+pr:"Stesse precauzioni del chiodino: tossico crudo o poco cotto. Raccogli solo cappelli giovani e scarta i gambi.",
+cu:"Sbollentalo per almeno 15 minuti buttando l'acqua, poi cucinalo come Armillaria mellea.",
+d:{s:"ag",cap:"#b8874a",scales:"#5a4026",g:"#efe3d2",st:"#d2ad7a",cesp:1,wood:1,R:32,H:68,w:8}},
+
+{id:"armillaria-ostoyae",la:"Armillaria ostoyae",au:"(Romagn.) Herink",it:["Chiodino scuro","Chiodino delle conifere"],fa:"Physalacriaceae",or:"Agaricales",tp:"lam",ed:"con",sy:["gas"],
+ca:"4–10 cm, bruno rossiccio, coperto di squamette bruno scure fino al margine.",im:"Lamelle biancastre, poi macchiate di bruno.",ga:"Fibroso, bruno verso la base, con un anello biancastro bordato di bruno.",cn:"Bianca; sapore amarognolo da crudo.",sp:"Bianca",
+ha:"In cespi su ceppaie e radici soprattutto di conifere (abete, pino), in montagna.",se:"Da settembre a novembre",st:["aut"],
+co:"Armillaria mellea e gli altri chiodini; Galerina marginata; Hypholoma fasciculare.",
+pr:"Tossico crudo o poco cotto. Usa solo i cappelli giovani.",
+cu:"Prima sbollentatura di almeno 15 minuti buttando l'acqua, poi cottura come gli altri chiodini.",
+d:{s:"ag",cap:"#8a6440",scales:"#3e2c1c",g:"#efe5d4",st:"#b8936a",ring:1,ringc:"#efe6d6",cesp:1,wood:1,R:34,H:66,w:9}},
+
+{id:"kuehneromyces-mutabilis",la:"Kuehneromyces mutabilis",au:"(Schaeff.) Singer & A.H. Sm.",it:["Famigliola mutevole","Pholiota mutabilis"],fa:"Strophariaceae",or:"Agaricales",tp:"lam",ed:"con",sy:[],
+ca:"2–6 cm, bruno cannella; asciugando schiarisce dal centro e diventa bicolore, chiaro al centro e scuro al bordo.",im:"Lamelle chiare, poi bruno cannella.",ga:"Sottile; sopra l'anello chiaro e liscio, sotto bruno e coperto di squamette rialzate.",cn:"Sottile, biancastra; odore gradevole.",sp:"Bruno ocra",
+ha:"In cespi su ceppi e legno morto di latifoglie (faggio, betulla, ontano).",se:"Dalla primavera all'autunno",st:["pri","est","aut"],
+co:"Galerina marginata, mortale, che cresce sugli stessi ceppi e ha il gambo con fibrille argentee invece di squamette.",
+pr:"Commestibile, ma la confusione con Galerina marginata è frequente e pericolosa: solo dopo il controllo di un micologo.",
+cu:"Solo i cappelli, in zuppe, sughi e in padella. Sempre cotto.",
+d:{s:"ag",cap:"#b9813c",g:"#b08a5c",yg:"#e6d6bc",st:"#c49a68",scales:"#6a4426",ring:1,ringc:"#a9824e",cs:"um",cesp:1,wood:1,R:24,H:46,w:6}},
+
+{id:"cyclocybe-aegerita",la:"Cyclocybe aegerita",au:"(V. Brig.) Vizzini",it:["Pioppino","Piopparello","Agrocybe aegerita"],fa:"Tubariaceae",or:"Agaricales",tp:"lam",ed:"ott",sy:[],
+ca:"3–10 cm, bruno scuro da giovane, poi nocciola chiaro, spesso screpolato al centro.",im:"Lamelle fitte, biancastre, poi bruno tabacco.",ga:"Biancastro, fibroso, con un anello membranoso che si colora di bruno con le spore.",cn:"Bianca, soda nel cappello; odore gradevole di farina o di vino.",sp:"Bruno tabacco",
+ha:"In cespi su tronchi e ceppaie di pioppo, salice, sambuco e altre latifoglie, anche in città; si coltiva comunemente.",se:"Da marzo a novembre",st:["pri","est","aut"],
+co:"Hypholoma fasciculare (lamelle verdastre, amaro), Galerina marginata e altri funghi bruni cespitosi su legno.",
+pr:"Raccogli esemplari giovani e sodi. Controlla che il cespo cresca davvero su pioppo o salice e che le lamelle non siano verdastre.",
+cu:"Ottimo trifolato, nei sughi e con la pasta; scarta i gambi fibrosi o usali per il brodo. Sempre cotto.",
+d:{s:"ag",cap:"#a07a52",g:"#7a5a3e",yg:"#ddcdb6",st:"#ece3d6",ring:1,ringc:"#d9cbb6",cesp:1,wood:1,R:32,H:60,w:9}},
+
+{id:"russula-virescens",la:"Russula virescens",au:"(Schaeff.) Fr.",it:["Verdone","Colombina verde"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"ott",sy:[],
+ca:"5–15 cm, verde chiaro o verde-grigio; la cuticola si rompe in piccole placche (areole) su fondo biancastro.",im:"Lamelle bianche o crema, fragili.",ga:"Bianco, sodo, senza anello né volva.",cn:"Bianca, soda; sapore dolce di nocciola.",sp:"Bianca",
+ha:"Latifoglie (querce, faggio, castagno), in boschi luminosi.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Amanita phalloides, con cappello verde liscio, anello e volva: controlla sempre la base del gambo.",
+pr:"Estrai il fungo intero: senza anello e senza volva. Ogni russula verde va controllata con attenzione.",
+cu:"Tra le russule migliori: alla griglia, in padella, in insalata dopo cottura.",
+d:{s:"ag",cap:"#8faa6a",scales:"#e8ecdc",g:"#f7f4ea",st:"#f6f3ee",cs:"dp",R:50,H:48,w:20}},
+
+{id:"russula-vesca",la:"Russula vesca",au:"Fr.",it:["Colombina rosa","Russola edule"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"5–10 cm, rosa vinoso o carne; la cuticola si ritira dal margine e lascia scoperta la carne bianca (come denti).",im:"Lamelle bianche, fitte.",ga:"Bianco, sodo, spesso appuntito alla base.",cn:"Bianca, soda; sapore dolce.",sp:"Bianca",
+ha:"Latifoglie e conifere, spesso sotto querce e faggi.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Altre russule rosse o rosate, alcune acri e tossiche come Russula emetica.",
+pr:"Le russule rosse si somigliano molto: raccoglile solo se le distingui con sicurezza.",
+cu:"Buona in padella e alla griglia.",
+d:{s:"ag",cap:"#b9787c",g:"#f8f5ee",st:"#f6f3ee",cs:"dp",R:44,H:46,w:17}},
+
+{id:"russula-aurea",la:"Russula aurea",au:"Pers.",it:["Colombina dorata","Russula aurata"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"5–10 cm, rosso-arancio con zone giallo oro.",im:"Lamelle crema con il filo giallo.",ga:"Bianco con sfumature gialle.",cn:"Bianca, gialla sotto la cuticola; sapore dolce.",sp:"Ocra",
+ha:"Latifoglie e conifere, su terreni calcarei.",se:"Da giugno a settembre",st:["est"],
+co:"Russule rosse acri come Russula emetica.",
+pr:"Il filo giallo delle lamelle e il gambo con riflessi gialli sono i caratteri da cercare.",
+cu:"Buona in padella e alla griglia.",
+d:{s:"ag",cap:"#e2672a",g:"#f1dd8a",st:"#f4eccc",cs:"dp",R:44,H:46,w:17}},
+
+{id:"russula-foetens",la:"Russula foetens",au:"(Pers.) Pers.",it:["Colombina fetida","Russula fetida"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"6–15 cm, ocra-bruno, viscido, con il margine scanalato da solchi radiali.",im:"Lamelle crema, macchiate di bruno, spesso con goccioline.",ga:"Biancastro, cavo, fragile.",cn:"Fragile; odore sgradevole e rancido, sapore molto acre.",sp:"Crema",
+ha:"Latifoglie e conifere.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Altre russule ocra, alcune commestibili.",
+pr:"Causa disturbi gastrointestinali. L'odore sgradevole e il margine scanalato aiutano a riconoscerla.",
+d:{s:"ag",cap:"#b78a4a",g:"#efe5cc",st:"#efe9dc",stri:1,cs:"cv",R:52,H:46,w:20}},
+
+{id:"butyriboletus-regius",la:"Butyriboletus regius",au:"(Krombh.) D. Arora & J.L. Frank",it:["Porcino reale","Boleto reale","Boletus regius"],fa:"Boletaceae",or:"Boletales",tp:"bol",ed:"ott",sy:[],
+ca:"6–20 cm, carnoso, rosa o rosso lampone, vellutato, che sbiadisce con l'età.",im:"Tubuli e pori giallo vivo, poi verde-oliva; al tocco non cambiano colore o diventano appena bluastri.",ga:"Panciuto, giallo limone, con un fine reticolo giallo nella parte alta; base a volte rosata.",cn:"Gialla, soda; diventa appena azzurrina sopra i tubuli; odore e sapore gradevoli.",sp:"Bruno oliva",
+ha:"Latifoglie termofile (querce, castagno, faggio) su terreni calcarei, in zone calde; specie rara in molte zone.",se:"Da giugno a settembre",st:["est"],
+co:"Rubroboletus satanas e altri boleti a pori rossi, che però hanno i pori rossi; Butyriboletus pseudoregius, con cappello più chiaro e carne che diventa più blu; Boletus pinophilus, con pori bianchi da giovane e gambo non giallo.",
+pr:"Controlla che i pori siano gialli e non rossi. Essendo raro, raccogline pochi esemplari e lascia i giovani.",
+cu:"Pregiato come i porcini: trifolato, alla griglia, nei risotti. Sempre cotto.",
+d:{s:"ag",pores:1,cap:"#d8566a",g:"#f0d43a",yg:"#f2e27a",st:"#f1d84a",ret:"#d9b41e",belly:1,ys:"gl",R:54,H:60,w:30}},
+
+{id:"craterellus-lutescens",la:"Craterellus lutescens",au:"(Fr.) Fr.",it:["Trombetta gialla","Finferla gialla","Gallinaccio gialla"],fa:"Cantharellaceae",or:"Cantharellales",tp:"can",ed:"com",sy:[],
+ca:"2–6 cm, a imbuto forato al centro, bruno-arancio con il margine ondulato.",im:"Faccia esterna quasi liscia o con pieghe basse, giallo-arancio o rosa-arancio.",ga:"Cavo, giallo-arancio vivo.",cn:"Sottile, elastica; profumo fruttato intenso.",sp:"Bianca o crema",
+ha:"Conifere in zone umide e muschiose, spesso tra gli sfagni, in montagna; in gruppi numerosi.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Craterellus tubaeformis (gambo più spento, pieghe grigiastre); nessuna confusione pericolosa nota.",
+pr:"Raccogli solo esemplari freschi; pulisci l'interno cavo dai detriti.",
+cu:"Ottima in padella, nei sughi e con la carne; si essicca bene.",
+d:{s:"fu",cap:"#b06a32",g:"#f0a23a",hole:1,R:24,H:58}},
+
+{id:"craterellus-tubaeformis",la:"Craterellus tubaeformis",au:"(Fr.) Quél.",it:["Finferla","Gallinaccio a tromba","Trombetta d'autunno"],fa:"Cantharellaceae",or:"Cantharellales",tp:"can",ed:"com",sy:[],
+ca:"2–6 cm, a imbuto forato al centro, bruno scuro o bruno-grigio, margine ondulato.",im:"Pliche spaziate e ramificate che scendono lungo il gambo, grigio-giallastre o grigio-lilla.",ga:"Cavo, giallo-bruno o giallo-arancio spento.",cn:"Sottile, elastica; odore gradevole.",sp:"Bianca o crema",
+ha:"Conifere e talvolta latifoglie, su terreni acidi e muschiosi; in gruppi numerosi.",se:"Da settembre a dicembre",st:["aut","inv"],
+co:"Craterellus lutescens; da lontano piccoli funghi bruni a lamelle vere, che però non hanno pliche.",
+pr:"Controlla che sotto il cappello ci siano pliche e non lamelle vere.",
+cu:"In padella, nelle zuppe e nei risotti; ottima essiccata.",
+d:{s:"fu",cap:"#6a5240",g:"#b39a6a",hole:1,R:26,H:56}},
+
+{id:"morchella-elata",la:"Morchella elata",au:"Fr.",it:["Spugnola nera","Spugnola conica","Morchella conica"],fa:"Morchellaceae",or:"Pezizales",tp:"asc",ed:"con",sy:["gas","neu"],
+ca:"Testa (mitra) di 4–10 cm, conica e appuntita, bruno-oliva o bruno scuro; alveoli allungati in file verticali, separati da coste longitudinali che diventano quasi nere.",im:"Gli alveoli portano le spore; la testa è cava e unita al gambo con un piccolo solco (vallecola) alla base.",ga:"Bianco-crema, cavo, granuloso, spesso ingrossato alla base.",cn:"Sottile, elastica; internamente un'unica cavità continua.",sp:"Crema",
+ha:"Boschi di conifere di montagna, radure, terreni bruciati l'anno prima; alcune specie del gruppo crescono anche in giardini e su cumuli di corteccia o truciolato.",se:"Da marzo a giugno, più tardi in quota",st:["pri","est"],
+co:"Gyromitra esculenta e Gyromitra gigas (testa a cervello, interno a camere); Verpa bohemica (testa staccata dal gambo).",
+pr:"È un gruppo di specie molto simili (Morchella importuna, Morchella eximia e altre). Valgono le precauzioni della spugnola gialla: tossica cruda o poco cotta, mai in grandi quantità. Tagliala sempre a metà: un'unica cavità dalla punta alla base.",
+cu:"Lavala bene, cuocila almeno 20 minuti. Ottima ripiena, con la panna, essiccata.",
+d:{s:"mo",cap:"#4e4434",ribs:"#2a241c",st:"#efe6d4",cone:1,hw:21,hh:72}},
+
+{id:"morchella-semilibera",la:"Morchella semilibera",au:"DC.",it:["Spugnola semilibera","Mitrofora"],fa:"Morchellaceae",or:"Pezizales",tp:"asc",ed:"con",sy:["gas","neu"],
+ca:"Testa piccola, 2–4 cm, conica, bruno-oliva con alveoli allungati e coste scure; la metà inferiore è libera e scende come una gonna intorno al gambo.",im:"Alveoli sulla testa; la testa è unita al gambo solo a metà altezza.",ga:"Lungo fino a 3 volte la testa, bianco-crema, cavo, granuloso e fragile.",cn:"Sottile e fragile; internamente un'unica cavità che prosegue nel gambo.",sp:"Crema",
+ha:"Boschi umidi lungo i fiumi, sotto pioppi, frassini e olmi; è tra le prime spugnole dell'anno.",se:"Da marzo ad aprile",st:["pri"],
+co:"Verpa bohemica, che ha la testa attaccata solo in cima e il gambo pieno di midollo cotonoso.",
+pr:"Tagliala in verticale: la testa deve essere unita al gambo a metà altezza e l'interno deve essere vuoto, senza midollo. Stesse precauzioni delle altre spugnole.",
+cu:"Meno pregiata delle altre spugnole, perché ha più gambo che testa. Va cotta a fondo.",
+d:{s:"mo",cap:"#6a5a40",ribs:"#33281c",st:"#f2ead8",cone:1,hw:17,hh:30,sh:74,sw:13,free:.5}},
+
+{id:"verpa-bohemica",la:"Verpa bohemica",au:"(Krombh.) J. Schröt.",it:["Verpa boema","Spugnola boema","Ptychoverpa bohemica"],fa:"Morchellaceae",or:"Pezizales",tp:"asc",ed:"sco",sy:["gas","neu"],
+ca:"Testa di 2–4 cm a forma di ditale o campana, bruno-giallastra, con pieghe longitudinali ramificate invece degli alveoli; attaccata al gambo solo in cima.",im:"Pieghe longitudinali sulla superficie della testa.",ga:"Lungo 6–12 cm, crema con fini fasce trasversali; all'interno pieno di un midollo cotonoso, poi cavo.",cn:"Fragile, cerosa.",sp:"Gialla",
+ha:"Boschi umidi e rive dei fiumi, soprattutto sotto pioppi.",se:"Da marzo ad aprile",st:["pri"],
+co:"Morchella semilibera ed altre spugnole: tagliata in verticale, la Verpa mostra la testa libera fino in cima e il midollo nel gambo.",
+pr:"Consumata in alcuni paesi, ma ha causato disturbi gastrointestinali e problemi di coordinazione dei movimenti: in Italia è in genere sconsigliata.",
+d:{s:"mo",cap:"#9a7446",st:"#f1e6cc",verpa:1,hw:19,hh:28,sh:78,sw:12,free:.92,bands:1}},
+
+{id:"gyromitra-gigas",la:"Gyromitra gigas",au:"(Krombh.) Cooke",it:["Giromitra gigante","Falsa spugnola gigante"],fa:"Discinaceae",or:"Pezizales",tp:"asc",ed:"sco",sy:["gir"],
+ca:"Testa di 5–15 cm, massiccia, giallo-ocra o bruno chiaro, ripiegata come un cervello.",im:"Superficie della testa con pieghe irregolari.",ga:"Corto e tozzo, bianco, solcato.",cn:"Biancastra, fragile; interno diviso in camere irregolari.",sp:"Bianca",
+ha:"Boschi di conifere di montagna, spesso vicino alla neve che si scioglie e al legno marcio.",se:"Da aprile a giugno",st:["pri","est"],
+co:"Spugnole (Morchella esculenta, Morchella elata) e Gyromitra esculenta, molto più tossica.",
+pr:"Contiene meno giromitrina della Gyromitra esculenta, ma la quantità non è prevedibile e la confusione tra le due è facile. Gli Ispettorati micologici ne sconsigliano il consumo.",
+d:{s:"gy",cap:"#b28a52",st:"#f2ece2",hw:42,hh:50,sh:30,sw:28}},
+
+{id:"auricularia-auricula-judae",la:"Auricularia auricula-judae",au:"(Bull.) Quél.",it:["Orecchio di Giuda","Orecchietta"],fa:"Auriculariaceae",or:"Auriculariales",tp:"gel",ed:"com",sy:[],
+ca:"3–10 cm, a forma di orecchio, bruno-rossastro, gelatinoso ed elastico.",im:"Faccia interna liscia o con pieghe simili a vene.",ga:"Assente.",cn:"Gelatinosa; da secco diventa dura e si reidrata in acqua.",sp:"Bianca",
+ha:"Su rami e tronchi di sambuco e altre latifoglie.",se:"Tutto l'anno",st:["pri","est","aut","inv"],
+co:"Nessuna confusione pericolosa.",
+pr:"Contiene sostanze che rendono il sangue un po' più fluido: con moderazione per chi prende anticoagulanti.",
+cu:"Molto usato nella cucina asiatica: zuppe, saltati in wok. Sempre cotto.",
+d:{s:"ea",cap:"#7a3f2e"}}
+];
+
+const DX={
+"amanita-phalloides":{cap:"#9aa462",cc:"#6f7a3e",cm:"#bcb97c",fib:"#5d6a34",stT:"#f3f2ea",stB:"#ecebdc",zebra:"#b8bf88"},
+"amanita-verna":{cap:"#f4f1e7",cc:"#ebe2cb"},
+"amanita-virosa":{cap:"#f7f6f1",cc:"#eee8da",fl:"#d9d5c8"},
+"amanita-muscaria":{cap:"#d82a1a",cc:"#b31b10",cm:"#e8652a",shine:1},
+"amanita-pantherina":{cap:"#8a6a4a",cc:"#5c412e",cm:"#a89074"},
+"amanita-caesarea":{cap:"#e8531a",cc:"#d43811",cm:"#f2a332",shine:1},
+"amanita-rubescens":{cap:"#a8765e",cc:"#7c4e3e",stB:"#d9aaa0",stains:"#b85a50"},
+"boletus-edulis":{cap:"#9a6538",cc:"#774826",marginW:"#efe3cf",stT:"#f2ebdb",stB:"#e0cfb0",shine:1,yg:"#f8f6ef"},
+"boletus-aereus":{cap:"#4a3426",cc:"#2d1f18",stT:"#a6845f",stB:"#7a5a3e",yg:"#f8f5ee"},
+"boletus-reticulatus":{cap:"#b08c62",cc:"#987450",crack:"#dcc9a8",stT:"#dac6a4",stB:"#c4aa84",yg:"#f8f5ee"},
+"boletus-pinophilus":{cap:"#8a3a26",cc:"#6c291b",stT:"#e6c8aa",stB:"#bf8f6c",yg:"#f6f2ea"},
+"butyriboletus-regius":{cap:"#d65468",cc:"#c03c55",cm:"#e27e8a",stT:"#f4dc48",stB:"#e3c033"},
+"tylopilus-felleus":{cap:"#9c7a52",cc:"#86663f",stT:"#d9c6a2",stB:"#bda57e"},
+"rubroboletus-satanas":{cap:"#dcd8ce",cc:"#cdc8bb",stT:"#ebc44b",stB:"#cc3a2a"},
+"neoboletus-luridiformis":{cap:"#5a3a24",cc:"#462c1b",stT:"#e9b92e",stB:"#c9621e"},
+"suillus-luteus":{cap:"#6e3f1c",cc:"#4c2911",shine:1,stT:"#f2e4ae",stB:"#ece0c8",gran:"#8a6a3a"},
+"leccinum-scabrum":{cap:"#8e6e4c",cc:"#765a3c",stT:"#f2eee8",stB:"#e0dbd0"},
+"cantharellus-cibarius":{cap:"#f2b324",g:"#efab26",st:"#f0bd48"},
+"omphalotus-olearius":{cap:"#e8641a",cc:"#d05210",stT:"#ea8a2e",stB:"#c65a1c"},
+"craterellus-cornucopioides":{cap:"#2f2a2c",g:"#7c7678",st:"#5e585a"},
+"craterellus-lutescens":{st:"#f0a030"},
+"craterellus-tubaeformis":{st:"#c69a4a"},
+"macrolepiota-procera":{cap:"#efe4d0",cc:"#6b4a33",cm:"#f2eadb",scales:"#7a5638",yc:"#7e5e42"},
+"lepiota-brunneoincarnata":{cc:"#6e3a38"},
+"agaricus-campestris":{cap:"#f6f2ea",cc:"#e8ddcc"},
+"agaricus-xanthodermus":{cap:"#f4f1ea",cc:"#e6e0d2"},
+"pleurotus-eryngii":{cap:"#8c6c4e",cc:"#6c5240",ecc:6,stT:"#f3eee6",stB:"#e6dccc"},
+"armillaria-mellea":{cap:"#d0a24a",cc:"#94682c",stT:"#efe4c8",stB:"#8a6a46",fibS:"#a08250"},
+"armillaria-ostoyae":{cap:"#9a7048",cc:"#664630",stT:"#ede2d0",stB:"#6c4e36",fibS:"#8a6a50"},
+"desarmillaria-tabescens":{cap:"#c09050",cc:"#8c6436",stT:"#e8d6b2",stB:"#9a7a52",fibS:"#a8885c"},
+"hypholoma-fasciculare":{cap:"#e6cb3c",cc:"#d6862a",stT:"#efd860",stB:"#c48e2c"},
+"galerina-marginata":{cap:"#c08035",cc:"#985c22",stri:1,stT:"#c9a070",stB:"#6c482c",fibS:"#e6ded2"},
+"kuehneromyces-mutabilis":{cap:"#b07a3e",cc:"#dcab66",cm:"#7c4e26",stT:"#d9b080",stB:"#5c3c22"},
+"cyclocybe-aegerita":{cap:"#b89a74",cc:"#6c4e36",cm:"#d6c4a6",yc:"#5c4130",crack:"#e6dccb",stT:"#f3eee6",stB:"#d6cab6"},
+"russula-cyanoxantha":{cap:"#7a6894",cc:"#7a8a6a",cm:"#8a69a2",shine:1},
+"russula-emetica":{cap:"#dd1f2e",cc:"#c2131e",shine:1},
+"russula-virescens":{cap:"#cfd6b2",cc:"#b9c69a",areole:"#7e9a58",scales:""},
+"russula-vesca":{cap:"#b9787c",cc:"#9c5860",marginW:"#f3ece6"},
+"russula-aurea":{cap:"#e05a24",cc:"#cf3c1c",cm:"#e9aa3a"},
+"russula-foetens":{cap:"#b88a46",cc:"#8c622e",stri:1},
+"lactarius-deliciosus":{cap:"#e38c42",cc:"#d17432",stains:"#5e8a5a",scrob:"#c8641e"},
+"clitocybe-nebularis":{cap:"#a29d92",cc:"#88827a",cm:"#b6b2a8",stT:"#ece6d8",stB:"#ddd4c2"},
+"inocybe-erubescens":{fib:"#bba68c"},
+"cortinarius-orellanus":{fib:"#8a4a1a",stT:"#e2b464",stB:"#c98a40",fibS:"#b07a3a"},
+"cortinarius-rubellus":{fib:"#6c381a",fibS:"#8a5a30"},
+"entoloma-sinuatum":{cap:"#dcd6c6",cc:"#ccc3ad",shine:1},
+"calocybe-gambosa":{cap:"#f1e9d6",cc:"#e4d7bc"},
+"tricholoma-equestre":{cap:"#d0bc3a",cc:"#94792c",fib:"#8a7a2a"},
+"tricholoma-pardinum":{cc:"#8c877e"},
+"coprinopsis-atramentaria":{cap:"#a9a196",fib:"#7a7268"},
+"hydnum-repandum":{ecc:8},
+"hygrophorus-marzuolus":{cap:"#4c4c4e",cc:"#363638",yc:"#d4d2ce"},
+"paxillus-involutus":{cc:"#76563a"},
+"lepista-nuda":{cap:"#8a6a9e",cc:"#86686c"},
+"marasmius-oreades":{cc:"#b8946a"},
+"lactarius-torminosus":{cc:"#d88a7c"}
+};
+for(const s of S)if(DX[s.id])Object.assign(s.d,DX[s.id]);
+
+/* ---------- disegno ---------- */
+const hx=c=>{c=c.replace("#","");return[0,2,4].map(i=>parseInt(c.substr(i,2),16))};
+const mix=(a,b,t)=>{const x=hx(a),y=hx(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+const lt=(c,t)=>mix(c,"#ffffff",t),dk=(c,t)=>mix(c,"#000000",t);
+function rng(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296}}
+const f=n=>Math.round(n*10)/10;
+function grad(id,c,dir){return dir==="h"?`<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${lt(c,.35)}"/><stop offset=".6" stop-color="${c}"/><stop offset="1" stop-color="${dk(c,.2)}"/></linearGradient>`:`<linearGradient id="${id}" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${lt(c,.32)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${dk(c,.24)}"/></linearGradient>`}
+function ground(d,r){let s=`<path d="M0 181 Q50 176 100 181 T200 180 V200 H0Z" fill="var(--soil)"/>`;
+ for(let i=0;i<7;i++){const x=10+i*28+r()*12,h=5+r()*6;s+=`<path d="M${f(x-4)} 182 L${f(x-2)} ${f(182-h)} L${f(x)} 182 L${f(x+2)} ${f(182-h*.8)} L${f(x+4)} 182Z" fill="var(--moss)" opacity="${d.grass?1:.6}"/>`}
+ if(d.wood)s=`<path d="M0 181 Q50 176 100 181 T200 180 V200 H0Z" fill="var(--soil)"/><rect x="18" y="166" width="164" height="26" rx="13" fill="#7a5a3e"/><path d="M28 175 H170 M34 184 H160" stroke="#5e4430" stroke-width="2" stroke-linecap="round"/><ellipse cx="170" cy="179" rx="10" ry="12" fill="#a8835c"/><ellipse cx="170" cy="179" rx="5" ry="6" fill="none" stroke="#7a5a3e"/>`;
+ return s}
+function capShape(shp,cx,cy,R){
+ if(shp==="ov"){const w=R*.48,h=R*1.15;return{w,h:h*.71,p:`M${f(cx-w)} ${cy} C${f(cx-w*1.25)} ${f(cy-h*.95)} ${f(cx+w*1.25)} ${f(cy-h*.95)} ${f(cx+w)} ${cy} Q${cx} ${f(cy+8)} ${f(cx-w)} ${cy}Z`,closed:1}}
+ if(shp==="cyl"){const w=R*.62,h=R*2.1;return{w,h:h*.79,p:`M${f(cx-w)} ${cy} C${f(cx-w*1.12)} ${f(cy-h*1.05)} ${f(cx+w*1.12)} ${f(cy-h*1.05)} ${f(cx+w)} ${cy} Q${cx} ${f(cy+6)} ${f(cx-w)} ${cy}Z`,closed:1}}
+ if(shp==="cn"){const w=R*.78,h=R*.95;return{w,h,p:`M${f(cx-w)} ${cy} Q${f(cx-w*.6)} ${f(cy-h*.78)} ${cx} ${f(cy-h)} Q${f(cx+w*.6)} ${f(cy-h*.78)} ${f(cx+w)} ${cy}Z`,cone:1}}
+ if(shp==="cm"){const w=R*.8,h=R*.95;return{w,h,p:`M${f(cx-w)} ${cy} C${f(cx-w*1.05)} ${f(cy-h*.8)} ${f(cx-w*.55)} ${f(cy-h*1.05)} ${cx} ${f(cy-h)} C${f(cx+w*.55)} ${f(cy-h*1.05)} ${f(cx+w*1.05)} ${f(cy-h*.8)} ${f(cx+w)} ${cy}Z`}}
+ if(shp==="dp"){const w=R,h=R*.34;return{w,h,p:`M${f(cx-w)} ${cy} C${f(cx-w)} ${f(cy-h*1.45)} ${f(cx-w*.45)} ${f(cy-h*1.18)} ${cx} ${f(cy-h*.9)} C${f(cx+w*.45)} ${f(cy-h*1.18)} ${f(cx+w)} ${f(cy-h*1.45)} ${f(cx+w)} ${cy}Z`}}
+ const k={cv:[1,.58],fl:[1,.27],um:[1,.3],gl:[.84,.86]}[shp]||[1,.58];const w=R*k[0],h=R*k[1];
+ return{w,h,p:`M${f(cx-w)} ${cy} C${f(cx-w)} ${f(cy-h*1.33)} ${f(cx+w)} ${f(cy-h*1.33)} ${f(cx+w)} ${cy}Z`,um:shp==="um"}}
+function topY(c,cy,dx){const t=Math.min(1,Math.abs(dx)/c.w);return c.cone?cy-c.h*(1-t)*.95:cy-c.h*(1-t*t)*.96}
+function egg(d,u){const cx=100,b=182,vc="#f4f2ea";
+ return `<defs>${grad("v"+u,vc,"h")}</defs><ellipse cx="${cx}" cy="${b+1}" rx="36" ry="5" fill="#000" opacity=".16"/>
+ <path d="M${cx-30} ${b-28} C${cx-33} ${b-84} ${cx+33} ${b-84} ${cx+30} ${b-28} C${cx+28} ${b-2} ${cx-28} ${b-2} ${cx-30} ${b-28}Z" fill="url(#v${u})" stroke="${dk(vc,.18)}" stroke-width=".8"/>
+ <path d="M${cx-17} ${b-62} Q${cx-2} ${b-82} ${cx+16} ${b-63} L${cx+11} ${b-57} L${cx+5} ${b-62} L${cx-2} ${b-55} L${cx-8} ${b-61} Z" fill="${d.cap}"/>
+ <path d="M${cx-22} ${b-50} Q${cx-26} ${b-30} ${cx-18} ${b-14}" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`}
+function one(d,y,r,u){
+ if(y&&d.egg)return egg(d,u);
+ const cx=100,b=182,bol=!!d.pores;
+ const k=y?(bol?.56:.64):1;
+ const R=(d.R||50)*k,H=(d.H||55)*(y?(d.yH||(bol?.5:.56)):1),w=(d.w||14)*(y?(bol?1.12:.92):1);
+ const cap=(y&&d.yc)||d.cap,cc=(y&&d.yc)||d.cc||cap,cm=(y&&d.yc)||d.cm||cap;
+ const gc=(y&&d.yg)||d.g||"#f2efe6",sT=d.stT||d.st||"#efe9dc",sB=d.stB||d.st||sT;
+ const shp=y?(d.ys||(d.cs==="cn"?"cn":"gl")):(d.cs||"cv");
+ const bend=(d.ecc||0)*(y?.6:1)+(r()-.5)*Math.min(8,H/9),tilt=f(bend*.8);
+ const ccx=cx+bend,cy=b-H,c=capShape(shp,ccx,cy,R);
+ const t=cy+2,wt=w*.5,wb=d.taper?w*.3:w*.5*(d.bulb?1.6:d.belly?(y?1.55:1.25):d.club?1.4:1.05),bm=d.belly?w*.5*(y?1.75:1.45):wt+1,mid=t+(b-t)*.5,mx=(ccx+cx)/2;
+ const sx=yy=>ccx+(cx-ccx)*((yy-t)/(b-t)),sw=yy=>{const p=(yy-t)/(b-t);return p<.5?wt+(bm-wt)*p*2:bm+(wb-bm)*(p-.5)*2};
+ const stem=`M${f(ccx-wt)} ${f(t)} C${f(mx-bm)} ${f(mid)} ${f(cx-wb-2)} ${b-14} ${f(cx-wb)} ${b-4} Q${cx} ${b+(d.taper?7:3)} ${f(cx+wb)} ${b-4} C${f(cx+wb+2)} ${b-14} ${f(mx+bm)} ${f(mid)} ${f(ccx+wt)} ${f(t)}Z`;
+ let defs=`<linearGradient id="sv${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sT}"/><stop offset=".5" stop-color="${mix(sT,sB,.4)}"/><stop offset="1" stop-color="${sB}"/></linearGradient>`+
+ `<linearGradient id="sh${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>`+
+ `<radialGradient id="cr${u}" cx=".5" cy="0" r="1.05"><stop offset="0" stop-color="${cc}"/><stop offset=".45" stop-color="${cap}"/><stop offset="1" stop-color="${cm}"/></radialGradient>`+
+ `<linearGradient id="cs${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${d.shine?.45:.26}"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>`+
+ `<radialGradient id="gg${u}" cx=".5" cy="0" r=".75"><stop offset="0" stop-color="${dk(gc,.3)}"/><stop offset="1" stop-color="${gc}"/></radialGradient>`+
+ `<clipPath id="cp${u}"><path d="${c.p}"/></clipPath><clipPath id="sp${u}"><path d="${stem}"/></clipPath>`;
+ let s=`<ellipse cx="${cx}" cy="${b+1}" rx="${f(Math.max(wb,c.w*.6)+8)}" ry="4.5" fill="#000" opacity=".16"/>`;
+ s+=`<path d="${stem}" fill="url(#sv${u})"/><g clip-path="url(#sp${u})">`;
+ if(d.ret){defs+=`<pattern id="n${u}" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L3 5L6 0M0 5L3 0L6 5" fill="none" stroke="${d.ret}" stroke-width=".9"/></pattern>`;s+=`<rect x="0" y="${f(t)}" width="200" height="${f((b-t)*(d.retfull?1:.55))}" fill="url(#n${u})"/>`}
+ if(d.dots){defs+=`<pattern id="d${u}" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.8" r=".85" fill="${d.dots}"/></pattern>`;s+=`<rect x="0" y="${f(t)}" width="200" height="200" fill="url(#d${u})" opacity=".9"/>`}
+ if(d.zebra){defs+=`<pattern id="zb${u}" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 4 Q2.2 1.5 4.5 4 T9 4" stroke="${d.zebra}" stroke-width="1" fill="none"/></pattern>`;s+=`<rect x="0" y="${f(t+(b-t)*.3)}" width="200" height="200" fill="url(#zb${u})" opacity=".8"/>`}
+ if(d.snake){defs+=`<pattern id="z${u}" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 4 L4 1 L8 4" fill="none" stroke="${d.snake}" stroke-width="1.4"/></pattern>`;s+=`<rect x="0" y="${f(t+(b-t)*.3)}" width="200" height="200" fill="url(#z${u})" opacity=".85"/>`}
+ if(d.gran)for(let i=0;i<22;i++){const yy=t+3+r()*(b-t)*.22;s+=`<circle cx="${f(sx(yy)+(r()*2-1)*sw(yy)*.85)}" cy="${f(yy)}" r=".8" fill="${d.gran}"/>`}
+ if(d.fl)for(let i=0;i<22;i++){const yy=t+(b-t)*(.3+r()*.6);s+=`<path d="M${f(sx(yy)+(r()*2-1)*sw(yy)*.8-2)} ${f(yy)} q2 -2 4 0" stroke="${d.fl}" stroke-width="1.3" fill="none"/>`}
+ if(d.fibS)for(let j=0;j<6;j++){const o=(j-2.5)/3;s+=`<path d="M${f(sx(t+8)+o*wt*.8)} ${f(t+8)} Q${f(sx(mid)+o*bm*.9)} ${f(mid)} ${f(cx+o*wb*.85)} ${b-6}" stroke="${d.fibS}" stroke-width=".6" fill="none" opacity=".7"/>`}
+ if(d.scrob)for(let i=0;i<4;i++){const yy=t+(b-t)*(.25+i*.17);s+=`<ellipse cx="${f(sx(yy)+(r()-.5)*sw(yy))}" cy="${f(yy)}" rx="${f(2+r()*1.5)}" ry="${f(2.5+r()*1.5)}" fill="${d.scrob}" opacity=".55"/>`}
+ if(d.bands)for(const p of[.45,.7]){const yy=t+(b-t)*p;s+=`<path d="M${f(sx(yy)-sw(yy)-1)} ${f(yy)} q${f(sw(yy)+1)} 5 ${f(2*sw(yy)+2)} 0" stroke="${d.bands}" stroke-width="3" fill="none"/>`}
+ if(d.stain)s+=`<ellipse cx="${cx}" cy="${b-8}" rx="${f(wb*.95)}" ry="8" fill="${d.stain}" opacity=".8"/>`;
+ s+=`</g><path d="${stem}" fill="url(#sh${u})"/>`;
+ s+=`<path d="M${f(cx-wb-12)} ${b+1} Q${cx} ${b-8} ${f(cx+wb+12)} ${b+1}Z" fill="var(--soil)"/><path d="M${f(cx-wb-12)} ${b+1} Q${cx} ${b-8} ${f(cx+wb+12)} ${b+1}Z" fill="#000" opacity=".07"/>`;
+ if(d.dec&&!c.closed)for(let i=-2;i<=2;i++)s+=`<path d="M${f(ccx+i*wt*.4)} ${f(t)} l${f(i*.4)} 11" stroke="${dk(gc,.2)}" stroke-width=".8"/>`;
+ s+=`<ellipse cx="${f(ccx)}" cy="${f(t+3)}" rx="${f(wt+1)}" ry="3" fill="#000" opacity=".18"/>`;
+ if(d.ring&&!(y&&c.closed&&!d.yH)&&!(y&&!c.closed)){const p=y?.16:.2,ry=t+(b-t)*p,rx=sx(ry),hw=sw(ry),rc=d.ringc||"#f4f1e6";
+  s+=`<path d="M${f(rx-hw-6)} ${f(ry+6)} Q${f(rx)} ${f(ry+13)} ${f(rx+hw+6)} ${f(ry+6)} L${f(rx+hw+1)} ${f(ry-2)} Q${f(rx)} ${f(ry+2)} ${f(rx-hw-1)} ${f(ry-2)}Z" fill="${rc}" stroke="${dk(rc,.22)}" stroke-width=".7"/>`;
+  for(let i=-2;i<=2;i++)s+=`<path d="M${f(rx+i*hw*.5)} ${f(ry+1)} l${f(i*1.3)} ${f(6+Math.abs(i)*-.6)}" stroke="${dk(rc,.18)}" stroke-width=".6"/>`}
+ if(y&&d.cort&&!c.closed)for(let i=0;i<8;i++){const x0=ccx-c.w+i*c.w*2/7;s+=`<path d="M${f(x0)} ${f(cy)} Q${f((x0+ccx)/2)} ${f(cy+8)} ${f(ccx+(x0-ccx)*.12)} ${f(t+12)}" stroke="${d.cort}" stroke-width=".7" fill="none" opacity=".9"/>`}
+ s+=`<g transform="rotate(${tilt} ${f(ccx)} ${f(cy)})">`;
+ if(!c.closed){const lw=y?c.w*.9:c.w-2,gd=(d.dec?.32:bol?.3:.24)*c.w,L=`M${f(ccx-lw)} ${cy} Q${f(ccx)} ${f(cy+gd)} ${f(ccx+lw)} ${cy}Z`;
+  if(y&&d.ring){const rc=d.ringc||"#f4f1e6";s+=`<path d="${L}" fill="${rc}" stroke="${dk(rc,.2)}" stroke-width=".6"/>`;for(let i=-3;i<=3;i++)s+=`<path d="M${f(ccx+i*lw*.28)} ${f(cy+1)} Q${f(ccx+i*lw*.15)} ${f(cy+gd*.3)} ${f(ccx+i*lw*.05)} ${f(cy+gd*.45)}" stroke="${dk(rc,.15)}" stroke-width=".5" fill="none"/>`}
+  else{s+=`<path d="${L}" fill="url(#gg${u})"/>`;
+   if(bol){defs+=`<pattern id="p${u}" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".72" fill="${dk(gc,.3)}"/></pattern>`;s+=`<path d="${L}" fill="url(#p${u})"/>`}
+   else if(d.spines)for(let i=1;i<18;i++){const x=ccx-lw+2+i*(2*lw-4)/18,yy=cy+gd*.5*(1-((x-ccx)/lw)**2);s+=`<path d="M${f(x-1.3)} ${f(yy)} L${f(x+(r()-.5))} ${f(yy+5+r()*3)} L${f(x+1.3)} ${f(yy)}Z" fill="${dk(gc,.1)}"/>`}
+   else{const n=Math.max(12,Math.round(lw/1.7));for(let i=1;i<n;i++){const x=ccx-lw+i*2*lw/n,lg=i%2===0;s+=`<path d="M${f(x)} ${f(cy+.4)} L${f(ccx+(x-ccx)*(lg?.1:.5))} ${f(cy+gd*(lg?.44:.3))}" stroke="${dk(gc,.26)}" stroke-width="${lg?.75:.5}"/>`}}}
+  if(y&&shp==="gl"&&!d.warts)for(const sg of[-1,1])s+=`<path d="M${f(ccx+sg*c.w)} ${f(cy)} Q${f(ccx+sg*(c.w-.5))} ${f(cy+3)} ${f(ccx+sg*(c.w-4))} ${f(cy+2.5)}" stroke="${dk(cm,.08)}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".9"/>`}
+ s+=`<path d="${c.p}" fill="url(#cr${u})"/><g clip-path="url(#cp${u})">`;
+ if(d.marginW&&!y)s+=`<path d="${c.p}" transform="translate(${f(ccx)} ${f(cy)}) scale(1.02 ${f(.16*1)}) translate(${f(-ccx)} ${f(-cy)})" fill="${d.marginW}" opacity=".9"/>`;
+ if(d.fib)for(let i=0;i<22;i++){const dx=(i/21*2-1)*c.w*.98;s+=`<path d="M${f(ccx+dx*.06)} ${f(topY(c,cy,dx*.06))} Q${f(ccx+dx*.72)} ${f(topY(c,cy,dx*.72)-1)} ${f(ccx+dx)} ${f(cy)}" stroke="${d.fib}" stroke-width=".6" fill="none" opacity=".6"/>`}
+ if(d.areole)for(let i=0;i<90;i++){const dx=(r()*2-1)*c.w,ty=topY(c,cy,dx),yy=ty+r()*(cy-ty),a=(1.4+r()*1.6)*Math.min(1,c.w/40),bb=a*.7;s+=`<path d="M${f(ccx+dx-a)} ${f(yy-bb*.4)} L${f(ccx+dx+a*.6)} ${f(yy-bb)} L${f(ccx+dx+a)} ${f(yy+bb*.5)} L${f(ccx+dx-a*.4)} ${f(yy+bb)}Z" fill="${d.areole}"/>`}
+ if(d.crack&&!y)for(let i=0;i<30;i++){const dx=(r()*2-1)*c.w*.9,ty=topY(c,cy,dx),yy=ty+r()*(cy-ty)*.8;s+=`<path d="M${f(ccx+dx)} ${f(yy)} l${f(r()*5-2.5)} ${f(r()*4-2)} l${f(r()*4-2)} ${f(r()*3)}" stroke="${d.crack}" stroke-width=".9" fill="none"/>`}
+ if(d.zones)for(const z of[.74,.5,.3])s+=`<path d="${c.p}" transform="translate(${f(ccx)} ${f(cy)}) scale(${z}) translate(${f(-ccx)} ${f(-cy)})" fill="none" stroke="${d.zones}" stroke-width="${f(1.5/z)}" opacity=".55"/>`;
+ if(d.stri&&!c.closed)for(let i=0;i<18;i++){const x=ccx-c.w+3+i*(2*c.w-6)/17,yy=topY(c,cy,x-ccx);s+=`<path d="M${f(x)} ${f(cy)} L${f(x)} ${f(Math.max(yy+2,cy-c.h*.3))}" stroke="${dk(cm,.3)}" stroke-width=".6"/>`}
+ if(d.stains&&!y)for(let i=0;i<6;i++){const dx=(r()*2-1)*c.w*.8,ty=topY(c,cy,dx),yy=ty+r()*(cy-ty)*.7+2;s+=`<ellipse cx="${f(ccx+dx)}" cy="${f(yy)}" rx="${f(3+r()*2)}" ry="${f(1.6+r())}" fill="${d.stains}" opacity=".6"/>`}
+ s+=`</g><path d="${c.p}" fill="url(#cs${u})" stroke="${dk(cm,.3)}" stroke-width=".6"/>`;
+ if(c.um)s+=`<path d="M${f(ccx-c.w*.22)} ${f(cy-c.h*.9)} Q${f(ccx)} ${f(cy-c.h*1.55)} ${f(ccx+c.w*.22)} ${f(cy-c.h*.9)}Z" fill="${dk(cc,.08)}"/>`;
+ if(d.ink&&!y){s+=`<path d="M${f(ccx-c.w)} ${cy} Q${f(ccx)} ${f(cy-c.h*.16)} ${f(ccx+c.w)} ${cy} Q${f(ccx)} ${f(cy+3)} ${f(ccx-c.w)} ${cy}Z" fill="#231e1c"/>`;for(let i=0;i<5;i++){const x=ccx-c.w+4+i*(2*c.w-8)/4;s+=`<path d="M${f(x-2)} ${f(cy+1)} Q${f(x)} ${f(cy+5+r()*4)} ${f(x+2)} ${f(cy+1)}Z" fill="#231e1c"/>`}}
+ const place=(n,bias,fn)=>{for(let i=0;i<n;i++){const sg=r()<.5?-1:1,dx=sg*Math.pow(r(),bias)*c.w*.88,ty=topY(c,cy,dx),yy=ty+r()*(cy-ty)*.5+1.5;if(yy<cy-1.5)s+=fn(ccx+dx,yy)}};
+ if(d.warts)place(y?26:18,1,(x,yy)=>{const rr=1.4+r()*2.1;return`<circle cx="${f(x)}" cy="${f(yy)}" r="${f(rr)}" fill="${d.warts}" stroke="${dk(d.warts,.22)}" stroke-width=".4"/><circle cx="${f(x-rr*.3)}" cy="${f(yy-rr*.35)}" r="${f(rr*.35)}" fill="#fff" opacity=".7"/>`});
+ const z=Math.max(1,Math.min(3,c.w/13));if(d.scales)place(c.closed?30:26,1.6,(x,yy)=>`<path d="M${f(x-z)} ${f(yy)} Q${f(x)} ${f(yy-z*.66)} ${f(x+z)} ${f(yy)} Q${f(x+z*.2)} ${f(yy+z)} ${f(x)} ${f(yy+z*1.27)} Q${f(x-z*.2)} ${f(yy+z)} ${f(x-z)} ${f(yy)}Z" fill="${d.scales}" stroke="${dk(d.scales,.25)}" stroke-width=".3"/>`);
+ if(d.fringe)for(let i=0;i<14;i++){const x=ccx-c.w+i*(2*c.w)/13;s+=`<path d="M${f(x)} ${f(cy)} l${f((x-ccx)*.05)} 4" stroke="${lt(cap,.4)}" stroke-width="1.2" stroke-linecap="round"/>`}
+ s+=`<path d="M${f(ccx-c.w*.75)} ${f(topY(c,cy,-c.w*.75)+3)} Q${f(ccx-c.w*.5)} ${f(topY(c,cy,-c.w*.35)-1)} ${f(ccx-c.w*.15)} ${f(topY(c,cy,-c.w*.15)+2)}" stroke="#fff" stroke-width="${d.shine?2.8:2}" fill="none" opacity="${d.shine?.55:.3}" stroke-linecap="round"/></g>`;
+ if(d.volva==="sac")s+=`<path d="M${f(cx-wb-7)} ${b-1} Q${f(cx-wb-9)} ${b-20} ${f(cx-wb+1)} ${b-27} L${f(cx-wb+3)} ${b-15} Q${cx} ${b-8} ${f(cx+wb-3)} ${b-15} L${f(cx+wb-1)} ${b-27} Q${f(cx+wb+9)} ${b-20} ${f(cx+wb+7)} ${b-1}Z" fill="#f4f2ea" stroke="#cfcabb" stroke-width=".8"/><path d="M${f(cx-wb-4)} ${b-6} Q${f(cx-wb-5)} ${b-18} ${f(cx-wb+1)} ${b-23}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/>`;
+ if(d.volva==="rings")for(const o of[9,15])s+=`<path d="M${f(cx-wb)} ${b-o} Q${cx} ${b-o+4} ${f(cx+wb)} ${b-o}" stroke="#f6f3e8" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ return`<defs>${defs}</defs>${s}`}
+
+function agaric(d,y,r,u){if(!d.cesp)return one(d,y,r,u);
+ return[[66,.72,-9],[134,.8,8],[100,1,0]].map(([x,sc,rot],i)=>`<g transform="translate(${x} 182) rotate(${rot}) scale(${f(sc*(y?.8:1))}) translate(-100 -182)">${one(d,y,r,u+"_"+i)}</g>`).join("")}
+function funnel(d,y,r,u){const cx=100,b=182,k=y?.66:1,R=(d.R||40)*k*(y&&!d.hole?.82:1),H=(d.H||45)*k,top=b-H-6,ws=(d.hole?6:9)*k,stc=d.st||d.g;
+ let s=`<defs><linearGradient id="bv${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.g}"/><stop offset=".6" stop-color="${mix(d.g,stc,.5)}"/><stop offset="1" stop-color="${stc}"/></linearGradient><linearGradient id="bh${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>`+
+ `<radialGradient id="rt${u}" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="${d.hole?"#0d0b0c":dk(d.cap,.18)}"/><stop offset="${d.hole?.38:.3}" stop-color="${d.hole?dk(d.cap,.35):dk(d.cap,.08)}"/><stop offset="1" stop-color="${lt(d.cap,.08)}"/></radialGradient></defs>`;
+ s+=`<ellipse cx="${cx}" cy="${b+1}" rx="${f(R*.7)}" ry="4" fill="#000" opacity=".16"/>`;
+ const body=`M${f(cx-R)} ${f(top)} C${f(cx-R*.68)} ${f(top+H*.38)} ${f(cx-ws)} ${f(top+H*.52)} ${f(cx-ws)} ${b-4} Q${cx} ${b+3} ${f(cx+ws)} ${b-4} C${f(cx+ws)} ${f(top+H*.52)} ${f(cx+R*.68)} ${f(top+H*.38)} ${f(cx+R)} ${f(top)}Z`;
+ s+=`<path d="${body}" fill="url(#bv${u})"/>`;
+ if(!d.hole){for(let i=1;i<16;i++){const x0=cx-R+i*2*R/16,x1=cx+(x0-cx)*.12,ym=top+H*.62;s+=`<path d="M${f(x0)} ${f(top+2)} Q${f(cx+(x0-cx)*.5)} ${f(top+H*.28)} ${f(x1)} ${f(ym)}" stroke="${dk(d.g,.22)}" stroke-width="1" fill="none"/>`;if(i%2)s+=`<path d="M${f(x0+R/16)} ${f(top+2)} Q${f(cx+(x0-cx)*.62+R/30)} ${f(top+H*.16)} ${f(cx+(x0-cx)*.55)} ${f(top+H*.22)}" stroke="${dk(d.g,.2)}" stroke-width=".8" fill="none"/>`}}
+ else for(let i=1;i<8;i++){const x0=cx-R+i*2*R/8;s+=`<path d="M${f(x0)} ${f(top+3)} Q${f(cx+(x0-cx)*.45)} ${f(top+H*.35)} ${f(cx+(x0-cx)*.1)} ${f(top+H*.7)}" stroke="${dk(d.g,.15)}" stroke-width=".7" fill="none" opacity=".7"/>`}
+ s+=`<path d="${body}" fill="url(#bh${u})"/><path d="M${f(cx-ws-9)} ${b+1} Q${cx} ${b-7} ${f(cx+ws+9)} ${b+1}Z" fill="var(--soil)"/>`;
+ let rim="";const ph=r()*6,wv=y?.03:.07;for(let i=0;i<=30;i++){const a=i/30*Math.PI*2,rr=1+Math.sin(a*5+ph)*wv+Math.sin(a*3+ph*2)*wv*.6;rim+=(i?"L":"M")+f(cx+Math.cos(a)*R*rr)+" "+f(top+Math.sin(a)*R*(y?.2:.26)*rr)}
+ s+=`<path d="${rim}Z" fill="url(#rt${u})" stroke="${dk(d.cap,.3)}" stroke-width=".8"/>`;
+ s+=`<path d="M${f(cx-R*.8)} ${f(top-R*.12)} Q${f(cx-R*.3)} ${f(top-R*.24)} ${f(cx+R*.2)} ${f(top-R*.2)}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>`;
+ return s}
+
+function morel(d,y,r,u,gyro){const cx=100,b=182,k=y?.7:1,sh=(d.sh||40)*k,sw=(d.sw||17)*k,hh=(d.hh||(gyro?48:70))*k,hw=(d.hw||(gyro?36:27))*k,base=b-sh,top=base-hh;
+ const cap=y&&!gyro?mix(d.cap,"#8a8478",.4):d.cap;
+ let s=`<defs>${grad("s"+u,d.st,"h")}${grad("c"+u,cap)}<linearGradient id="o${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><pattern id="g${u}" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="${dk(d.st,.18)}"/></pattern></defs>`;
+ const sp=`M${f(cx-sw*.5)} ${f(base-6)} C${f(cx-sw*.55)} ${f(base+sh*.4)} ${f(cx-sw*.8)} ${b-10} ${f(cx-sw*.7)} ${b-4} Q${cx} ${b+3} ${f(cx+sw*.7)} ${b-4} C${f(cx+sw*.8)} ${b-10} ${f(cx+sw*.55)} ${f(base+sh*.4)} ${f(cx+sw*.5)} ${f(base-6)}Z`;
+ s+=`<ellipse cx="${cx}" cy="${b+1}" rx="${f(Math.max(sw,hw*.8)+10)}" ry="4" fill="#000" opacity=".16"/><path d="${sp}" fill="url(#s${u})"/><path d="${sp}" fill="url(#g${u})"/>`;
+ if(d.bands)for(let i=1;i<6;i++)s+=`<path d="M${f(cx-sw*.55)} ${f(base+i*sh/6)} q${f(sw*.55)} 2.5 ${f(sw*1.1)} 0" stroke="${dk(d.st,.12)}" stroke-width=".8" fill="none"/>`;
+ s+=`<path d="${sp}" fill="url(#o${u})"/><path d="M${f(cx-sw-8)} ${b+1} Q${cx} ${b-7} ${f(cx+sw+8)} ${b+1}Z" fill="var(--soil)"/>`;
+ const free=d.free||0,hb=base+(free?2:0);
+ const cavity=()=>free?`<ellipse cx="${cx}" cy="${f(hb+1)}" rx="${f(hw*.85)}" ry="${f(hw*.2)}" fill="${dk(cap,.7)}"/><path d="M${f(cx-sw*.5)} ${f(hb)} L${f(cx-sw*.5)} ${f(hb+2)} L${f(cx+sw*.5)} ${f(hb+2)} L${f(cx+sw*.5)} ${f(hb)}Z" fill="url(#s${u})"/><path d="M${f(cx-sw*.5)} ${f(hb)} L${f(cx-sw*.5)} ${f(hb+2)} L${f(cx+sw*.5)} ${f(hb+2)} L${f(cx+sw*.5)} ${f(hb)}Z" fill="url(#o${u})"/>`:"";
+ if(gyro){const L=[[-.55,.25],[.5,.3],[-.2,-.1],[.25,-.25],[0,.45],[-.6,-.25],[.6,-.1],[0,-.4]];for(const[a,bb]of L){const x=cx+a*hw,yy=base-hh*.5+bb*hh*.6,rr=hw*(.4+r()*.12);s+=`<circle cx="${f(x)}" cy="${f(yy)}" r="${f(rr)}" fill="url(#c${u})" stroke="${dk(cap,.35)}" stroke-width="1"/>`;for(let q=0;q<2;q++)s+=`<path d="M${f(x-rr*.7)} ${f(yy-rr*.2+q*rr*.5)} q${f(rr*.25)} ${f(-rr*.45)} ${f(rr*.5)} 0 t${f(rr*.5)} 0 t${f(rr*.4)} 0" stroke="${dk(cap,.45)}" stroke-width="1.3" fill="none"/>`}return s}
+ const pt=d.cone?.18:.35;
+ const p=d.verpa?`M${f(cx-hw)} ${f(hb)} C${f(cx-hw*1.05)} ${f(hb-hh*.75)} ${f(cx-hw*.55)} ${f(top)} ${cx} ${f(top)} C${f(cx+hw*.55)} ${f(top)} ${f(cx+hw*1.05)} ${f(hb-hh*.75)} ${f(cx+hw)} ${f(hb)} Q${cx} ${f(hb+5)} ${f(cx-hw)} ${f(hb)}Z`
+  :`M${f(cx-hw)} ${f(hb)} C${f(cx-hw*1.15)} ${f(hb-hh*.6)} ${f(cx-hw*pt)} ${f(top)} ${cx} ${f(top)} C${f(cx+hw*pt)} ${f(top)} ${f(cx+hw*1.15)} ${f(hb-hh*.6)} ${f(cx+hw)} ${f(hb)} Q${cx} ${f(hb+6)} ${f(cx-hw)} ${f(hb)}Z`;
+ s+=`<defs><clipPath id="h${u}"><path d="${p}"/></clipPath></defs>`;
+ if(d.verpa){s+=`<path d="${p}" fill="url(#c${u})"/><g clip-path="url(#h${u})">`;for(let i=0;i<9;i++){const x=cx-hw+(i+.5)*2*hw/9;s+=`<path d="M${f(cx+(x-cx)*.3)} ${f(top+2)} Q${f(x+(r()-.5)*6)} ${f(top+hh*.4)} ${f(x+(r()-.5)*4)} ${f(hb+2)}" stroke="${dk(cap,.4)}" stroke-width="1.6" fill="none"/>`;if(r()<.5)s+=`<path d="M${f(x)} ${f(top+hh*.45)} l${f((r()-.5)*8)} ${f(hh*.25)}" stroke="${dk(cap,.4)}" stroke-width="1.1"/>`}}
+ else{s+=`<path d="${p}" fill="${d.ribs||lt(cap,.18)}"/><g clip-path="url(#h${u})">`;
+  const rows=d.cone?7:9,cols=d.cone?5:6;for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const yy=top+3+(i+.5)*hh/rows+(r()-.5)*3,x=cx-hw*1.05+(j+.5+(d.cone?0:(i%2)*.5))*hw*2.1/cols+(r()-.5)*(d.cone?1.5:3),rx=hw*2.1/cols*(d.cone?.3:.36)+r(),ry=hh/rows*(d.cone?.44:.42)+r()*1.2;s+=`<ellipse cx="${f(x)}" cy="${f(yy)}" rx="${f(rx)}" ry="${f(ry)}" transform="rotate(${f((r()-.5)*(d.cone?10:30))} ${f(x)} ${f(yy)})" fill="${d.ribs?cap:dk(cap,.42)}"/><ellipse cx="${f(x+.6)}" cy="${f(yy+.8)}" rx="${f(rx*.55)}" ry="${f(ry*.6)}" fill="${dk(cap,d.ribs?.3:.6)}"/>`}}
+ s+=`<rect x="0" y="0" width="200" height="200" fill="url(#o${u})"/></g><path d="${p}" fill="none" stroke="${dk(cap,.35)}" stroke-width=".8"/>`+cavity();
+ return s}
+
+function coral(d,y,r,u){const k=y?.62:1;let s=`<ellipse cx="100" cy="183" rx="${f(40*k)}" ry="4" fill="#000" opacity=".16"/>`;
+ const br=(x,yy,len,a,dep,wd)=>{const x2=x+Math.cos(a)*len,y2=yy+Math.sin(a)*len,col=dep===0?d.tip:mix(d.cap,"#ffffff",dep*.14);s+=`<line x1="${f(x)}" y1="${f(yy)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${col}" stroke-width="${f(wd)}" stroke-linecap="round"/>`;
+  if(dep>0){const n=r()<.35?3:2;for(let i=0;i<n;i++)br(x2,y2,len*(.66+r()*.14),a+(i-(n-1)/2)*.55+(r()-.5)*.25,dep-1,wd*.66)}};
+ br(100,182,24*k,-Math.PI/2,4,16*k);return s}
+function sparassis(d,y,r,u){const k=y?.6:1,cx=100,cy=182-44*k,R=42*k;let L=[],s=`<ellipse cx="100" cy="183" rx="${f(R+6)}" ry="5" fill="#000" opacity=".16"/>`;
+ for(let i=0;i<46;i++){const a=r()*Math.PI*2,rr=Math.sqrt(r())*R;L.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.85,r()*180])}
+ L.sort((a,b)=>a[1]-b[1]);for(const[x,yy,rot]of L){const col=mix(d.cap,yy>cy?"#000000":"#ffffff",.12*Math.abs(yy-cy)/R);s+=`<ellipse cx="${f(x)}" cy="${f(yy)}" rx="${f(10*k)}" ry="${f(4.5*k)}" transform="rotate(${f(rot)} ${f(x)} ${f(yy)})" fill="${col}" stroke="${dk(d.cap,.25)}" stroke-width=".7"/>`}
+ return s}
+function puff(d,y,r,u){const cx=100,b=182,k=y?.72:1;let s=`<defs>${grad("c"+u,y||d.scl?d.cap:mix(d.cap,"#b89a6a",.6))}</defs>`;
+ if(d.scl){const R=34*k,cy=b-R*.9;s+=`<ellipse cx="${cx}" cy="${b+1}" rx="${f(R+6)}" ry="4.5" fill="#000" opacity=".16"/><ellipse cx="${cx}" cy="${f(cy)}" rx="${f(R)}" ry="${f(R*.88)}" fill="url(#c${u})" stroke="${dk(d.cap,.3)}"/>`;
+  for(let i=0;i<22;i++){const a=r()*Math.PI*2,rr=Math.sqrt(r())*R*.85,x=cx+Math.cos(a)*rr,yy=cy+Math.sin(a)*rr*.8;s+=`<path d="M${f(x-3)} ${f(yy)} l3 -2.5 l3 2.5 l-3 2.5Z" fill="none" stroke="${dk(d.cap,.35)}" stroke-width=".9"/>`}
+  if(!y)s+=`<path d="M${f(cx-R*.62)} ${f(cy-R*.45)} Q${cx} ${f(cy-R*.95)} ${f(cx+R*.62)} ${f(cy-R*.45)} Q${cx} ${f(cy-R*.1)} ${f(cx-R*.62)} ${f(cy-R*.45)}Z" fill="#2e2333"/><path d="M${f(cx-R*.4)} ${f(cy-R*.5)} q10 -6 20 0 t16 -2" stroke="#d8d0d8" stroke-width=".9" fill="none"/>`;
+  return s}
+ const W=30*k,Hh=66*k;const p=`M${f(cx-W*.55)} ${b-3} C${f(cx-W*.5)} ${f(b-Hh*.35)} ${f(cx-W*1.2)} ${f(b-Hh*.6)} ${f(cx-W*.9)} ${f(b-Hh*.92)} C${f(cx-W*.6)} ${f(b-Hh*1.12)} ${f(cx+W*.6)} ${f(b-Hh*1.12)} ${f(cx+W*.9)} ${f(b-Hh*.92)} C${f(cx+W*1.2)} ${f(b-Hh*.6)} ${f(cx+W*.5)} ${f(b-Hh*.35)} ${f(cx+W*.55)} ${b-3}Z`;
+ s+=`<ellipse cx="${cx}" cy="${b+1}" rx="${f(W+6)}" ry="4" fill="#000" opacity=".16"/><path d="${p}" fill="url(#c${u})" stroke="${dk(d.cap,.25)}" stroke-width=".7"/>`;
+ for(let i=0;i<(y?34:18);i++){const x=cx+(r()*2-1)*W*.85,yy=b-Hh*(.45+r()*.55);s+=`<circle cx="${f(x)}" cy="${f(yy)}" r="${f(1+r()*1.3)}" fill="${y?"#fffdf6":"#8a7350"}" stroke="${dk(d.cap,.2)}" stroke-width=".3"/>`}
+ if(!y){s+=`<ellipse cx="${cx}" cy="${f(b-Hh*.98)}" rx="4" ry="2" fill="#4a3c26"/>`;for(let i=0;i<6;i++)s+=`<circle cx="${f(cx-8+r()*16)}" cy="${f(b-Hh-6-i*5)}" r="${f(3+i*1.4)}" fill="#a08a5a" opacity="${f(.35-i*.05)}"/>`}
+ return s}
+function tuber(d,y,r,u){const cx=88,cy=158,R=(y?17:27);let s=`<defs>${grad("c"+u,d.cap)}</defs><rect x="0" y="104" width="200" height="96" fill="var(--soil)"/><rect x="0" y="104" width="200" height="96" fill="#000" opacity=".1"/><path d="M0 104 Q100 98 200 104" stroke="var(--moss)" stroke-width="5" fill="none"/>`;
+ for(let i=0;i<10;i++)s+=`<circle cx="${f(r()*200)}" cy="${f(115+r()*80)}" r="${f(1+r()*2)}" fill="#000" opacity=".15"/>`;
+ let p="";const N=14,pts=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2,rr=R*(.86+r()*.26);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}
+ for(let i=0;i<N;i++){const a=pts[i],bq=pts[(i+1)%N],m=[(a[0]+bq[0])/2,(a[1]+bq[1])/2];p+=(i?"":`M${f((pts[N-1][0]+a[0])/2)} ${f((pts[N-1][1]+a[1])/2)}`)+`Q${f(a[0])} ${f(a[1])} ${f(m[0])} ${f(m[1])}`}
+ s+=`<path d="${p}Z" fill="url(#c${u})" stroke="${dk(d.cap,.3)}"/>`;
+ if(d.warts)for(let i=0;i<40;i++){const a=r()*Math.PI*2,rr=Math.sqrt(r())*R*.85;s+=`<path d="M${f(cx+Math.cos(a)*rr-1.8)} ${f(cy+Math.sin(a)*rr+1.4)} l1.8 -3 l1.8 3Z" fill="#4a4040"/>`}
+ if(!y){const sx=158,sy=166,sr=19;s+=`<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${d.gl}" stroke="${d.cap}" stroke-width="3"/>`;for(let i=0;i<6;i++){const a=r()*6;s+=`<path d="M${f(sx+Math.cos(a)*sr*.8)} ${f(sy+Math.sin(a)*sr*.8)} Q${f(sx+(r()-.5)*14)} ${f(sy+(r()-.5)*14)} ${f(sx-Math.cos(a+1)*sr*.7)} ${f(sy-Math.sin(a+1)*sr*.7)}" stroke="#f6f1e6" stroke-width="1" fill="none"/>`}}
+ return s}
+function shelf(d,y,r,u){let s=`<defs>${grad("c"+u,d.cap)}</defs><rect x="10" y="0" width="44" height="200" fill="#6b5240"/>`;
+ for(let i=0;i<9;i++)s+=`<path d="M${f(16+r()*32)} ${f(r()*190)} v${f(14+r()*20)}" stroke="#4f3b2d" stroke-width="2" stroke-linecap="round"/>`;
+ const L=y?[[110,20]]:d.many?[[62,58],[94,66],[126,60],[156,46]]:d.tongue?[[98,74]]:[[74,60],[108,70],[140,54]];
+ for(const[yy,l]of L){const th=d.tongue?22:12;s+=`<path d="M52 ${yy-th} C${f(52+l*.6)} ${yy-th-16} ${f(52+l*1.05)} ${yy-th+2} ${f(52+l)} ${yy} C${f(52+l*.8)} ${yy+10} ${f(52+l*.3)} ${yy+8} 52 ${yy+6}Z" fill="url(#c${u})" stroke="${dk(d.cap,.3)}" stroke-width=".8"/><path d="M53 ${yy+5} C${f(52+l*.3)} ${yy+7} ${f(52+l*.78)} ${yy+9} ${f(52+l-1)} ${yy+1}" stroke="${d.g}" stroke-width="3" fill="none"/>`}
+ return s}
+function ear(d,y,r,u){let s=`<defs>${grad("c"+u,d.cap)}</defs><path d="M0 64 Q100 54 200 70" stroke="#6b5240" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+ const L=y?[[100,.5]]:[[60,.85],[112,1],[158,.75]];for(const[x,k]of L){const w=34*k,h=48*k;s+=`<path d="M${f(x-w*.4)} 68 C${f(x-w)} ${f(68+h*.4)} ${f(x-w*.5)} ${f(68+h)} ${f(x)} ${f(68+h*.95)} C${f(x+w*.6)} ${f(68+h)} ${f(x+w*.8)} ${f(68+h*.3)} ${f(x+w*.3)} 68Z" fill="url(#c${u})" opacity=".95" stroke="${dk(d.cap,.3)}"/><path d="M${f(x-w*.2)} ${f(72)} Q${f(x-w*.45)} ${f(68+h*.5)} ${f(x)} ${f(68+h*.8)} M${f(x+w*.1)} 72 Q${f(x+w*.35)} ${f(68+h*.4)} ${f(x+w*.15)} ${f(68+h*.7)}" stroke="${dk(d.cap,.35)}" stroke-width="1.3" fill="none"/>`}
+ return s}
+const FN={ag:agaric,fu:funnel,mo:(d,y,r,u)=>morel(d,y,r,u,0),gy:(d,y,r,u)=>morel(d,y,r,u,1),co:coral,sp:sparassis,pu:puff,tu:tuber,sh:shelf,ea:ear};
+function art(sp,young,ctx){const d=sp.d,u=(ctx+sp.id+(young?"y":"m")).replace(/[^a-z0-9]/gi,""),r=rng(sp.id+(young?"y":"m"));
+ const gr=["tu","sh","ea"].includes(d.s)?"":ground(d,r);
+ return`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${sp.la}, ${young?"stadio giovane":"stadio maturo"} (illustrazione)">${gr}${FN[d.s](d,young,r,u)}</svg>`}
+
+/* ---------- interfaccia ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+S.sort((a,b)=>a.la.localeCompare(b.la));
+const BY=Object.fromEntries(S.map(s=>[s.id,s]));
+const LINKS=S.map(s=>[s.la,s.id]).sort((a,b)=>b[0].length-a[0].length);
+function linkify(t){let h=esc(t);for(const[la,id]of LINKS)h=h.split(la).join(`\u0001${id}\u0002`);return h.replace(/\u0001([a-z-]+)\u0002/g,(m,id)=>`<a href="#${id}"><i>${esc(BY[id].la)}</i></a>`)}
+const badge=e=>`<span class="b b-${e}">${ED[e]}</span>`;
+const div=o=>ASC.includes(o)?"Ascomycota":"Basidiomycota",cls=o=>ASC.includes(o)?"Pezizomycetes":"Agaricomycetes";
+let st={q:"",fam:"",tp:"",se:"",ed:[]};
+try{const v=JSON.parse(localStorage.getItem("funghi-f")||"null");if(v&&typeof v==="object")st=Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem("funghi-f",JSON.stringify(st))}catch(e){}};
+
+$("#sub").textContent=`${S.length} specie d'Italia, dalle commestibili alle mortali`;
+$("#mini").innerHTML=["boletus-edulis","amanita-muscaria","cantharellus-cibarius","morchella-esculenta"].map(id=>art(BY[id],0,"h")).join("");
+const fams=[...new Set(S.map(s=>s.fa))].sort();
+$("#fFam").insertAdjacentHTML("beforeend",fams.map(x=>`<option>${esc(x)}</option>`).join(""));
+$("#fTp").insertAdjacentHTML("beforeend",Object.entries(TP).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join(""));
+$("#chips").innerHTML=Object.entries(ED).map(([k,v])=>`<button class="chip" type="button" data-e="${k}" aria-pressed="false"><i style="background:${EDC[k]}"></i>${v}</button>`).join("");
+const cardArt={};
+function list(){
+ const q=norm(st.q.trim());
+ const L=S.filter(s=>(!st.ed.length||st.ed.includes(s.ed))&&(!st.fam||s.fa===st.fam)&&(!st.tp||s.tp===st.tp)&&(!st.se||s.st.includes(st.se))&&(!q||norm([s.la,s.it.join(" "),s.fa,s.or].join(" ")).includes(q)));
+ $("#count").textContent=`${L.length} ${L.length===1?"specie":"specie"} su ${S.length}`;
+ $("#grid").innerHTML=L.length?L.map(s=>`<a class="card" href="#${s.id}"><div class="art">${cardArt[s.id]||(cardArt[s.id]=art(s,0,"g"))}</div><div class="tx"><span class="la">${esc(s.la)}</span><span class="it">${esc(s.it.join(", "))}</span>${badge(s.ed)}</div></a>`).join(""):`<p class="empty">Nessuna specie corrisponde ai filtri. Prova a togliere qualche filtro.</p>`;
+ for(const b of document.querySelectorAll(".chip"))b.setAttribute("aria-pressed",st.ed.includes(b.dataset.e)?"true":"false");
+ $("#q").value=st.q;$("#fFam").value=st.fam;$("#fTp").value=st.tp;$("#fSe").value=st.se}
+$("#q").addEventListener("input",e=>{st.q=e.target.value;save();list()});
+for(const[id,key]of[["#fFam","fam"],["#fTp","tp"],["#fSe","se"]])$(id).addEventListener("change",e=>{st[key]=e.target.value;save();list()});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.e;st.ed=st.ed.includes(k)?st.ed.filter(x=>x!==k):[...st.ed,k];save();list()});
+
+function detail(s){
+ const bad=["tox","vel","mor"].includes(s.ed),syn=s.sy.map(k=>SY[k]);
+ const i=S.indexOf(s),pv=S[(i-1+S.length)%S.length],nx=S[(i+1)%S.length];
+ const qn=encodeURIComponent(s.la);
+ const cook=s.cu?linkify(s.cu):bad?"Non commestibile: non va mai consumato, né crudo né cotto.":s.ed==="sco"?"Sconsigliato: gli Ispettorati micologici ne sconsigliano il consumo.":"Cuocere sempre a fondo.";
+ return`<a class="back" href="#specie">← Tutte le specie</a>
+ <div class="dh"><p class="fm">${esc(s.fa)} · ${esc(s.or)} · ${esc(TP[s.tp])}</p><h2>${esc(s.la)} <small>${esc(s.au)}</small></h2><p class="vo">${esc(s.it.join(" · "))}</p>${badge(s.ed)}</div>
+ <div class="plates"><figure>${art(s,1,"d")}<figcaption>Stadio giovane</figcaption></figure><figure>${art(s,0,"d")}<figcaption>Stadio maturo</figcaption></figure></div>
+ <p class="note">Illustrazioni schematiche dei caratteri distintivi, non fotografie. Foto reali di esemplari giovani e maturi: <a href="https://commons.wikimedia.org/w/index.php?search=${qn}&title=Special:MediaSearch&type=image">Wikimedia Commons</a> · <a href="https://it.wikipedia.org/w/index.php?search=${qn}">Wikipedia</a></p>
+ <section class="tox${bad||s.ed==="con"?" bad":""}"><h3>${ED[s.ed]}</h3><dl>
+  ${syn.length?`<dt>Sindrome</dt><dd>${syn.map(x=>`<a href="#sindromi">${esc(x.n)}</a>`).join(", ")}${s.ed==="con"?" se crudo o poco cotto":""}</dd><dt>Latenza</dt><dd>${esc(syn.map(x=>x.lat).join("; "))}</dd><dt>Sostanze</dt><dd>${esc(syn.map(x=>x.tx).join(" "))}</dd>`:`<dt>Tossicità</dt><dd>Nessuna sostanza tossica nota se ben identificato, sano e cucinato correttamente.</dd>`}
+  <dt>Precauzioni</dt><dd>${linkify(s.pr)}</dd></dl></section>
+ <div class="cols">
+  <section><h3>Descrizione</h3><dl><dt>Cappello</dt><dd>${esc(s.ca)}</dd><dt>${IML[s.tp]}</dt><dd>${esc(s.im)}</dd><dt>Gambo</dt><dd>${esc(s.ga)}</dd><dt>Carne e odore</dt><dd>${esc(s.cn)}</dd><dt>Sporata</dt><dd>${esc(s.sp)}</dd></dl></section>
+  <section><h3>Habitat e stagione</h3><p>${esc(s.ha)}</p><p><b>${esc(s.se)}</b> · ${s.st.map(x=>SEA[x]).join(", ")}</p></section>
+  <section><h3>Confusioni pericolose</h3><p>${linkify(s.co)}</p></section>
+  <section><h3>In cucina</h3><p>${cook}</p></section>
+  <section class="wide"><h3>Classificazione</h3><dl><dt>Divisione</dt><dd>${div(s.or)}</dd><dt>Classe</dt><dd>${cls(s.or)}</dd><dt>Ordine</dt><dd>${esc(s.or)}</dd><dt>Famiglia</dt><dd>${esc(s.fa)}</dd><dt>Genere</dt><dd><i>${esc(s.la.split(" ")[0])}</i></dd><dt>Specie</dt><dd><i>${esc(s.la)}</i> ${esc(s.au)}</dd></dl></section>
+ </div>
+ <div class="pn"><a href="#${pv.id}">← <i>${esc(pv.la)}</i></a><a href="#${nx.id}"><i>${esc(nx.la)}</i> →</a></div>`}
+
+function tax(){const T={};for(const s of S){(T[div(s.or)]??={});(T[div(s.or)][s.or]??={});(T[div(s.or)][s.or][s.fa]??=[]).push(s)}
+ return Object.keys(T).sort().map(dv=>Object.keys(T[dv]).sort().map(o=>`<details open><summary>${esc(o)} <span style="color:var(--mute);font-size:15px;font-family:'Source Sans 3'">${dv} · ${cls(o)}</span></summary><div class="in">${Object.keys(T[dv][o]).sort().map(fm=>`<h4>${esc(fm)} <span>(${T[dv][o][fm].length})</span></h4><ul>${T[dv][o][fm].map(s=>`<li><a href="#${s.id}"><span class="dot" style="background:${EDC[s.ed]}" title="${ED[s.ed]}"></span><i>${esc(s.la)}</i><span style="color:var(--mute)">${esc(s.it[0])}</span></a></li>`).join("")}</ul>`).join("")}</div></details>`).join("")).join("")}
+function syn(){const ord=["fal","ore","gir","pax","rab","pan","mus","gas","cop","neu"];
+ return ord.map(k=>{const x=SY[k],sp=S.filter(s=>s.sy.includes(k));return`<section><h3>${esc(x.n)}</h3><p class="lat">${badge(x.g)} ${esc(x.lat)}</p><p><b>Sostanze:</b> ${esc(x.tx)}</p><p><b>Sintomi:</b> ${esc(x.si)}</p><p><b>Specie nell'atlante:</b> ${sp.map(s=>`<a href="#${s.id}"><i>${esc(s.la)}</i></a>`).join(", ")}</p></section>`}).join("")}
+$("#tax").innerHTML=tax();$("#syn").innerHTML=syn();
+
+const VIEWS=["specie","famiglie","sindromi","sicurezza","fonti"];
+function route(){const h=decodeURIComponent(location.hash.slice(1));let v=VIEWS.includes(h)?h:BY[h]?"det":"specie";
+ for(const el of document.querySelectorAll(".view"))el.classList.toggle("on",el.id==="v-"+v);
+ for(const a of document.querySelectorAll("nav.tabs a")){if(a.dataset.v===(v==="det"?"specie":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+ if(v==="det"){$("#v-det").innerHTML=detail(BY[h]);document.title=BY[h].la+" · Atlante dei funghi"}else document.title="Atlante dei funghi";
+ if(v==="specie")list();
+ window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
