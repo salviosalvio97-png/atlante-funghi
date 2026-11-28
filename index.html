@@ -89,6 +89,10 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
 .cols h3{font-size:21px;margin-bottom:10px}
 .cols p{margin:0 0 8px}
 .cols .wide{grid-column:1/-1}
+.boxes2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:0 0 22px}
+.boxes2 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.boxes2 h3{font-size:21px;margin:0 0 6px}
+.boxes2 p,.boxes2 ul{margin:0 0 10px}.boxes2 li{margin-bottom:5px}
 .vh2{font-size:clamp(22px,3vw,28px);margin:26px 0 6px}
 .tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .rutab{border-collapse:collapse;min-width:1100px;font-size:14.5px;line-height:1.4}
@@ -151,6 +155,7 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
   </div>
   <nav class="tabs" aria-label="Sezioni">
    <a href="#specie" data-v="specie">Specie</a>
+   <a href="#funghi" data-v="funghi">I funghi</a>
    <a href="#famiglie" data-v="famiglie">Famiglie</a>
    <a href="#russule" data-v="russule">Russule</a>
    <a href="#boleti" data-v="boleti">Boleti</a>
@@ -176,6 +181,90 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
  </section>
 
  <section class="view" id="v-det" aria-live="polite"></section>
+
+ <section class="view" id="v-funghi">
+  <h2 class="vh">Che cosa sono i funghi</h2>
+  <p class="lead">I funghi non sono piante e non sono animali: formano un regno a sé, il regno <i>Fungi</i>. Quello che raccogliamo nel bosco è solo il «frutto» di un organismo molto più grande, che vive nascosto nel terreno, nel legno o dentro altri esseri viventi.</p>
+
+  <div class="boxes2">
+   <section>
+    <h3>Un regno a sé</h3>
+    <p>A differenza delle piante, i funghi non hanno clorofilla e non fanno la fotosintesi: devono procurarsi il cibo già pronto, come gli animali (sono <b>eterotrofi</b>). Non lo inghiottono però: lo digeriscono all'esterno, liberando enzimi nell'ambiente, e poi assorbono le sostanze sciolte attraverso le pareti delle loro cellule.</p>
+    <p>Le pareti delle cellule dei funghi sono fatte di <b>chitina</b>, la stessa sostanza della corazza degli insetti, e non di cellulosa come nelle piante; come riserva accumulano glicogeno, come gli animali, e non amido. Per questo gli studi sul DNA dicono che i funghi sono più vicini agli animali che alle piante.</p>
+    <p>Sono un mondo in gran parte sconosciuto: secondo il rapporto 2023 dei Royal Botanic Gardens di Kew esistono probabilmente circa 2,5 milioni di specie, di cui solo 155.000 sono state identificate finora.</p>
+   </section>
+   <section>
+    <h3>Micelio, ife e corpo fruttifero</h3>
+    <p>Il vero fungo è il <b>micelio</b>: un intreccio di filamenti sottilissimi, le <b>ife</b>, che si estende nel terreno, nella lettiera, nel legno marcio o nelle radici degli alberi. Può vivere per decenni o secoli senza mai mostrarsi.</p>
+    <p>Quando le condizioni sono adatte (umidità, temperatura, nutrimento), il micelio produce il <b>corpo fruttifero</b> o carpoforo: il «fungo» che vediamo. Il suo unico compito è produrre e disperdere le spore; dura pochi giorni o poche settimane. Per questo raccogliere un fungo non uccide l'organismo, purché non si danneggi il micelio rastrellando o calpestando il terreno.</p>
+    <p>Un micelio può diventare enorme. Il più grande conosciuto è un <a href="#armillaria-ostoyae"><i>Armillaria ostoyae</i></a> dell'Oregon (USA), che, secondo il Guinness dei primati, occupa 965 ettari, pari a 1.350 campi da calcio; la sua età è stimata in almeno 2.400 anni, ma potrebbe arrivare a 8.650.</p>
+   </section>
+   <section>
+    <h3>Le parti del corpo fruttifero</h3>
+    <ul>
+     <li><b>Cappello</b>: la parte superiore, ricoperta dalla <b>cuticola</b>, che può essere liscia, viscida, vellutata, squamosa o screpolata.</li>
+     <li><b>Imenoforo</b>: la parte sotto il cappello dove si formano le spore. Può essere fatto di <b>lamelle</b> (agarici, russule, amanite), <b>tubuli e pori</b> (boleti), <b>aculei</b> (steccherini), <b>pieghe</b> (finferli) o essere chiuso dentro il fungo (vesce, tartufi).</li>
+     <li><b>Gambo</b>: sostiene il cappello; può essere pieno, cavo, fibroso, gessoso, con reticolo, punteggiature o squame.</li>
+     <li><b>Anello</b>: resto del velo parziale che nel giovane protegge le lamelle; resta come un collare sul gambo.</li>
+     <li><b>Volva</b>: resto del velo generale che avvolge tutto il fungo giovane (l'«ovolo»); rimane come un sacco alla base del gambo. È tipica delle amanite, comprese quelle mortali: per questo il fungo va estratto intero.</li>
+     <li><b>Cortina</b>: velo a ragnatela tipico dei cortinari.</li>
+     <li><b>Carne</b>: può cambiare colore al taglio (viraggio), avere odori e sapori caratteristici o, nei lattari, emettere lattice.</li>
+    </ul>
+   </section>
+   <section>
+    <h3>Le spore e la riproduzione</h3>
+    <p>I funghi si riproducono con le <b>spore</b>, cellule microscopiche prodotte a milioni o miliardi da ogni corpo fruttifero e trasportate dal vento, dall'acqua, dagli insetti e dagli animali. Una spora che cade nel posto giusto germina e forma un nuovo micelio; due miceli compatibili si uniscono e solo allora possono produrre funghi.</p>
+    <p>Il colore delle spore in massa (la <b>sporata</b>) aiuta a riconoscere le specie: si ottiene appoggiando il cappello su un foglio per qualche ora. Può essere bianca, crema, gialla, rosa, bruna, bruno-ruggine, viola o nera.</p>
+    <p>Nei <b>basidiomiceti</b> le spore nascono di solito a quattro a quattro all'esterno di cellule a forma di clava, i basidi; negli <b>ascomiceti</b> nascono, di solito otto, dentro sacchetti chiamati aschi.</p>
+   </section>
+  </div>
+
+  <h2 class="vh">Come vivono: saprofiti, simbionti e parassiti</h2>
+  <p class="lead">Il modo in cui un fungo si procura il cibo spiega dove cresce, perché compare vicino a certi alberi e perché alcuni si coltivano e altri no. Sotto ogni gruppo trovi le specie dell'atlante che ne fanno parte; nella scheda di ogni specie è indicato il suo modo di vita.</p>
+  <div class="boxes2" id="ecogroups"></div>
+
+  <div class="boxes2">
+   <section>
+    <h3>Come si classificano</h3>
+    <p>Come per gli altri esseri viventi, ogni specie ha un nome scientifico in latino formato da genere e specie (ad esempio <a href="#boletus-edulis"><i>Boletus edulis</i></a>), seguito dal nome di chi l'ha descritta. Le specie simili sono riunite in generi, i generi in famiglie, le famiglie in ordini, classi e divisioni.</p>
+    <p>Quasi tutti i funghi che si raccolgono appartengono a due divisioni:</p>
+    <ul>
+     <li><b>Basidiomycota</b> (basidiomiceti): funghi a lamelle, boleti, finferli, vesce, funghi a mensola sugli alberi, orecchio di Giuda.</li>
+     <li><b>Ascomycota</b> (ascomiceti): spugnole, tartufi, gyromitre, ma anche lieviti e molte muffe.</li>
+    </ul>
+    <p>Esistono poi gruppi microscopici, come i funghi delle micorrize arbuscolari (Glomeromycota) e i chitridiomiceti acquatici.</p>
+    <p>Dagli anni 2000 lo studio del DNA ha cambiato molti nomi: ad esempio <i>Boletus luridus</i> oggi si chiama <a href="#suillellus-luridus"><i>Suillellus luridus</i></a> e <i>Boletus satanas</i> si chiama <a href="#rubroboletus-satanas"><i>Rubroboletus satanas</i></a>. Nell'atlante trovi i nomi attuali con i sinonimi più usati. La sezione <a href="#famiglie">Famiglie</a> mostra la classificazione completa.</p>
+   </section>
+   <section>
+    <h3>Quando e dove nascono</h3>
+    <ul>
+     <li><b>Acqua</b>: dopo una pioggia abbondante, i funghi compaiono di solito dopo 7-15 giorni, se nel frattempo il terreno non si asciuga.</li>
+     <li><b>Temperatura</b>: ogni specie ha le sue preferenze; molti funghi dei boschi crescono tra 10 e 20 °C. Le gelate fermano quasi tutte le crescite.</li>
+     <li><b>Stagioni</b>: in primavera spugnole, prugnoli e marzuoli; in estate e autunno la maggior parte delle specie; in inverno alcuni funghi del legno.</li>
+     <li><b>Terreno</b>: alcune specie vogliono suoli calcarei, altre acidi; altre ancora crescono solo sotto certi alberi.</li>
+     <li><b>La luna</b> non ha effetti dimostrati sulla nascita dei funghi.</li>
+    </ul>
+   </section>
+   <section>
+    <h3>Perché sono importanti</h3>
+    <ul>
+     <li><b>Riciclano la materia</b>: senza i funghi decompositori i boschi sarebbero sepolti sotto foglie e tronchi morti. Sono tra i pochi organismi capaci di demolire la lignina del legno.</li>
+     <li><b>Nutrono le piante</b>: secondo Kew, si stima che circa il 90% delle specie di piante viventi abbia associazioni con funghi micorrizici.</li>
+     <li><b>Sono cibo e medicina</b>: lieviti per pane, vino e birra; muffe per i formaggi; la penicillina e altri farmaci vengono dai funghi.</li>
+     <li><b>Possono essere pericolosi</b>: alcune specie sono velenose o mortali, altre causano malattie a piante, animali e persone.</li>
+    </ul>
+   </section>
+   <section>
+    <h3>Raccogliere con rispetto</h3>
+    <ul>
+     <li>Non rastrellare il terreno e non distruggere i funghi che non raccogli: anche quelli velenosi hanno un ruolo nel bosco.</li>
+     <li>Lascia gli esemplari troppo giovani e quelli vecchi, che stanno spargendo le spore.</li>
+     <li>Usa un cesto aerato, che lascia cadere le spore mentre cammini.</li>
+     <li>Rispetta le leggi regionali su tesserino, quantità, giorni e orari: le trovi in <a href="#sicurezza">Regole e emergenza</a>.</li>
+    </ul>
+   </section>
+  </div>
+ </section>
 
  <section class="view" id="v-famiglie">
   <h2 class="vh">Classificazione</h2>
@@ -1829,6 +1918,37 @@ S.sort((a,b)=>a.la.localeCompare(b.la));
 const BY=Object.fromEntries(S.map(s=>[s.id,s]));
 /* RUSSULE: caratteri per il riconoscimento. cu=cuticola, la=lamelle, sp=sporata, sa=sapore, od=odore, vi=viraggi, rx=reazioni chimiche, ho=alberi e ambiente, di=come distinguerla */
 /* BOLETI: caratteri per il riconoscimento. cu=cappello, po=tubuli e pori, ga=gambo, cn=carne e viraggio, os=odore e sapore, ho=alberi e terreno, di=come distinguerlo */
+/* Modo di vita delle specie: mic = simbionte micorrizico, sap = saprofita del suolo, lig = saprofita del legno, par = parassita. n = nota facoltativa */
+const ECOG={
+mic:{n:"Simbionti micorrizici",d:"Vivono in società con le radici degli alberi (micorriza, da «fungo» e «radice»). Il micelio avvolge le radici sottili e si spinge nel terreno molto più lontano di loro: porta all'albero acqua, fosforo e azoto e in cambio riceve zuccheri prodotti con la fotosintesi. Ogni specie ha i suoi alberi preferiti: il porcino sotto faggi, castagni, abeti e querce, il porcinello sotto le betulle, il pinarolo sotto i pini. Per questo i funghi micorrizici non si possono coltivare come i prataioli, e si trovano solo vicino agli alberi giusti. Le micorrize che formano funghi visibili si chiamano ectomicorrize; quelle arbuscolari, le più diffuse nelle piante erbacee, non producono funghi da raccogliere."},
+sap:{n:"Saprofiti del suolo e dei prati",d:"Si nutrono di materia organica morta: foglie, aghi, erba, humus, sterco. Decompongono ciò che altri organismi non riescono a digerire e restituiscono al terreno i nutrienti. Molti crescono in cerchio, allargandosi ogni anno (i «cerchi delle streghe» nei prati). Alcuni si coltivano facilmente su substrati preparati, come i prataioli (Agaricus bisporus) e i Coprinus."},
+lig:{n:"Saprofiti del legno",d:"Vivono su tronchi, ceppi, rami e radici morti, che demoliscono. Quelli che degradano la lignina lasciano il legno bianco e fibroso (carie bianca); quelli che degradano la cellulosa lo lasciano bruno e friabile, a cubetti (carie bruna). Molti si coltivano su tronchetti o paglia, come i pleuroti e il pioppino. Attenzione: tra i piccoli funghi bruni del legno ci sono specie mortali come Galerina marginata."},
+par:{n:"Parassiti",d:"Attaccano organismi vivi, di solito alberi indeboliti, sottraendo nutrimento e causando carie del legno, marciumi radicali e la morte della pianta. Molti continuano poi a vivere da saprofiti sul legno morto. Le armillarie (chiodini) sono tra i parassiti più dannosi dei boschi e dei frutteti. Altri funghi parassitano insetti (Cordyceps) o altri funghi."}
+};
+const EC={
+"amanita-phalloides":"mic","amanita-verna":"mic","amanita-virosa":"mic","amanita-muscaria":"mic","amanita-pantherina":"mic","amanita-caesarea":"mic","amanita-rubescens":"mic",
+"boletus-edulis":"mic","boletus-aereus":"mic","boletus-reticulatus":"mic","boletus-pinophilus":"mic","tylopilus-felleus":"mic","rubroboletus-satanas":"mic","neoboletus-luridiformis":"mic","suillus-luteus":"mic","leccinum-scabrum":"mic",
+"cantharellus-cibarius":"mic","omphalotus-olearius":["lig","Saprofita del legno, a volte parassita debole di olivi e querce."],"craterellus-cornucopioides":"mic",
+"macrolepiota-procera":"sap","lepiota-brunneoincarnata":"sap","agaricus-campestris":"sap","agaricus-xanthodermus":"sap",
+"pleurotus-ostreatus":["lig","Saprofita del legno, a volte parassita debole di alberi indeboliti."],"pleurotus-eryngii":["par","Parassita debole delle radici di Eryngium (cardo di campo), poi saprofita."],
+"armillaria-mellea":["par","Parassita di alberi e arbusti, poi saprofita sul legno morto."],"hypholoma-fasciculare":"lig","galerina-marginata":"lig",
+"russula-cyanoxantha":"mic","russula-emetica":"mic","lactarius-deliciosus":"mic","lactarius-torminosus":"mic",
+"morchella-esculenta":["sap","Saprofita, in alcune fasi probabilmente associata alle radici di alcuni alberi."],"gyromitra-esculenta":"sap",
+"clitocybe-nebularis":"sap","clitocybe-rivulosa":"sap","inocybe-erubescens":"mic","cortinarius-orellanus":"mic","cortinarius-rubellus":"mic","entoloma-sinuatum":"mic",
+"calocybe-gambosa":"sap","tricholoma-equestre":"mic","tricholoma-pardinum":"mic","coprinus-comatus":"sap","coprinopsis-atramentaria":"sap",
+"hydnum-repandum":"mic","fistulina-hepatica":["par","Parassita di querce e castagni, causa una carie bruna del legno."],"laetiporus-sulphureus":["par","Parassita di latifoglie (querce, salici, robinie), causa una carie bruna."],
+"lycoperdon-perlatum":"sap","scleroderma-citrinum":"mic","tuber-magnatum":"mic","tuber-melanosporum":"mic",
+"sparassis-crispa":["par","Parassita delle radici dei pini, causa una carie bruna."],"hygrophorus-marzuolus":"mic","paxillus-involutus":"mic","ramaria-formosa":"mic",
+"lepista-nuda":"sap","marasmius-oreades":["sap","Saprofita dei prati, forma i classici cerchi delle streghe."],
+"desarmillaria-tabescens":["par","Parassita di querce e alberi da frutto, poi saprofita."],"armillaria-ostoyae":["par","Parassita delle conifere, poi saprofita: è l'organismo più grande conosciuto."],
+"kuehneromyces-mutabilis":"lig","cyclocybe-aegerita":["lig","Saprofita del legno, soprattutto pioppi e salici; a volte parassita debole."],
+"russula-virescens":"mic","russula-vesca":"mic","russula-aurea":"mic","russula-foetens":"mic","butyriboletus-regius":"mic",
+"craterellus-lutescens":"mic","craterellus-tubaeformis":"mic","morchella-elata":["sap","Saprofita, spesso su terreni smossi o bruciati."],"morchella-semilibera":"sap","verpa-bohemica":"sap","gyromitra-gigas":"sap",
+"auricularia-auricula-judae":["lig","Saprofita del legno, a volte parassita debole del sambuco."],
+"russula-heterophylla":"mic","russula-xerampelina":"mic","russula-integra":"mic","russula-olivacea":"mic","russula-nigricans":"mic","russula-delica":"mic","russula-sardonia":"mic","russula-fellea":"mic","russula-ochroleuca":"mic","russula-nobilis":"mic","russula-rosea":"mic","russula-mustelina":"mic",
+"suillellus-luridus":"mic","rubroboletus-legaliae":"mic","imperator-rhodopurpureus":"mic","caloboletus-calopus":"mic","caloboletus-radicans":"mic","cyanoboletus-pulverulentus":"mic","butyriboletus-appendiculatus":"mic","imleria-badia":"mic","xerocomus-subtomentosus":"mic","hemileccinum-impolitum":"mic","leccinum-aurantiacum":"mic","suillus-granulatus":"mic","gyroporus-cyanescens":"mic",
+"chalciporus-piperatus":["par","Probabilmente parassita del micelio di Amanita muscaria, accanto alla quale cresce spesso."]
+};
 const BO={
 "boletus-edulis":{cu:"Bruno chiaro, bruno-castano o nocciola, spesso con un orlo biancastro al margine; liscio, un po' viscido col bagnato.",po:"Bianchi da giovane, poi giallo-verdastri e infine verde oliva; immutabili al tocco.",ga:"Panciuto poi cilindrico, biancastro o nocciola, con un reticolo bianco fine ben visibile in alto.",cn:"Bianca, soda, immutabile; rosso-vinosa appena sotto la cuticola.",os:"Odore gradevole fungino; sapore dolce, di nocciola.",ho:"Faggio, abete rosso, castagno, querce; montagna e collina.",di:"Dei quattro porcini ha il cappello più chiaro e il reticolo bianco. Da Tylopilus felleus: pori mai rosati e sapore dolce. Da Caloboletus: carne immutabile e non amara."},
 "boletus-aereus":{cu:"Bruno scuro, quasi nero, bruno-bronzo, vellutato e asciutto, spesso con chiazze più chiare.",po:"Bianchi poi giallo-verdastri, immutabili.",ga:"Massiccio, bruno nocciola, con un reticolo bruno fine.",cn:"Bianca, molto soda, immutabile.",os:"Gradevole; sapore dolce.",ho:"Latifoglie termofile: querce, castagno, faggio in zone calde.",di:"Il cappello quasi nero e asciutto lo separa da Boletus edulis; da Boletus reticulatus per la carne più soda e il cappello più scuro."},
@@ -1919,7 +2039,7 @@ function detail(s){
   <section class="wide"><h3>Descrizione</h3><dl><dt>${["asc","gas","cor","pol","gel"].includes(s.tp)?"Corpo fruttifero":"Cappello"}</dt><dd>${esc(s.ca)}</dd><dt>${IML[s.tp]}</dt><dd>${esc(s.im)}</dd><dt>Gambo</dt><dd>${esc(s.ga)}</dd><dt>Carne</dt><dd>${esc(s.cn)}</dd>${s.os?`<dt>Odore e sapore</dt><dd>${esc(s.os)}</dd>`:""}${s.vir?`<dt>Viraggio al taglio</dt><dd class="vir">${linkify(s.vir)}</dd>`:""}<dt>Sporata</dt><dd>${esc(s.sp)}</dd></dl></section>
   ${BO[s.id]?`<section class="wide ruid"><h3>Riconoscere questo boleto</h3><p class="note">Guarda il fungo da tutti i lati e taglialo a metà: pori, gambo e carne al taglio sono decisivi. <a href="#boleti">Guida al riconoscimento dei boleti</a></p><dl><dt>Cappello</dt><dd>${esc(BO[s.id].cu)}</dd><dt>Tubuli e pori</dt><dd>${esc(BO[s.id].po)}</dd><dt>Gambo</dt><dd>${esc(BO[s.id].ga)}</dd><dt>Carne al taglio</dt><dd>${esc(BO[s.id].cn)}</dd><dt>Odore e sapore</dt><dd>${esc(BO[s.id].os)}</dd><dt>Alberi e terreno</dt><dd>${esc(BO[s.id].ho)}</dd><dt>Come distinguerlo</dt><dd>${linkify(BO[s.id].di)}</dd></dl></section>`:""}
   ${RU[s.id]?`<section class="wide ruid"><h3>Riconoscere questa russula</h3><p class="note">Le russule si somigliano molto: confronta tutti i caratteri, non solo il colore. <a href="#russule">Guida al riconoscimento delle russule</a></p><dl><dt>Cuticola</dt><dd>${esc(RU[s.id].cu)}</dd><dt>Lamelle</dt><dd>${esc(RU[s.id].la)}</dd><dt>Sporata</dt><dd>${esc(RU[s.id].sp)}</dd><dt>Sapore</dt><dd>${esc(RU[s.id].sa)}</dd><dt>Odore</dt><dd>${esc(RU[s.id].od)}</dd><dt>Viraggi</dt><dd>${esc(RU[s.id].vi)}</dd><dt>Reazioni chimiche</dt><dd>${esc(RU[s.id].rx)}</dd><dt>Alberi e ambiente</dt><dd>${esc(RU[s.id].ho)}</dd><dt>Come distinguerla</dt><dd>${linkify(RU[s.id].di)}</dd></dl></section>`:""}
-  <section><h3>Habitat e stagione</h3><p>${esc(s.ha)}</p><p><b>${esc(s.se)}</b> · ${s.st.map(x=>SEA[x]).join(", ")}</p></section>
+  <section><h3>Habitat e stagione</h3><p>${esc(s.ha)}</p>${EC[s.id]?(()=>{const e=Array.isArray(EC[s.id])?EC[s.id]:[EC[s.id]];return`<p><b>Modo di vita:</b> <a href="#funghi">${e[1]?esc(e[1]):({mic:"Simbionte micorrizico (vive in società con le radici degli alberi).",sap:"Saprofita: si nutre di materia organica morta nel terreno.",lig:"Saprofita del legno morto.",par:"Parassita."})[e[0]]}</a></p>`})():""}<p><b>${esc(s.se)}</b> · ${s.st.map(x=>SEA[x]).join(", ")}</p></section>
   <section><h3>Confusioni pericolose</h3><p>${linkify(s.co)}</p></section>
   <section><h3>In cucina</h3><p>${cook}</p></section>
   <section class="wide"><h3>Classificazione</h3><dl><dt>Divisione</dt><dd>${div(s.or)}</dd><dt>Classe</dt><dd>${cls(s.or)}</dd><dt>Ordine</dt><dd>${esc(s.or)}</dd><dt>Famiglia</dt><dd>${esc(s.fa)}</dd><dt>Genere</dt><dd><i>${esc(s.la.split(" ")[0])}</i></dd><dt>Specie</dt><dd><i>${esc(s.la)}</i> ${esc(s.au)}</dd></dl></section>
@@ -1932,6 +2052,7 @@ function syn(){const ord=["fal","ore","gir","pax","rab","pan","mus","gas","cop",
  return ord.map(k=>{const x=SY[k],sp=S.filter(s=>s.sy.includes(k));return`<section><h3>${esc(x.n)}</h3><p class="lat">${badge(x.g)} ${esc(x.lat)}</p><p><b>Sostanze:</b> ${esc(x.tx)}</p><p><b>Sintomi:</b> ${esc(x.si)}</p><p><b>Specie nell'atlante:</b> ${sp.map(s=>`<a href="#${s.id}"><i>${esc(s.la)}</i></a>`).join(", ")}</p></section>`}).join("")}
 $("#rutab").innerHTML=`<thead><tr><th>Specie</th><th>Cappello e cuticola</th><th>Lamelle</th><th>Sporata</th><th>Sapore</th><th>Solfato ferroso e altri test</th><th>Alberi</th><th>Commestibilità</th></tr></thead><tbody>${S.filter(s=>RU[s.id]).sort((a,b)=>a.la.localeCompare(b.la)).map(s=>{const r=RU[s.id];return`<tr><th scope="row"><a href="#${s.id}"><i>${esc(s.la)}</i></a><br><span>${esc(s.it[0])}</span></th><td>${esc(r.cu)}</td><td>${esc(r.la)}</td><td>${esc(r.sp)}</td><td>${esc(r.sa)}</td><td>${esc(r.rx)}</td><td>${esc(r.ho)}</td><td>${badge(s.ed)}</td></tr>`}).join("")}</tbody>`;
 $("#botab").innerHTML=`<thead><tr><th>Specie</th><th>Cappello</th><th>Pori</th><th>Gambo</th><th>Carne al taglio</th><th>Odore e sapore</th><th>Alberi e terreno</th><th>Commestibilità</th></tr></thead><tbody>${S.filter(s=>BO[s.id]).sort((a,b)=>a.la.localeCompare(b.la)).map(s=>{const r=BO[s.id];return`<tr><th scope="row"><a href="#${s.id}"><i>${esc(s.la)}</i></a><br><span>${esc(s.it[0])}</span></th><td>${esc(r.cu)}</td><td>${esc(r.po)}</td><td>${esc(r.ga)}</td><td>${esc(r.cn)}</td><td>${esc(r.os)}</td><td>${esc(r.ho)}</td><td>${badge(s.ed)}</td></tr>`}).join("")}</tbody>`;
+$("#ecogroups").innerHTML=Object.entries(ECOG).map(([k,g])=>{const sp=S.filter(s=>(Array.isArray(EC[s.id])?EC[s.id][0]:EC[s.id])===k).sort((a,b)=>a.la.localeCompare(b.la));return`<section><h3>${esc(g.n)}</h3><p>${linkify(g.d)}</p><p class="note"><b>Nell'atlante (${sp.length}):</b> ${sp.map(s=>`<a href="#${s.id}"><i>${esc(s.la)}</i></a>`).join(", ")}</p></section>`}).join("");
 $("#tax").innerHTML=tax();$("#syn").innerHTML=syn();
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.hostname)){$("#dlbox").hidden=false;$("#dlbtn").addEventListener("click",e=>downloadAll(e.currentTarget,$("#dlout")))}
 
@@ -1995,7 +2116,7 @@ async function downloadAll(btn,out){
   try{const L=await photos(s);for(const p of L.slice(0,4)){try{await fetch(p.th,{mode:"cors"});ok++}catch(e){}}}catch(e){}}
  out.textContent=ok?`Fatto: ${ok} foto salvate per l'uso offline. Le altre si salvano quando apri le schede.`:"Non è stato possibile scaricare le foto: controlla la connessione e riprova.";btn.disabled=false}
 
-const VIEWS=["specie","famiglie","russule","boleti","sindromi","sicurezza","fonti"];
+const VIEWS=["specie","funghi","famiglie","russule","boleti","sindromi","sicurezza","fonti"];
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v=VIEWS.includes(h)?h:BY[h]?"det":"specie";
  for(const el of document.querySelectorAll(".view"))el.classList.toggle("on",el.id==="v-"+v);
  for(const a of document.querySelectorAll("nav.tabs a")){if(a.dataset.v===(v==="det"?"specie":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
