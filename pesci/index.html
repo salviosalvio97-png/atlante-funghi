@@ -154,7 +154,7 @@ main.wrap{padding-bottom:30px}
 
  <section class="view" id="v-info">
   <h2 class="vh">Informazioni</h2>
-  <p class="lead">L'atlante raccoglie <b id="tot"></b> specie tra le più conosciute e pescate, divise tra acque salate, acque dolci e molluschi e raggruppate per famiglia. Per ogni specie trovi descrizione, habitat, periodo di frega, alimentazione, dimensioni, esche, tecniche di pesca da terra e da barca e, per i pesci, una sezione di pesca avanzata con attrezzatura e consigli.</p>
+  <p class="lead">L'atlante raccoglie <b id="tot"></b> specie tra le più conosciute e pescate, divise tra acque salate, acque dolci e molluschi e raggruppate per famiglia. Per ogni specie trovi descrizione, habitat, periodo di frega, alimentazione, dimensioni, esche, tecniche di pesca da terra e da barca e, per i pesci, una sezione Pesca con esche, tecniche da terra e da barca, attrezzatura e consigli.</p>
   <div class="boxes">
    <section>
     <h3>Uso personale e non commerciale</h3>
@@ -4000,10 +4000,12 @@ function renderDet(id){const x=BY[id];if(!x){location.hash=SEC[sec].h;return}
   <section><h3>${ic("h")}Habitat e abitudini</h3><p>${esc(x.h)}</p></section>
   <section><h3>${ic("r")}${x.a==="x"?"Periodo di riproduzione":"Periodo di frega"}</h3><p>${esc(FR[x.s]||"Non disponibile.")}</p></section>
   <section class="wide"><h3>${ic("c")}Alimentazione in natura</h3><p>${esc(x.c)}</p></section>
-  <section class="wide fish"><h3>${ic("e")}${x.a==="x"?"Esca o metodo di cattura":"Esca preferita"}</h3><p>${esc(x.e)}</p></section>
-  <section class="fish"><h3>${ic("t")}${x.a==="x"?"Da terra (pesca o raccolta)":"Pesca da terra"}</h3><p>${esc(x.t)}</p></section>
-  <section class="fish"><h3>${ic("b")}${x.a==="x"?"Da barca o in immersione":"Pesca da barca"}</h3><p>${esc(x.b)}</p></section>
-  ${PA[x.s]?`<section class="wide fish adv"><h3>${ic("k")}Pesca avanzata</h3><dl><dt>Quando e dove</dt><dd>${esc(PA[x.s].q)}</dd><dt>Attrezzatura</dt><dd>${esc(PA[x.s].a)}</dd><dt>Trucchi e consigli</dt><dd>${esc(PA[x.s].k)}</dd></dl></section>`:""}
+  <section class="wide fish adv"><h3>${ic("k")}${x.a==="x"?"Pesca e raccolta":"Pesca"}</h3><dl>
+   <dt>${x.a==="x"?"Esca o metodo":"Esca preferita"}</dt><dd>${esc(x.e)}</dd>
+   <dt>Da terra</dt><dd>${esc(x.t)}</dd>
+   <dt>${x.a==="x"?"Da barca o in immersione":"Da barca"}</dt><dd>${esc(x.b)}</dd>
+   ${PA[x.s]?`<dt>Quando e dove</dt><dd>${esc(PA[x.s].q)}</dd><dt>Attrezzatura</dt><dd>${esc(PA[x.s].a)}</dd><dt>Trucchi e consigli</dt><dd>${esc(PA[x.s].k)}</dd>`:""}
+  </dl></section>
  </div>
  ${sib.length>1?`<div class="sib"><h3>Altre specie della famiglia ${F.n}</h3><ul>${sib.map(y=>`<li${y===x?' aria-current="true"':""}><a href="#p/${y.id}">${esc(y.n)}<i>${esc(y.s)}</i></a></li>`).join("")}</ul></div>`:""}
  <nav class="pn" aria-label="Scorri le specie">${pv?`<a href="#p/${pv.id}">← ${esc(pv.n)}</a>`:"<span></span>"}${nx?`<a href="#p/${nx.id}">${esc(nx.n)} →</a>`:""}</nav>`;
