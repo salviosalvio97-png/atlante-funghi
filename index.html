@@ -88,7 +88,14 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
 .cols section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .cols h3{font-size:21px;margin-bottom:10px}
 .cols p{margin:0 0 8px}
-.cols .wide{grid-column:1/-1}.vir{font-weight:600}
+.cols .wide{grid-column:1/-1}
+.vh2{font-size:clamp(22px,3vw,28px);margin:26px 0 6px}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rutab{border-collapse:collapse;min-width:1100px;font-size:14.5px;line-height:1.4}
+.rutab th,.rutab td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.rutab thead th{position:sticky;top:0;background:var(--card);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.rutab tbody th{min-width:150px}.rutab tbody th span{font-weight:400;color:var(--mute);font-size:13.5px}
+.rutab td{min-width:130px}.vir{font-weight:600}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
 .pn a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
 /* altre viste */
@@ -145,6 +152,7 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
   <nav class="tabs" aria-label="Sezioni">
    <a href="#specie" data-v="specie">Specie</a>
    <a href="#famiglie" data-v="famiglie">Famiglie</a>
+   <a href="#russule" data-v="russule">Russule</a>
    <a href="#sindromi" data-v="sindromi">Avvelenamenti</a>
    <a href="#sicurezza" data-v="sicurezza">Regole e emergenza</a>
    <a href="#fonti" data-v="fonti">Fonti</a>
@@ -207,6 +215,33 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
   </div>
  </section>
 
+ <section class="view" id="v-russule">
+  <h2 class="vh">Come riconoscere le russule</h2>
+  <p class="lead">Le russule (genere <i>Russula</i>) sono centinaia e molte si somigliano: il colore del cappello da solo non basta mai. Per arrivare alla specie bisogna mettere insieme più caratteri, nell'ordine qui sotto. Anche così alcune specie si separano solo al microscopio: nel dubbio, porta il raccolto all'Ispettorato micologico.</p>
+  <ol class="rules">
+   <li><b>1. È davvero una russula?</b>Gambo e carne si spezzano di netto come un gessetto o una mela; le lamelle sono fragili (tranne in <a href="#russula-cyanoxantha"><i>Russula cyanoxantha</i></a>). Mai anello, mai volva, mai lattice: se spezzando la carne esce un liquido, è un <i>Lactarius</i>. Estrai sempre il fungo intero: una russula verde e un'<a href="#amanita-phalloides"><i>Amanita phalloides</i></a> giovane possono sembrare uguali dall'alto.</li>
+   <li><b>2. Il colore della sporata</b>Appoggia il cappello, lamelle in giù, metà su carta bianca e metà su carta scura, coperto da un bicchiere, per qualche ora. Le russule vanno dal bianco puro al crema, all'ocra, fino al giallo carico: i micologi usano la scala di Romagnesi (I bianco, II crema, III ocra, IV giallo). Anche il colore delle lamelle mature dà un'indicazione: bianche = sporata bianca, giallo-ocra = sporata gialla.</li>
+   <li><b>3. Il sapore (solo per le russule!)</b>Una volta sicuro che si tratta di una russula, mastica per 10-20 secondi un frammento di lamella e di carne, poi sputa tutto e non deglutire. Se brucia o pizzica, è una specie acre da scartare. Non fare mai questa prova con funghi che hanno anello o volva o che non conosci: alcune specie mortali hanno sapore gradevole.</li>
+   <li><b>4. La cuticola</b>Prova a staccare la pellicina del cappello dal margine verso il centro: si stacca tutta, fino a metà, solo al margine o per niente? È lucida, viscida, opaca, vellutata, screpolata a placche? Il margine è liscio o scanalato?</li>
+   <li><b>5. Le lamelle</b>Colore (bianche, crema, gialle, con riflessi verde-azzurri), filo colorato, fitte o spaziate, elastiche e «unte» o fragili, biforcate vicino al gambo.</li>
+   <li><b>6. I viraggi della carne</b>Taglia il gambo e aspetta 20-30 minuti: alcune russule arrossano e poi anneriscono (gruppo di <a href="#russula-nigricans"><i>Russula nigricans</i></a>), altre imbruniscono (<a href="#russula-xerampelina"><i>Russula xerampelina</i></a>), altre ingrigiscono (<a href="#russula-ochroleuca"><i>Russula ochroleuca</i></a>).</li>
+   <li><b>7. L'odore</b>Di crostacei o di aringa (gruppo xerampelina), rancido e di olio fritto (<a href="#russula-foetens"><i>Russula foetens</i></a>), di mandorla amara, di frutta o di mela cotta (<a href="#russula-fellea"><i>Russula fellea</i></a>). Annusa le lamelle e la carne appena tagliata.</li>
+   <li><b>8. Le reazioni chimiche</b>Una goccia di solfato ferroso (FeSO<sub>4</sub>) sul gambo: nella maggior parte delle russule diventa rosa-arancio; verde scuro nel gruppo xerampelina; nulla o lentamente verde-grigio in <i>Russula cyanoxantha</i>. Il fenolo diventa viola intenso in <a href="#russula-olivacea"><i>Russula olivacea</i></a>; l'ammoniaca colora di rosa le lamelle di <a href="#russula-sardonia"><i>Russula sardonia</i></a>. I reagenti si comprano nei gruppi micologici e vanno maneggiati con cura.</li>
+   <li><b>9. L'albero vicino</b>Le russule vivono in simbiosi con alberi precisi: faggio (<a href="#russula-nobilis"><i>Russula nobilis</i></a>, <i>Russula fellea</i>), pini (<i>Russula sardonia</i>), abeti (<a href="#russula-integra"><i>Russula integra</i></a>, <a href="#russula-mustelina"><i>Russula mustelina</i></a>), conifere con sfagni (<a href="#russula-emetica"><i>Russula emetica</i></a>), betulle, querce. Annota sempre gli alberi a pochi metri dal fungo.</li>
+  </ol>
+  <div class="sos">
+   <h3>Attenzione alla «regola delle russule»</h3>
+   <ul>
+    <li>Si dice che le russule dal sapore dolce siano tutte commestibili. Non è del tutto vero: <i>Russula olivacea</i>, dolce, causa disturbi se poco cotta, e in Asia una russula annerente (<i>Russula subnigricans</i>) ha causato avvelenamenti mortali.</li>
+    <li>Il pericolo più grave non è una russula, ma scambiare per russula un'<i>Amanita</i> mortale: controlla sempre la base del gambo e l'assenza di anello.</li>
+    <li>Le russule acri, anche se cotte, causano vomito e diarrea.</li>
+   </ul>
+  </div>
+  <h3 class="vh2">Le russule dell'atlante a confronto</h3>
+  <p class="note">Tocca il nome per aprire la scheda completa, con la sezione «Riconoscere questa russula». Scorri la tabella di lato sul telefono.</p>
+  <div class="tblw"><table class="rutab" id="rutab"></table></div>
+ </section>
+
  <section class="view" id="v-fonti">
   <h2 class="vh">Fonti e metodo</h2>
   <p class="lead">Le schede riassumono la letteratura micologica di riferimento e le indicazioni degli Ispettorati micologici. I nomi scientifici seguono la nomenclatura attuale di Index Fungorum e MycoBank, con i sinonimi più noti. Le illustrazioni mostrano in modo schematico i caratteri utili al riconoscimento: per vedere le foto di ogni stadio usa i link a Wikimedia Commons in ogni scheda.</p>
@@ -216,6 +251,7 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
    <li><a href="https://www.regione.piemonte.it/web/media/29625/download">Regione Piemonte: classificazione della commestibilità per gli Ispettorati micologici</a>.</li>
    <li><a href="https://faolex.fao.org/docs/pdf/ita22525.pdf">Legge 23 agosto 1993, n. 352</a>: legge quadro sulla raccolta dei funghi epigei.</li>
    <li><a href="https://it.vlex.com/vid/divieto-fungo-epigeo-tricholoma-equestre-20711861">Ordinanza del Ministero della Salute del 20 agosto 2002</a>: divieto per il <i>Tricholoma equestre</i>.</li>
+   <li>Russule: A. Pierotti, <a href="https://www.naturamediterraneo.com/Public/data5/alessio/Il%20genere%20russula_parte_1_v1.pdf"><i>Il genere Russula</i></a> (Natura Mediterraneo), basato sulla monografia di M. Sarnari; articoli della <a href="https://ameronlus.it/ojs/index.php/rmr">Rivista Micologica Romana (AMER)</a>; <a href="https://comunidad.madrid/sites/default/files/doc/sanidad/sali/d_russula_emetica.pdf">schede della Comunidad de Madrid</a>; schede della Regione Liguria – Alta Valle del Vara (Scuola Sant'Anna di Pisa).</li>
    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7599650">Rassegna scientifica sul potenziale tossico delle specie consumate tradizionalmente (Toxins, 2020)</a>.</li>
   </ul>
   <div class="dl" id="dlbox" hidden><h3>Foto per l'uso offline</h3><p>Scarica in una volta le foto principali di tutte le specie (circa 4 per specie), così le vedi anche senza rete. Serve una connessione, meglio il Wi-Fi.</p><button type="button" class="chip" id="dlbtn">Scarica le foto</button> <span id="dlout" class="note" role="status"></span></div>
@@ -808,7 +844,95 @@ ha:"Su rami e tronchi di sambuco e altre latifoglie.",se:"Tutto l'anno",st:["pri
 co:"Nessuna confusione pericolosa.",
 pr:"Contiene sostanze che rendono il sangue un po' più fluido: con moderazione per chi prende anticoagulanti.",
 cu:"Molto usato nella cucina asiatica: zuppe, saltati in wok. Sempre cotto.",
-d:{s:"ea",cap:"#7a3f2e"}}
+d:{s:"ea",cap:"#7a3f2e"}},
+{id:"russula-heterophylla",la:"Russula heterophylla",au:"(Fr.) Fr.",it:["Colombina verde gialla","Russula eterofilla"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"5–10 cm, verde oliva, verde-giallastro o bruno-olivastro, liscio e un po' lucido.",im:"Lamelle bianche, molto fitte, elastiche nei giovani poi fragili.",ga:"Bianco, sodo, spesso con macchie ruggine alla base.",cn:"Bianca, soda; sapore dolce.",sp:"Bianca",
+ha:"Latifoglie e conifere.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Amanita phalloides (anello e volva) e le altre russule verdi: Russula virescens (cuticola a placche) e Russula cyanoxantha (lamelle lardacee).",
+pr:"Come per ogni russula verde: estrai il fungo intero e controlla che non ci siano anello e volva.",
+cu:"Buona in padella e alla griglia, sempre cotta.",
+d:{s:"ag",cap:"#8a9460",g:"#f8f6ef",st:"#f6f3ee",cs:"dp",R:44,H:46,w:17}},
+
+{id:"russula-xerampelina",la:"Russula xerampelina",au:"(Schaeff.) Fr.",it:["Colombina dell'aringa","Russula odor di gambero"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"5–12 cm, rosso porpora, rosso vinoso o bruno-porpora, spesso più scuro al centro, opaco.",im:"Lamelle crema poi ocra pallido, abbastanza fitte.",ga:"Bianco più o meno sfumato di rosa o rosso, che si macchia di giallo-bruno al tocco.",cn:"Bianca, imbrunente; odore di crostacei o di aringa negli esemplari maturi; sapore dolce.",sp:"Ocra",
+ha:"Soprattutto conifere (pini, abete rosso); forme simili sotto latifoglie.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Russule rosse acri come Russula emetica e Russula nobilis (sapore bruciante, sporata bianca).",
+pr:"L'odore di pesce compare con l'età e dopo qualche ora dalla raccolta; il test al solfato ferroso (verde) è decisivo.",
+cu:"Buona cotta: in cottura l'odore di pesce scompare.",
+d:{s:"ag",cap:"#7c2f45",g:"#ecd8a8",st:"#e9c3c3",cs:"dp",R:46,H:44,w:18}},
+
+{id:"russula-integra",la:"Russula integra",au:"(L.) Fr.",it:["Colombina integra","Russula integra"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"5–12 cm, bruno-porpora, bruno-vinoso o bruno-olivastro, lucido e viscido col bagnato, margine appena scanalato da adulto.",im:"Lamelle larghe, bianco-crema poi giallo-ocra.",ga:"Bianco, sodo, poi più tenero.",cn:"Bianca; sapore dolce, di nocciola.",sp:"Giallo-ocra",
+ha:"Conifere di montagna (abete rosso e abete bianco).",se:"Da luglio a ottobre",st:["est","aut"],
+co:"Altre russule brune o porpora con sporata gialla, alcune acri.",
+pr:"Assaggia solo un frammento e sputalo: le specie simili acri vanno scartate.",
+cu:"Buona in padella.",
+d:{s:"ag",cap:"#6e3c3c",g:"#ead39a",st:"#f4f1ea",cs:"dp",R:46,H:46,w:18}},
+
+{id:"russula-olivacea",la:"Russula olivacea",au:"(Schaeff.) Fr.",it:["Colombina olivacea","Russula olivacea"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"con",sy:["gas"],
+ca:"6–20 cm, grande e carnoso, opaco, verde oliva, rosso porpora, bruno vinoso o mescolato; spesso con fini cerchi concentrici.",im:"Lamelle spesse, crema poi giallo-ocra con riflessi arancio; il filo vicino al margine è giallo limone.",ga:"Robusto, bianco sfumato di rosa, soprattutto in alto.",cn:"Bianca, dura; odore fruttato; sapore dolce.",sp:"Giallo carico",
+ha:"Faggete e abetaie.",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Russula xerampelina, Russula integra e le altre grandi russule porpora.",
+pr:"Cruda o poco cotta causa disturbi gastrointestinali: va cotta a lungo. Diversi Ispettorati micologici la sconsigliano.",
+cu:"Solo ben cotta e in quantità moderate.",
+d:{s:"ag",cap:"#7a4250",g:"#e6c27a",st:"#f1d6d6",cs:"dp",R:56,H:50,w:22}},
+
+{id:"russula-nigricans",la:"Russula nigricans",au:"Fr.",it:["Russula annerente","Colombina nera"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"sco",sy:[],
+ca:"8–20 cm, biancastro poi grigio-bruno e infine nero; carnoso, depresso al centro.",im:"Lamelle spesse, molto spaziate, crema; al tocco diventano rosse e poi nere.",ga:"Corto e tozzo, bianco poi grigio e nero.",cn:"Dura; al taglio diventa prima rossa poi, in 20-30 minuti, grigia e nera.",sp:"Bianca",
+ha:"Latifoglie e conifere.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Russula densifolia e Russula adusta, simili ma con lamelle fitte. In Asia la simile Russula subnigricans è mortale.",
+pr:"Commestibile mediocre secondo i testi europei, ma il gruppo delle russule annerenti contiene specie pericolose: meglio non consumarla.",
+d:{s:"ag",cap:"#5e5650",g:"#ece4d4",st:"#d8d0c4",cs:"dp",R:56,H:44,w:24}},
+
+{id:"russula-delica",la:"Russula delica",au:"Fr.",it:["Russula bianca","Pevera"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"sco",sy:[],
+ca:"8–20 cm, bianco sporco, presto imbutiforme, spesso coperto di terra e foglie; margine a lungo arrotolato.",im:"Lamelle bianco-crema, fitte, con riflessi verde-azzurri vicino al gambo.",ga:"Corto e tozzo, bianco, a volte con una fascia verde-azzurra all'apice.",cn:"Bianca, dura; sapore mite, lamelle un po' piccanti.",sp:"Bianca o crema pallido",
+ha:"Latifoglie e conifere, anche in boschi caldi; spesso spunta appena dal terreno.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Lactarius piperatus e Lactarius vellereus (al taglio emettono lattice bianco).",
+pr:"Mediocre e indigesta; facilmente confondibile con i lattari bianchi acri.",
+d:{s:"ag",cap:"#efe9dc",g:"#f1efe0",st:"#f3efe6",cs:"dp",R:54,H:36,w:24}},
+
+{id:"russula-sardonia",la:"Russula sardonia",au:"Fr.",it:["Russula sardonica","Colombina del pino"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"4–10 cm, viola, porpora o rosso vinoso, spesso più scuro al centro.",im:"Lamelle giallo limone o giallo primula, spesso con goccioline.",ga:"Sfumato di viola o lilla.",cn:"Gialliccia; sapore molto acre.",sp:"Crema",
+ha:"Sotto i pini.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Russule porpora commestibili come Russula xerampelina.",
+pr:"Causa disturbi gastrointestinali.",
+d:{s:"ag",cap:"#6b2f5c",g:"#ece08a",st:"#c7a0c8",cs:"dp",R:40,H:44,w:15}},
+
+{id:"russula-fellea",la:"Russula fellea",au:"(Fr.) Fr.",it:["Colombina del fiele","Russula fellea"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"4–9 cm, giallo-ocra o ocra miele, uniforme; margine liscio o appena scanalato da vecchio.",im:"Lamelle concolori al cappello, giallo paglia.",ga:"Concolore, giallo paglia.",cn:"Bianco-gialliccia; odore fruttato, di mela cotta; sapore molto acre.",sp:"Bianca",
+ha:"Soprattutto faggete, anche con conifere.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Russula ochroleuca e altre russule gialle, alcune commestibili.",
+pr:"Causa disturbi gastrointestinali.",
+d:{s:"ag",cap:"#c9a25a",g:"#e3cf9c",st:"#e5d3a4",cs:"dp",R:38,H:44,w:14}},
+
+{id:"russula-ochroleuca",la:"Russula ochroleuca",au:"Fr.",it:["Colombina gialla","Russula ocroleuca"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"sco",sy:[],
+ca:"4–10 cm, giallo ocra o giallo limone opaco, a volte verdastro.",im:"Lamelle bianche o crema pallido.",ga:"Bianco, che ingrigisce con l'età e con l'umidità.",cn:"Bianca; sapore da mite a moderatamente acre.",sp:"Bianca o crema pallido",
+ha:"Conifere e latifoglie, molto comune.",se:"Da agosto a novembre",st:["est","aut"],
+co:"Russula fellea (lamelle e gambo gialli, sapore molto acre) e Russula claroflava (betulle, carne che annerisce).",
+pr:"Di scarso valore: le popolazioni acri vanno scartate.",
+d:{s:"ag",cap:"#d7b84a",g:"#f5efdc",st:"#eeeae0",cs:"dp",R:40,H:44,w:15}},
+
+{id:"russula-nobilis",la:"Russula nobilis",au:"Velen.",it:["Colombina rossa del faggio","Russula mairei"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"tox",sy:["gas"],
+ca:"3–8 cm, rosso vivo o rosso ciliegia, spesso sbiadito a chiazze; cuticola staccabile.",im:"Lamelle bianche, a volte con riflessi verde-azzurri.",ga:"Bianco, sodo per una russula.",cn:"Bianca, più soda di Russula emetica; sapore molto acre.",sp:"Bianca",
+ha:"Esclusivamente sotto faggi.",se:"Da luglio a novembre",st:["est","aut"],
+co:"Russula emetica (conifere e sfagni) e le russule rosse dolci.",
+pr:"Causa disturbi gastrointestinali. Il nome Russula mairei è un sinonimo usato in molti testi.",
+d:{s:"ag",cap:"#d02f3a",g:"#f8f6f0",st:"#f6f3ee",cs:"dp",R:36,H:42,w:13}},
+
+{id:"russula-rosea",la:"Russula rosea",au:"Pers.",it:["Colombina rosa dura","Russula lepida"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"sco",sy:[],
+ca:"5–10 cm, rosa corallo o rosso, opaco e vellutato, spesso con chiazze sbiadite biancastre; cuticola non staccabile.",im:"Lamelle bianco-crema, a volte rosate sul filo vicino al margine.",ga:"Bianco o sfumato di rosa.",cn:"Bianca, molto dura, gessosa; sapore amarognolo e resinoso, come di matita di cedro.",sp:"Crema pallido",
+ha:"Latifoglie (faggio, querce, castagno).",se:"Da giugno a ottobre",st:["est","aut"],
+co:"Russula vesca, Russula xerampelina e altre russule rosse.",
+pr:"Non commestibile per il sapore; indigesta.",
+d:{s:"ag",cap:"#d8636b",g:"#f6efe2",st:"#f3e4e4",cs:"dp",R:42,H:44,w:17}},
+
+{id:"russula-mustelina",la:"Russula mustelina",au:"Fr.",it:["Colombina delle abetaie","Russula mustelina"],fa:"Russulaceae",or:"Russulales",tp:"lam",ed:"com",sy:[],
+ca:"6–15 cm, massiccio, bruno fulvo o bruno miele, poco lucido; somiglia a un porcino visto dall'alto.",im:"Lamelle crema, fitte.",ga:"Tozzo, bianco, che imbrunisce.",cn:"Dura, bianca, imbrunente; sapore dolce.",sp:"Crema",
+ha:"Abetaie (abete rosso e bianco) dell'arco alpino, su terreni silicei.",se:"Da luglio a ottobre",st:["est","aut"],
+co:"Russule brune acri e, dall'alto, i porcini.",
+pr:"Assaggia solo un frammento e sputalo: le russule brune acri vanno scartate.",
+cu:"Buon commestibile, carne soda: in padella e alla griglia.",
+d:{s:"ag",cap:"#9a6a3c",g:"#efe2c2",st:"#efe7da",cs:"dp",R:52,H:46,w:22}}
 ];
 
 const DX={
@@ -1569,6 +1693,27 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 S.sort((a,b)=>a.la.localeCompare(b.la));
 const BY=Object.fromEntries(S.map(s=>[s.id,s]));
+/* RUSSULE: caratteri per il riconoscimento. cu=cuticola, la=lamelle, sp=sporata, sa=sapore, od=odore, vi=viraggi, rx=reazioni chimiche, ho=alberi e ambiente, di=come distinguerla */
+const RU={
+"russula-cyanoxantha":{cu:"Lucida, un po' viscida col bagnato, staccabile solo al margine. Colori molto variabili e mescolati: viola, lilla, verde, grigio-blu, bruno-olivastro.",la:"Bianche, fitte, elastiche e lardacee: se le sfreghi con il dito si piegano senza spezzarsi e sembrano unte. È il carattere che la distingue da quasi tutte le altre russule.",sp:"Bianca (Ia della scala di Romagnesi).",sa:"Dolce, anche nelle lamelle.",od:"Debole, non caratteristico.",vi:"Nessun viraggio.",rx:"Solfato ferroso: negativo o, dopo alcuni minuti, appena verde-grigiastro (quasi tutte le altre russule diventano rosa-arancio).",ho:"Latifoglie: faggio, querce, castagno.",di:"Dalle altre russule verdi: Russula virescens ha cuticola a placche e lamelle fragili; Russula heterophylla ha lamelle fragili negli adulti e solfato ferroso arancio vivo. Dalle forme verdi di Amanita phalloides: niente anello, niente volva, lamelle lardacee."},
+"russula-virescens":{cu:"Asciutta, opaca, che si spacca in piccole placche (areole) verdi su fondo biancastro; non si stacca.",la:"Bianche o crema pallido, fitte, fragili.",sp:"Bianca o crema molto pallido (Ib-IIa).",sa:"Dolce, di nocciola.",od:"Debole.",vi:"Il gambo si macchia lentamente di ruggine alla base.",rx:"Solfato ferroso: rosa-arancio.",ho:"Latifoglie (querce, faggio, castagno) in boschi luminosi e caldi.",di:"La cuticola a placche è unica tra le russule verdi. Attenzione agli esemplari giovani o dilavati, con placche poco visibili: in quel caso controlla lamelle fragili e assenza di anello e volva."},
+"russula-heterophylla":{cu:"Liscia, un po' lucida, staccabile fino a metà; verde oliva, giallo-verde, a volte bruno-olivastro.",la:"Bianche, molto fitte e strette, spesso biforcate vicino al gambo; elastiche nei giovani, poi fragili.",sp:"Bianca (Ia).",sa:"Dolce.",od:"Debole.",vi:"Il gambo può macchiarsi di ruggine.",rx:"Solfato ferroso: arancio vivo, rapido (differenza netta con Russula cyanoxantha).",ho:"Latifoglie e conifere.",di:"Da Russula cyanoxantha: lamelle non lardacee negli adulti e reazione al solfato ferroso arancio. Da Russula virescens: cuticola liscia, non areolata. Dalle russule verdi acri: assaggio di un frammento (da sputare)."},
+"russula-vesca":{cu:"Opaca o appena viscida col bagnato; rosa vinoso, rosa-bruno o color carne. Si stacca poco, ma al margine si ritira lasciando scoperta per 1-2 mm la carne bianca (i \"denti\").",la:"Bianche o crema, fitte, spesso biforcate vicino al gambo.",sp:"Bianca (Ia-Ib).",sa:"Dolce, di nocciola.",od:"Debole.",vi:"Il gambo può macchiarsi di ruggine.",rx:"Solfato ferroso: rosa-arancio intenso e immediato sul gambo (una delle reazioni più forti tra le russule).",ho:"Latifoglie e conifere, soprattutto querce e faggio; tra le prime russule dell'estate.",di:"La cuticola ritirata al margine e la reazione rapida al solfato ferroso la riconoscono. Da Russula emetica e Russula nobilis: queste hanno colore rosso vivo, cuticola che si stacca tutta e sapore bruciante."},
+"russula-emetica":{cu:"Rosso ciliegia o scarlatto, lucida, viscida col bagnato; si stacca facilmente fino al centro e sotto la carne è rosata.",la:"Bianche o appena crema, abbastanza fitte, fragili.",sp:"Bianca (Ia-Ib).",sa:"Molto acre e bruciante, anche dopo pochi secondi.",od:"Leggermente fruttato.",vi:"Nessuno.",rx:"Solfato ferroso: rosa pallido, debole.",ho:"Conifere (pini, abete rosso) in luoghi umidi, torbiere e sfagni.",di:"Da Russula nobilis: ambiente diverso (questa sta solo sotto i faggi). Dalle russule rosse dolci (vesca, xerampelina, integra, aurea): sapore bruciante, lamelle e sporata bianche, gambo bianco puro e fragile."},
+"russula-nobilis":{cu:"Rosso vivo o rosso ciliegia, spesso sbiadito a chiazze; staccabile.",la:"Bianche, a volte con riflessi verde-azzurri, fragili.",sp:"Bianca (Ia).",sa:"Molto acre.",od:"Leggermente fruttato.",vi:"Nessuno.",rx:"Solfato ferroso: rosa pallido, debole.",ho:"Esclusivamente faggio.",di:"È la \"russula emetica del faggio\": più piccola e più soda di Russula emetica, che cresce invece con conifere e sfagni. Dalle rosse dolci: sapore bruciante e sporata bianca."},
+"russula-xerampelina":{cu:"Opaca, staccabile fino a metà; rosso porpora, rosso vinoso o bruno-porpora, spesso più scuro al centro.",la:"Crema poi ocra pallido, abbastanza fitte.",sp:"Ocra (IIIa-IIIc).",sa:"Dolce.",od:"Di crostacei o di aringa, sempre più forte con l'età e dopo qualche ora dalla raccolta.",vi:"Carne e gambo imbruniscono e ingialliscono al tocco e al taglio.",rx:"Solfato ferroso: verde scuro sulla carne e sul gambo. È il test più utile per riconoscere il gruppo xerampelina.",ho:"Soprattutto conifere; forme simili sotto latifoglie.",di:"Odore di pesce, imbrunimento e solfato ferroso verde la separano da tutte le altre russule rosse. Da Russula sardonia (pini, lamelle giallo limone) e dalle russule rosse acri: sapore dolce e sporata ocra."},
+"russula-integra":{cu:"Lucida e viscida col bagnato, staccabile fino a metà; bruno-porpora, bruno vinoso o bruno-olivastro, a volte con zone più chiare.",la:"Larghe, bianco-crema poi giallo-ocra.",sp:"Giallo-ocra (IVa-IVb).",sa:"Dolce, di nocciola, anche nelle lamelle.",od:"Debole.",vi:"Nessuno di rilievo.",rx:"Solfato ferroso: rosa-arancio, banale.",ho:"Conifere di montagna, soprattutto abete rosso e abete bianco.",di:"Dalle russule brune o porpora con sporata gialla ma acri (gruppo di Russula badia, Russula adulterina): solo l'assaggio di un frammento, da sputare, permette di distinguerle sul campo. Da Russula xerampelina: niente odore di pesce, solfato ferroso non verde."},
+"russula-olivacea":{cu:"Opaca, staccabile solo per un terzo; verde oliva, rosso porpora, bruno vinoso, spesso con fini cerchi concentrici.",la:"Spesse, crema poi giallo-ocra con riflessi arancio; il filo, verso il margine del cappello, è giallo limone.",sp:"Giallo carico (IVc-IVe).",sa:"Dolce.",od:"Fruttato.",vi:"Nessuno.",rx:"Fenolo: viola intenso, rosso-ribes (carattere distintivo); solfato ferroso: rosa-arancio.",ho:"Faggio e abete rosso.",di:"Grandi dimensioni, filo delle lamelle giallo limone verso il margine, gambo sfumato di rosa in alto e fenolo viola. Da Russula xerampelina: niente odore di pesce, solfato ferroso non verde."},
+"russula-aurea":{cu:"Lucida, staccabile; rosso vivo o arancio con chiazze giallo oro, gialla sotto la cuticola.",la:"Crema poi giallo-ocra, con il filo giallo oro: carattere quasi unico.",sp:"Gialla (IVa-IVc).",sa:"Dolce.",od:"Debole.",vi:"Nessuno.",rx:"Solfato ferroso: reazione debole.",ho:"Latifoglie e conifere, preferibilmente su terreno calcareo.",di:"Il filo delle lamelle giallo oro e il gambo con riflessi gialli la distinguono dalle russule rosse acri (lamelle bianche e sapore bruciante)."},
+"russula-foetens":{cu:"Molto viscida col bagnato, lucida; ocra-bruno, più scura al centro; margine con lunghe scanalature tubercolose.",la:"Crema sporco, macchiate di bruno, spesso con goccioline sul filo.",sp:"Crema (IIa-IIb).",sa:"Acre e amaro.",od:"Forte e sgradevole, rancido, di olio fritto.",vi:"Macchie brune su lamelle e gambo.",rx:"Solfato ferroso: poco significativo.",ho:"Latifoglie e conifere.",di:"Margine fortemente scanalato, gambo cavo diviso in camere e odore rancido. Russula laurocerasi e Russula illota sono simili ma con odore di mandorla amara."},
+"russula-nigricans":{cu:"Asciutta, opaca, non staccabile; biancastra da giovane, poi grigio-bruna e infine nera.",la:"Spesse, molto spaziate (si contano facilmente), crema; al tocco diventano rosse e poi nere.",sp:"Bianca (Ia).",sa:"Mite, a volte leggermente piccante nelle lamelle.",od:"Fruttato.",vi:"Al taglio la carne diventa rossa in pochi minuti, poi grigia e nera in 20-30 minuti. Gli esemplari vecchi diventano interamente neri e persistono a lungo.",rx:"Il viraggio rosso-nero è sufficiente; i reagenti non servono.",ho:"Latifoglie e conifere.",di:"Lamelle molto spaziate e viraggio rosso poi nero. Russula densifolia ha lamelle fitte e sapore piccante; Russula adusta lamelle fitte e annerimento senza fase rossa."},
+"russula-delica":{cu:"Bianca sporca, asciutta, spesso coperta di terra e foglie: il fungo nasce mezzo sepolto.",la:"Bianco-crema, fitte, con riflessi verde-azzurri vicino al gambo; possono avere goccioline.",sp:"Bianca o crema pallido.",sa:"Mite nella carne, un po' piccante nelle lamelle.",od:"Debole o leggermente fruttato.",vi:"Si macchia di bruno col tempo.",rx:"Poco utile sul campo.",ho:"Latifoglie e conifere, anche in boschi caldi e mediterranei.",di:"Dai lattari bianchi (Lactarius piperatus, Lactarius vellereus): spezzando le lamelle o la carne non esce lattice. La fascia verde-azzurra all'apice del gambo, quando c'è, è tipica."},
+"russula-sardonia":{cu:"Viola, porpora o rosso vinoso, spesso quasi nera al centro; poco staccabile.",la:"Giallo limone o giallo primula, spesso con goccioline.",sp:"Crema (IIb-IIIa).",sa:"Molto acre.",od:"Leggermente fruttato.",vi:"Nessuno.",rx:"Ammoniaca: le lamelle diventano rosa-rosse (carattere tipico).",ho:"Pini.",di:"Lamelle giallo limone, gambo sfumato di viola e crescita sotto i pini. Da Russula xerampelina: sapore bruciante, nessun odore di pesce, solfato ferroso non verde."},
+"russula-fellea":{cu:"Giallo-ocra o ocra miele, uniforme; poco staccabile.",la:"Giallo paglia, concolori al cappello.",sp:"Bianca (Ia).",sa:"Molto acre, bruciante.",od:"Fruttato, di mela cotta o geranio.",vi:"Nessuno.",rx:"Solfato ferroso: rosa pallido banale; tintura di guaiaco: negativa.",ho:"Soprattutto faggio, anche conifere.",di:"Tutto il fungo (cappello, lamelle e gambo) è dello stesso giallo paglia. Da Russula ochroleuca: lamelle e gambo bianchi, sapore meno acre."},
+"russula-ochroleuca":{cu:"Giallo ocra o giallo limone opaco, a volte verdastra; staccabile fino a metà.",la:"Bianche o crema pallido.",sp:"Bianca o crema pallido.",sa:"Da mite a moderatamente acre.",od:"Debole.",vi:"Il gambo ingrigisce con l'età e con l'umidità.",rx:"Poco utile sul campo.",ho:"Conifere e latifoglie, molto comune.",di:"Cappello giallo con lamelle e gambo bianchi (non gialli come in Russula fellea). Russula claroflava, sotto le betulle, ha sapore mite e carne che annerisce."},
+"russula-rosea":{cu:"Opaca, vellutata, non staccabile; rosa corallo o rosso, spesso con chiazze sbiadite biancastre; con la pioggia si screpola.",la:"Bianco-crema, a volte con il filo rosato verso il margine.",sp:"Crema pallido.",sa:"Amarognolo e resinoso, come di matita di cedro.",od:"Debole.",vi:"Nessuno.",rx:"Solfato ferroso: rosa debole.",ho:"Latifoglie (faggio, querce, castagno).",di:"Carne durissima e gessosa, cuticola vellutata che non si stacca e sapore di legno. Da Russula vesca: cuticola non ritirata al margine e sapore non di nocciola. Da Russula xerampelina: niente odore di pesce, carne non imbrunente."},
+"russula-mustelina":{cu:"Asciutta, poco lucida; bruno fulvo o bruno miele.",la:"Crema, fitte.",sp:"Crema.",sa:"Dolce.",od:"Debole.",vi:"La carne imbrunisce lentamente.",rx:"Solfato ferroso: arrossamento.",ho:"Abetaie dell'arco alpino su terreni silicei; è la russula più comune delle abetaie alpine.",di:"Taglia massiccia, colori bruni e carne dura imbrunente. Dalle russule brune acri: assaggio di un frammento, da sputare."}
+};
 const LINKS=S.map(s=>[s.la,s.id]).sort((a,b)=>b[0].length-a[0].length);
 function linkify(t){let h=esc(t);for(const[la,id]of LINKS)h=h.split(la).join(`\u0001${id}\u0002`);return h.replace(/\u0001([a-z-]+)\u0002/g,(m,id)=>`<a href="#${id}"><i>${esc(BY[id].la)}</i></a>`)}
 const badge=e=>`<span class="b b-${e}">${ED[e]}</span>`;
@@ -1611,6 +1756,7 @@ function detail(s){
   <dt>Precauzioni</dt><dd>${linkify(s.pr)}</dd></dl></section>
  <div class="cols">
   <section class="wide"><h3>Descrizione</h3><dl><dt>${["asc","gas","cor","pol","gel"].includes(s.tp)?"Corpo fruttifero":"Cappello"}</dt><dd>${esc(s.ca)}</dd><dt>${IML[s.tp]}</dt><dd>${esc(s.im)}</dd><dt>Gambo</dt><dd>${esc(s.ga)}</dd><dt>Carne</dt><dd>${esc(s.cn)}</dd>${s.os?`<dt>Odore e sapore</dt><dd>${esc(s.os)}</dd>`:""}${s.vir?`<dt>Viraggio al taglio</dt><dd class="vir">${linkify(s.vir)}</dd>`:""}<dt>Sporata</dt><dd>${esc(s.sp)}</dd></dl></section>
+  ${RU[s.id]?`<section class="wide ruid"><h3>Riconoscere questa russula</h3><p class="note">Le russule si somigliano molto: confronta tutti i caratteri, non solo il colore. <a href="#russule">Guida al riconoscimento delle russule</a></p><dl><dt>Cuticola</dt><dd>${esc(RU[s.id].cu)}</dd><dt>Lamelle</dt><dd>${esc(RU[s.id].la)}</dd><dt>Sporata</dt><dd>${esc(RU[s.id].sp)}</dd><dt>Sapore</dt><dd>${esc(RU[s.id].sa)}</dd><dt>Odore</dt><dd>${esc(RU[s.id].od)}</dd><dt>Viraggi</dt><dd>${esc(RU[s.id].vi)}</dd><dt>Reazioni chimiche</dt><dd>${esc(RU[s.id].rx)}</dd><dt>Alberi e ambiente</dt><dd>${esc(RU[s.id].ho)}</dd><dt>Come distinguerla</dt><dd>${linkify(RU[s.id].di)}</dd></dl></section>`:""}
   <section><h3>Habitat e stagione</h3><p>${esc(s.ha)}</p><p><b>${esc(s.se)}</b> · ${s.st.map(x=>SEA[x]).join(", ")}</p></section>
   <section><h3>Confusioni pericolose</h3><p>${linkify(s.co)}</p></section>
   <section><h3>In cucina</h3><p>${cook}</p></section>
@@ -1622,6 +1768,7 @@ function tax(){const T={};for(const s of S){(T[div(s.or)]??={});(T[div(s.or)][s.
  return Object.keys(T).sort().map(dv=>Object.keys(T[dv]).sort().map(o=>`<details open><summary>${esc(o)} <span style="color:var(--mute);font-size:15px;font-family:'Source Sans 3'">${dv} · ${cls(o)}</span></summary><div class="in">${Object.keys(T[dv][o]).sort().map(fm=>`<h4>${esc(fm)} <span>(${T[dv][o][fm].length})</span></h4><ul>${T[dv][o][fm].map(s=>`<li><a href="#${s.id}"><span class="dot" style="background:${EDC[s.ed]}" title="${ED[s.ed]}"></span><i>${esc(s.la)}</i><span style="color:var(--mute)">${esc(s.it[0])}</span></a></li>`).join("")}</ul>`).join("")}</div></details>`).join("")).join("")}
 function syn(){const ord=["fal","ore","gir","pax","rab","pan","mus","gas","cop","neu"];
  return ord.map(k=>{const x=SY[k],sp=S.filter(s=>s.sy.includes(k));return`<section><h3>${esc(x.n)}</h3><p class="lat">${badge(x.g)} ${esc(x.lat)}</p><p><b>Sostanze:</b> ${esc(x.tx)}</p><p><b>Sintomi:</b> ${esc(x.si)}</p><p><b>Specie nell'atlante:</b> ${sp.map(s=>`<a href="#${s.id}"><i>${esc(s.la)}</i></a>`).join(", ")}</p></section>`}).join("")}
+$("#rutab").innerHTML=`<thead><tr><th>Specie</th><th>Cappello e cuticola</th><th>Lamelle</th><th>Sporata</th><th>Sapore</th><th>Solfato ferroso e altri test</th><th>Alberi</th><th>Commestibilità</th></tr></thead><tbody>${S.filter(s=>RU[s.id]).sort((a,b)=>a.la.localeCompare(b.la)).map(s=>{const r=RU[s.id];return`<tr><th scope="row"><a href="#${s.id}"><i>${esc(s.la)}</i></a><br><span>${esc(s.it[0])}</span></th><td>${esc(r.cu)}</td><td>${esc(r.la)}</td><td>${esc(r.sp)}</td><td>${esc(r.sa)}</td><td>${esc(r.rx)}</td><td>${esc(r.ho)}</td><td>${badge(s.ed)}</td></tr>`}).join("")}</tbody>`;
 $("#tax").innerHTML=tax();$("#syn").innerHTML=syn();
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.hostname)){$("#dlbox").hidden=false;$("#dlbtn").addEventListener("click",e=>downloadAll(e.currentTarget,$("#dlout")))}
 
@@ -1685,7 +1832,7 @@ async function downloadAll(btn,out){
   try{const L=await photos(s);for(const p of L.slice(0,4)){try{await fetch(p.th,{mode:"cors"});ok++}catch(e){}}}catch(e){}}
  out.textContent=ok?`Fatto: ${ok} foto salvate per l'uso offline. Le altre si salvano quando apri le schede.`:"Non è stato possibile scaricare le foto: controlla la connessione e riprova.";btn.disabled=false}
 
-const VIEWS=["specie","famiglie","sindromi","sicurezza","fonti"];
+const VIEWS=["specie","famiglie","russule","sindromi","sicurezza","fonti"];
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v=VIEWS.includes(h)?h:BY[h]?"det":"specie";
  for(const el of document.querySelectorAll(".view"))el.classList.toggle("on",el.id==="v-"+v);
  for(const a of document.querySelectorAll("nav.tabs a")){if(a.dataset.v===(v==="det"?"specie":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
