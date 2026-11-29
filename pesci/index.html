@@ -3870,6 +3870,49 @@ Object.assign(FR,{
 "Patella ferruginea":"Autunno (ottobre-dicembre); nasce maschio e diventa femmina con l'età."
 });
 
+/* AGGIUNTE 3: squali martello e squalo tigre (dati FishBase, IUCN, EUNIS) */
+FAM.sphyrnidae={n:"Sfirnidi",d:"Gli squali martello: la testa è allargata ai lati in una lamina piatta (cefalofoglio) con gli occhi e le narici alle estremità, che migliora la visione e la capacità di percepire i campi elettrici delle prede sepolte nella sabbia.",sh:"squ"};
+FAM.galeocerdonidae={n:"Galeocerdonidi",d:"Una sola specie, lo squalo tigre: un tempo inserito tra i Carcarinidi, oggi forma una famiglia a sé. Muso cortissimo e squadrato, denti seghettati a uncino adatti a tagliare anche i gusci delle tartarughe.",sh:"squ"};
+D.push(
+{a:"m",f:"sphyrnidae",n:"Squalo martello",al:"pesce martello, squalo martello comune",s:"Sphyrna zygaena",
+d:"Squalo grigio-olivastro dalla testa a forma di martello, con il bordo anteriore arrotondato e senza la tacca centrale presente nelle altre specie; prima dorsale alta e falciforme.",
+h:"Acque costiere e del largo dei mari temperati e caldi di tutto il mondo, compreso il Mediterraneo, dalla superficie a circa 200 m. I giovani formano grandi branchi vicino alla costa; gli adulti compiono lunghe migrazioni stagionali.",
+c:"Pesci (anche altri squali e razze), calamari e crostacei; usa la testa per percepire e bloccare le prede sul fondo.",
+z:"Fino a 5 m e 400 kg; comune intorno ai 3,3 m.",
+e:"Nessuna: specie protetta nel Mediterraneo.",
+t:"Non va insidiato.",
+b:"Non va insidiato. Se si allama per errore durante il drifting al tonno o allo squalo, va rilasciato in acqua tagliando il terminale vicino alla bocca.",
+x:"Nel Mediterraneo è protetto dalla Convenzione di Barcellona: è vietato catturarlo, trattenerlo e sbarcarlo. Anche in Atlantico la normativa ICCAT vieta di trattenere gli squali martello."},
+{a:"m",f:"sphyrnidae",n:"Squalo martello maggiore",al:"grande squalo martello, great hammerhead",s:"Sphyrna mokarran",
+d:"Il più grande degli squali martello: testa con il bordo anteriore quasi dritto e una tacca al centro, prima dorsale altissima e falciforme, corpo grigio-bronzo.",
+h:"Mari tropicali di tutto il mondo: barriere coralline, lagune, coste e acque aperte; compie migrazioni stagionali di migliaia di chilometri. Non vive nel Mediterraneo.",
+c:"Soprattutto razze e pastinache, che blocca sul fondo con la testa; anche altri squali, pesci ossei e crostacei. È immune al veleno delle pastinache.",
+z:"Fino a 6,1 m e 450 kg; comune intorno ai 3,7 m.",
+e:"Nessuna: specie in pericolo critico.",
+t:"Non va insidiato.",
+b:"Non va insidiato. Negli Stati Uniti e in molti Paesi la detenzione è vietata; se allamato per errore, va rilasciato rapidamente in acqua: soffre molto lo stress del combattimento.",
+x:"Specie in pericolo critico (IUCN) e inserita nell'Appendice II della CITES. Potenzialmente pericoloso per l'uomo per le dimensioni: rispettalo e mantieni le distanze in immersione."},
+{a:"m",f:"galeocerdonidae",n:"Squalo tigre",al:"tiger shark, tintorera",s:"Galeocerdo cuvier",
+d:"Grande squalo grigio con barre e macchie scure verticali sui fianchi (evidenti nei giovani, sbiadite negli adulti), muso cortissimo e largo, denti seghettati a forma di uncino.",
+h:"Mari tropicali e subtropicali di tutto il mondo, dalle lagune poco profonde e dalle foci fino al largo e in profondità; di notte si avvicina alla costa. Grande migratore; nel Mediterraneo è considerato assente o occasionalissimo.",
+c:"Il predatore più onnivoro tra gli squali: pesci, razze, altri squali, tartarughe marine, uccelli, mammiferi marini, carcasse e persino rifiuti.",
+z:"Fino a 7,5 m e oltre 800 kg (record pubblicato 807 kg); comune intorno ai 5 m.",
+e:"Pesce intero (tonnetti, sgombri), carcasse di pesce; pastura abbondante.",
+t:"Pesca da riva in alcune zone tropicali (Florida, Sudafrica, Australia) con esche grandi e attrezzatura pesante, sempre con rilascio.",
+b:"Drifting con pastura e terminali in cavetto d'acciaio, sempre con cattura e rilascio.",
+x:"Squalo potenzialmente pericoloso per l'uomo. Specie quasi minacciata (IUCN): pratica sempre il rilascio e non entrare mai in acqua vicino a un esemplare allamato."}
+);
+Object.assign(FR,{
+"Sphyrna zygaena":"Gli accoppiamenti avvengono probabilmente tra primavera ed estate; dopo una gestazione di 10-11 mesi la femmina partorisce da 20 a 50 piccoli vivi, in acque costiere poco profonde che fanno da nursery.",
+"Sphyrna mokarran":"Si riproduce ogni due anni: dopo circa 11 mesi di gestazione nascono, di solito tra tarda primavera ed estate, da 13 a 42 piccoli vivi, lunghi circa 50-70 cm.",
+"Galeocerdo cuvier":"Gli accoppiamenti avvengono di solito in primavera nell'emisfero nord; la gestazione dura 15-16 mesi e la femmina partorisce da 10 a oltre 80 piccoli vivi, ogni tre anni circa."
+});
+Object.assign(PA,{
+"Sphyrna zygaena":{q:"Non va pescato: è protetto nel Mediterraneo e la sua detenzione è vietata anche in Atlantico.",a:"Nessuna attrezzatura specifica.",k:"Se ne allami uno per errore, non tirarlo a bordo e non tenerlo fuori dall'acqua per la foto: taglia il terminale il più vicino possibile all'amo. Gli squali martello soffrono molto lo stress della cattura e possono morire anche dopo il rilascio, quindi riduci al minimo il tempo del combattimento. Segnala l'avvistamento ai progetti di ricerca sugli squali del Mediterraneo."},
+"Sphyrna mokarran":{q:"Non va pescato: specie in pericolo critico.",a:"Nessuna attrezzatura specifica.",k:"Se allamato per errore in pesca tropicale, rilascialo subito in acqua tagliando il terminale. Muore facilmente per lo stress del combattimento: nelle zone dove è frequente evita di pescare squali con esche grandi."},
+"Galeocerdo cuvier":{q:"Tutto l'anno nelle acque tropicali; più vicino alla costa al tramonto e di notte, soprattutto vicino a foci, passi tra le barriere e zone dove si radunano tartarughe e uccelli marini.",a:"Big game: canna stand-up 80-130 lb, mulinello rotante 80-130, nylon 1,2-1,5 mm, terminale in cavetto d'acciaio di 4-5 m da 400-600 lb, amo circle 16/0-20/0 senza ardiglione.",k:"Pastura costante con pezzi di pesce e sangue; esche intere grandi. Si pratica solo cattura e rilascio: usa ami circle per agganciarlo all'angolo della bocca, tienilo in acqua con la barca in leggero movimento per ossigenarlo e taglia il cavetto. Non entrare mai in acqua e non avvicinare le mani alla testa."}
+});
+
 </script>
 <script>
 {
