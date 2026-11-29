@@ -796,7 +796,7 @@ d:{s:"tu",cap:"#26201e",gl:"#3b2a32",warts:1}},
 {id:"sparassis-crispa",la:"Sparassis crispa",au:"(Wulfen) Fr.",it:["Sparassi crespa","Fungo cavolfiore"],fa:"Sparassidaceae",or:"Polyporales",tp:"cor",ed:"com",sy:[],
 ca:"Massa globosa di 10–40 cm formata da lamine arricciate, crema o giallo pallido.",im:"Le spore si formano sulla superficie delle lamine.",ga:"Base corta e radicante.",cn:"Elastica, bianca; profumo gradevole.",sp:"Crema",
 ha:"Alla base di pini, sulle radici.",se:"Da agosto a novembre",st:["est","aut"],
-co:"Nessuna confusione pericolosa.",
+co:"Grifola frondosa (grifone), che però ha pileoli con pori e cresce alla base delle querce. Nessuna confusione pericolosa.",
 pr:"Scegli esemplari freschi e chiari.",
 cu:"Lavalo con cura (aghi e terra tra le lamine). Ottimo in umido e in brodo.",
 d:{s:"sp",cap:"#eadcb0"}},
@@ -1157,6 +1157,20 @@ ha:"Conifere e betulle, spesso vicino ad Amanita muscaria.",se:"Da luglio a otto
 co:"Xerocomus subtomentosus (pori gialli, sapore dolce).",
 pr:"Piccante; in passato usato in piccole quantità come condimento, ma oggi sconsigliato.",
 d:{s:"ag",pores:1,cap:"#a8622c",g:"#b05a30",st:"#c88a4a",ys:"gl",R:30,H:40,w:9}}
+,
+
+{id:"grifola-frondosa",la:"Grifola frondosa",au:"(Dicks.) Gray",it:["Grifone","Grifola","Fungo della quercia","Maitake"],fa:"Meripilaceae",or:"Polyporales",tp:"pol",ed:"ott",sy:[],
+ca:"Massa larga 15–50 cm (a volte fino a 60) e pesante anche diversi chili, formata da decine o centinaia di piccoli cappelli (pileoli) a ventaglio o a spatola, larghi 2–8 cm, sottili e sovrapposti come le piume di un uccello. Superficie dei pileoli asciutta, finemente fibrillosa o vellutata; colore grigio-bruno, grigio fumo o bruno-nocciola, più scuro da giovane e più pallido con l'età. Margine sottile, ondulato, spesso più chiaro o biancastro.",
+im:"Pori piccoli (2–4 per mm), angolosi, bianchi o crema, che scendono a lungo sui rametti; tubuli corti, 1–3 mm.",
+ga:"Tronco comune bianco, corto e carnoso, che si divide in numerosi rami biancastri sempre più sottili, ognuno con un pileolo all'estremità.",
+cn:"Bianca, fibrosa ma tenera e un po' elastica nei giovani, poi coriacea e dura alla base.",
+os:"Odore gradevole, fungino e un po' speziato, forte negli esemplari maturi; sapore dolce, delicato.",
+vir:"Immutabile al taglio e al tocco. È il carattere che la distingue da Meripilus giganteus, la cui carne e i pori anneriscono quando vengono toccati.",sp:"Bianca",
+ha:"Alla base di vecchie querce, più raramente di castagni, faggi e altre latifoglie, anche in parchi e viali; ricompare spesso nello stesso punto per anni.",se:"Da settembre a novembre",st:["aut"],
+co:"Meripilus giganteus (poliporo gigante), con ventagli molto più grandi, bruni e carne che annerisce al tocco; Polyporus umbellatus, con pileoli rotondi e gambo centrale; Sparassis crispa, con lamine crespe e non pileoli con pori. Nessuna confusione mortale nota.",
+pr:"Raccogli solo esemplari giovani e teneri: con l'età la massa diventa coriacea e amara. Pulisci bene tra i rami, dove si accumulano terra, insetti e foglie. In alcune regioni la raccolta è limitata perché la specie è rara.",
+cu:"Ottimo trifolato, in umido, fritto, sott'olio dopo la sbollentatura; si congela bene. È coltivato in Giappone con il nome di maitake. Sempre cotto.",
+d:{s:"gr",cap:"#7d7266",g:"#efe9de"}}
 ];
 
 const DX={
@@ -1906,7 +1920,17 @@ function shelf(d,y,r,u){let s=`<defs>${grad("c"+u,d.cap)}</defs><rect x="10" y="
 function ear(d,y,r,u){let s=`<defs>${grad("c"+u,d.cap)}</defs><path d="M0 64 Q100 54 200 70" stroke="#6b5240" stroke-width="16" fill="none" stroke-linecap="round"/>`;
  const L=y?[[100,.5]]:[[60,.85],[112,1],[158,.75]];for(const[x,k]of L){const w=34*k,h=48*k;s+=`<path d="M${f(x-w*.4)} 68 C${f(x-w)} ${f(68+h*.4)} ${f(x-w*.5)} ${f(68+h)} ${f(x)} ${f(68+h*.95)} C${f(x+w*.6)} ${f(68+h)} ${f(x+w*.8)} ${f(68+h*.3)} ${f(x+w*.3)} 68Z" fill="url(#c${u})" opacity=".95" stroke="${dk(d.cap,.3)}"/><path d="M${f(x-w*.2)} ${f(72)} Q${f(x-w*.45)} ${f(68+h*.5)} ${f(x)} ${f(68+h*.8)} M${f(x+w*.1)} 72 Q${f(x+w*.35)} ${f(68+h*.4)} ${f(x+w*.15)} ${f(68+h*.7)}" stroke="${dk(d.cap,.35)}" stroke-width="1.3" fill="none"/>`}
  return s}
-const FN={ag:agaric,fu:funnel,mo:(d,y,r,u)=>morel(d,y,r,u,0),gy:(d,y,r,u)=>morel(d,y,r,u,1),co:coral,sp:sparassis,pu:puff,tu:tuber,sh:shelf,ea:ear};
+function grifola(d,y,r,u){const cx=100,b=182,N=y?7:24,k=y?.6:1;let L=[],s=`<defs>${grad("c"+u,y?dk(d.cap,.15):d.cap)}</defs><ellipse cx="${cx}" cy="${b+1}" rx="${f(62*k)}" ry="5" fill="#000" opacity=".16"/>`;
+ for(let i=0;i<N;i++){const a=-Math.PI*(.06+.88*(i+r()*.6)/N),rr=(y?12:22)+r()*(y?14:34),x=cx+Math.cos(a)*rr*1.25*k/(y?.6:1),yy=b-14*k-(-Math.sin(a))*rr*(y?.9:.95)-(y?4:10);L.push({x,y:yy,a,w:(y?6:9)+r()*(y?3:6),hh:(y?8:12)+r()*(y?3:7)})}
+ L.sort((p,q)=>p.y-q.y);
+ for(const p of L)s+=`<path d="M${cx} ${b-4} Q${f((cx+p.x)/2)} ${f(b-8)} ${f(p.x)} ${f(p.y+2)}" stroke="#f1ece2" stroke-width="${y?3:4}" fill="none" stroke-linecap="round"/>`;
+ s+=`<path d="M${cx-14*k} ${b} Q${cx} ${b-16*k} ${cx+14*k} ${b}Z" fill="#f3eee4"/><path d="M${cx-24} ${b+1} Q${cx} ${b-6} ${cx+24} ${b+1}Z" fill="var(--soil)"/>`;
+ for(const p of L){const rot=f((p.a+Math.PI/2)*180/Math.PI*.8),w=p.w,hh=p.hh;
+  s+=`<g transform="translate(${f(p.x)} ${f(p.y)}) rotate(${rot})"><path d="M${f(-w)} 0 Q${f(-w*1.15)} ${f(-hh)} 0 ${f(-hh*1.05)} Q${f(w*1.15)} ${f(-hh)} ${f(w)} 0 Q0 ${f(hh*.28)} ${f(-w)} 0Z" fill="url(#c${u})" stroke="${lt(d.cap,.35)}" stroke-width="1.2"/>`;
+  for(let j=-2;j<=2;j++)s+=`<path d="M0 ${f(-hh*.1)} L${f(j*w*.42)} ${f(-hh*.92+Math.abs(j)*hh*.12)}" stroke="${dk(d.cap,.2)}" stroke-width=".5" opacity=".6"/>`;
+  s+=`<path d="M${f(-w)} 0 Q0 ${f(hh*.28)} ${f(w)} 0 Q0 ${f(hh*.1)} ${f(-w)} 0Z" fill="${d.g}"/></g>`}
+ return s}
+const FN={gr:grifola,ag:agaric,fu:funnel,mo:(d,y,r,u)=>morel(d,y,r,u,0),gy:(d,y,r,u)=>morel(d,y,r,u,1),co:coral,sp:sparassis,pu:puff,tu:tuber,sh:shelf,ea:ear};
 function art(sp,young,ctx){const d=sp.d,u=(ctx+sp.id+(young?"y":"m")).replace(/[^a-z0-9]/gi,""),r=rng(sp.id+(young?"y":"m"));
  const gr=["tu","sh","ea"].includes(d.s)?"":ground(d,r);
  return`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${sp.la}, ${young?"stadio giovane":"stadio maturo"} (illustrazione)">${gr}${FN[d.s](d,young,r,u)}</svg>`}
@@ -1948,7 +1972,8 @@ const EC={
 "auricularia-auricula-judae":["lig","Saprofita del legno, a volte parassita debole del sambuco."],
 "russula-heterophylla":"mic","russula-xerampelina":"mic","russula-integra":"mic","russula-olivacea":"mic","russula-nigricans":"mic","russula-delica":"mic","russula-sardonia":"mic","russula-fellea":"mic","russula-ochroleuca":"mic","russula-nobilis":"mic","russula-rosea":"mic","russula-mustelina":"mic",
 "suillellus-luridus":"mic","rubroboletus-legaliae":"mic","imperator-rhodopurpureus":"mic","caloboletus-calopus":"mic","caloboletus-radicans":"mic","cyanoboletus-pulverulentus":"mic","butyriboletus-appendiculatus":"mic","imleria-badia":"mic","xerocomus-subtomentosus":"mic","hemileccinum-impolitum":"mic","leccinum-aurantiacum":"mic","suillus-granulatus":"mic","gyroporus-cyanescens":"mic",
-"chalciporus-piperatus":["par","Probabilmente parassita del micelio di Amanita muscaria, accanto alla quale cresce spesso."]
+"chalciporus-piperatus":["par","Probabilmente parassita del micelio di Amanita muscaria, accanto alla quale cresce spesso."],
+"grifola-frondosa":["par","Parassita debole delle radici di querce e castagni, in cui causa una carie bianca; continua a vivere come saprofita sul legno morto."]
 };
 const BO={
 "boletus-edulis":{cu:"Bruno chiaro, bruno-castano o nocciola, spesso con un orlo biancastro al margine; liscio, un po' viscido col bagnato.",po:"Bianchi da giovane, poi giallo-verdastri e infine verde oliva; immutabili al tocco.",ga:"Panciuto poi cilindrico, biancastro o nocciola, con un reticolo bianco fine ben visibile in alto.",cn:"Bianca, soda, immutabile; rosso-vinosa appena sotto la cuticola.",os:"Odore gradevole fungino; sapore dolce, di nocciola.",ho:"Faggio, abete rosso, castagno, querce; montagna e collina.",di:"Dei quattro porcini ha il cappello più chiaro e il reticolo bianco. Da Tylopilus felleus: pori mai rosati e sapore dolce. Da Caloboletus: carne immutabile e non amara."},
