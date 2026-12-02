@@ -27,6 +27,8 @@
 --warn:light-dark(#fff3e8,#2a1d12);--warnk:light-dark(#8a3d06,#ffc28a)}
 :root[data-sec=d]{--acc:var(--riv2);--head:var(--riv)}
 :root[data-sec=x]{--acc:#8a5a78;--head:#3d2a3f}
+:root[data-sec=c]{--acc:#b4553a;--head:#4a2418}
+@media(max-width:760px){nav.tabs{flex-wrap:wrap;overflow:visible}nav.tabs a{padding:10px 12px;border-radius:10px;min-height:40px}nav.tabs a[aria-current]{border-radius:10px}}
 .secnote{background:var(--warn);border:1px solid light-dark(#f1cfae,#5a3a1c);border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
 .secnote b{color:var(--warnk)}
 .fam h2 em{display:block;width:100%;font:600 12.5px/1.2 "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
@@ -134,6 +136,7 @@ main.wrap{padding-bottom:30px}
    <a href="#mare" data-v="m">Acque salate <small id="nm"></small></a>
    <a href="#dolce" data-v="d">Acque dolci <small id="nd"></small></a>
    <a href="#molluschi" data-v="x">Molluschi <small id="nx"></small></a>
+   <a href="#crostacei" data-v="c">Crostacei <small id="nc"></small></a>
    <a href="#info" data-v="info">Info</a>
   </nav>
  </div>
@@ -146,6 +149,7 @@ main.wrap{padding-bottom:30px}
    <select id="fFam" aria-label="Famiglia"></select>
   </div>
   <div class="secnote" id="secnote" hidden><b>Prima di raccogliere e mangiare molluschi.</b> Cozze, vongole, ostriche e altri bivalvi filtrano l'acqua e trattengono batteri, virus (epatite A, norovirus) e tossine delle alghe, che la cottura non sempre elimina. Mangia solo quelli che provengono da zone controllate o venduti con l'etichetta sanitaria. La raccolta è vietata in molte aree (porti, foci, scarichi) e ha misure minime e limiti giornalieri: informati alla Capitaneria di porto o al Comune. Il dattero di mare e la nacchera sono protetti.</div>
+  <div class="secnote" id="secnote2" hidden><b>Prima di pescare crostacei.</b> Aragoste, astici e altri crostacei hanno misure minime di cattura e periodi di fermo; è sempre vietato trattenere le femmine con le uova attaccate sotto l'addome. In acqua dolce i gamberi autoctoni sono protetti, mentre quelli alloctoni (gambero rosso della Louisiana) non vanno mai trasportati vivi né liberati in altri corpi idrici. Verifica le regole locali alla Capitaneria di porto o nel regolamento provinciale di pesca.</div>
   <p class="count" id="count"></p>
   <div id="list"></div>
  </section>
@@ -154,7 +158,7 @@ main.wrap{padding-bottom:30px}
 
  <section class="view" id="v-info">
   <h2 class="vh">Informazioni</h2>
-  <p class="lead">L'atlante raccoglie <b id="tot"></b> specie tra le più conosciute e pescate, divise tra acque salate, acque dolci e molluschi e raggruppate per famiglia. Per ogni specie trovi descrizione, habitat, periodo di frega, alimentazione, dimensioni, esche, tecniche di pesca da terra e da barca e, per i pesci, una sezione Pesca con esche, tecniche da terra e da barca, attrezzatura e consigli.</p>
+  <p class="lead">L'atlante raccoglie <b id="tot"></b> specie tra le più conosciute e pescate, divise tra acque salate, acque dolci, molluschi e crostacei e raggruppate per famiglia. Per ogni specie trovi descrizione, habitat, periodo di frega, alimentazione, dimensioni, esche, tecniche di pesca da terra e da barca e, per i pesci, una sezione Pesca con esche, tecniche da terra e da barca, attrezzatura e consigli.</p>
   <div class="boxes">
    <section>
     <h3>Uso personale e non commerciale</h3>
@@ -3913,10 +3917,246 @@ Object.assign(PA,{
 "Galeocerdo cuvier":{q:"Tutto l'anno nelle acque tropicali; più vicino alla costa al tramonto e di notte, soprattutto vicino a foci, passi tra le barriere e zone dove si radunano tartarughe e uccelli marini.",a:"Big game: canna stand-up 80-130 lb, mulinello rotante 80-130, nylon 1,2-1,5 mm, terminale in cavetto d'acciaio di 4-5 m da 400-600 lb, amo circle 16/0-20/0 senza ardiglione.",k:"Pastura costante con pezzi di pesce e sangue; esche intere grandi. Si pratica solo cattura e rilascio: usa ami circle per agganciarlo all'angolo della bocca, tienilo in acqua con la barca in leggero movimento per ossigenarlo e taglia il cavetto. Non entrare mai in acqua e non avvicinare le mani alla testa."}
 });
 
+/* CROSTACEI: famiglie e specie (a:"c") — dati SeaLifeBase, FAO, Reg. (CE) 1967/2006 */
+Object.assign(FAM,{
+penaeidae:{n:"Peneidi",d:"Gamberi di bassa e media profondità dal corpo compresso, con rostro dentato e tre paia di zampe con piccole pinze; non incubano le uova, che liberano direttamente in acqua.",sh:"gam",cl:"Decapodi · Gamberi"},
+aristeidae:{n:"Aristeidi",d:"I gamberi rossi e viola di profondità: corpo lucido e colorato, rostro lungo e antenne lunghissime; vivono sui fondali fangosi oltre i 300-400 m.",sh:"gam",cl:"Decapodi · Gamberi"},
+crangonidae:{n:"Crangonidi",d:"Gamberetti piccoli e appiattiti, grigio-sabbia, con rostro cortissimo e il primo paio di zampe a forma di uncino; vivono infossati nella sabbia.",sh:"gam",cl:"Decapodi · Gamberi"},
+palaemonidae:{n:"Palemonidi",d:"Gamberetti trasparenti delle coste e delle acque salmastre, con rostro lungo e seghettato; le femmine portano le uova sotto l'addome.",sh:"gam",cl:"Decapodi · Gamberi"},
+nephropidae:{n:"Nefropidi",d:"Astici e scampi: corpo allungato con il primo paio di zampe trasformato in grandi chele; vivono in tane scavate nel fango o tra le rocce ed escono di notte.",sh:"ast",cl:"Decapodi · Aragoste e astici"},
+palinuridae:{n:"Palinuridi",d:"Le aragoste: niente chele, corpo e antenne coperti di spine; le lunghe antenne servono per la difesa e per produrre un suono stridulo.",sh:"lan",cl:"Decapodi · Aragoste e astici"},
+scyllaridae:{n:"Scillaridi",d:"Cicale di mare e magnose: corpo appiattito come una corazza, antenne trasformate in due larghe placche davanti agli occhi.",sh:"cic",cl:"Decapodi · Aragoste e astici"},
+lithodidae:{n:"Litodidi",d:"I granchi reali: sembrano granchi ma sono parenti dei paguri; zampe lunghissime e corazza spinosa, vivono nei mari freddi.",sh:"grr",cl:"Decapodi · Granchi"},
+majidae:{n:"Majidi",d:"Le granceole o grancevole: granchi ragno dal carapace a pera coperto di spine e tubercoli, spesso mimetizzato con alghe e spugne.",sh:"gre",cl:"Decapodi · Granchi"},
+cancridae:{n:"Cancridi",d:"Granchi grandi e massicci, con carapace ovale a bordo smerlato e chele robuste dalla punta nera.",sh:"gra",cl:"Decapodi · Granchi"},
+carcinidae:{n:"Carcinidi",d:"I granchi comuni delle coste e delle lagune: carapace a ventaglio con cinque denti ai lati degli occhi, molto resistenti a variazioni di salinità.",sh:"gra",cl:"Decapodi · Granchi"},
+portunidae:{n:"Portunidi",d:"I granchi nuotatori: l'ultimo paio di zampe è appiattito a forma di remo; carapace largo con una lunga spina per lato.",sh:"gra",cl:"Decapodi · Granchi"},
+eriphiidae:{n:"Erifidi",d:"Granchi di scoglio dalle chele massicce e disuguali, carapace granuloso; vivono nelle fessure delle rocce vicino alla superficie.",sh:"gra",cl:"Decapodi · Granchi"},
+astacidae:{n:"Astacidi",d:"I gamberi di fiume europei: piccoli astici d'acqua dolce con chele robuste, sensibili all'inquinamento e alla peste del gambero.",sh:"ast",cl:"Decapodi · Gamberi d'acqua dolce"},
+cambaridae:{n:"Cambaridi",d:"Gamberi d'acqua dolce originari delle Americhe; alcune specie introdotte in Europa sono invasive e diffondono la peste del gambero.",sh:"ast",cl:"Decapodi · Gamberi d'acqua dolce"},
+squillidae:{n:"Squillidi",d:"Le canocchie (stomatopodi, non decapodi): corpo appiattito e segmentato, coda larga con due macchie a occhio e zampe raptatorie a coltello per catturare le prede.",sh:"sqm",cl:"Stomatopodi"}
+});
+D.push(
+{a:"c",f:"penaeidae",n:"Gambero rosa",al:"gambero bianco, gamberetto rosa",s:"Parapenaeus longirostris",
+d:"Gambero rosa pallido e semitrasparente, con rostro lungo e dritto dentato solo sopra e una spina caratteristica ai lati del carapace.",
+h:"Fondali fangosi e sabbiosi del Mediterraneo e dell'Atlantico orientale, da 20 a oltre 700 m, più abbondante tra 100 e 400 m. Di giorno resta sul fondo, di notte si alza nella colonna d'acqua.",
+c:"Piccoli crostacei, vermi, molluschi e detriti organici del fondale.",
+z:"Fino a circa 19 cm (femmine); comune 10-14 cm.",
+e:"Pesca professionale a strascico; per lo sportivo non è un bersaglio.",
+t:"Non si pesca da terra.",
+b:"Pescato con reti a strascico sui fondali fangosi. Taglia minima UE: 2 cm di carapace.",x:""},
+{a:"c",f:"penaeidae",n:"Mazzancolla",al:"gambero imperiale, spannocchio",s:"Penaeus kerathurus",
+d:"Grande gambero grigio-giallastro con bande trasversali più scure sull'addome, rostro lungo e coda con bordi bluastri.",
+h:"Fondali sabbiosi e fangosi vicino alla costa, dalla riva a circa 40-75 m, anche in lagune e foci; di giorno resta infossata nel sedimento ed esce di notte.",
+c:"Piccoli invertebrati del fondo (vermi, molluschi, crostacei) e detriti.",
+z:"Fino a 22 cm; comune 12-18 cm.",
+e:"Tramaglio e strascico costiero; per lo sportivo, raccolta notturna con la lampada.",
+t:"Nelle lagune e nelle spiagge sabbiose, di notte d'estate, con la lampada e il retino (dove consentito).",
+b:"Tramaglio calato la sera vicino alla costa o in laguna, salpato all'alba.",x:""},
+{a:"c",f:"aristeidae",n:"Gambero rosso",al:"gambero rosso di Mazara, gambero imperiale rosso",s:"Aristaeomorpha foliacea",
+d:"Gambero rosso cupo e brillante, con rostro lungo e sottile (più lungo nelle femmine) e antenne lunghissime.",
+h:"Fondali fangosi profondi del Mediterraneo e degli oceani tropicali e temperati, tra circa 250 e 1300 m, più frequente tra 400 e 700 m.",
+c:"Piccoli crostacei, pesci, calamaretti e organismi del fondo.",
+z:"Fino a circa 22 cm (femmine); i maschi sono più piccoli.",
+e:"Solo pesca professionale a strascico di profondità.",
+t:"Non si pesca da terra.",
+b:"Strascico di profondità, soprattutto nel Canale di Sicilia e nel Tirreno meridionale.",x:""},
+{a:"c",f:"aristeidae",n:"Gambero viola",al:"gambero rosso di Sanremo, gambero rosa-viola",s:"Aristeus antennatus",
+d:"Gambero rosa-violaceo dalle tinte pastello, con rostro lungo nelle femmine e cortissimo nei maschi.",
+h:"Fondali fangosi del Mediterraneo e dell'Atlantico orientale, da circa 80 a oltre 3000 m, più abbondante tra 400 e 800 m.",
+c:"Piccoli crostacei, vermi, molluschi e detriti.",
+z:"Fino a circa 22 cm (femmine); i maschi raramente superano i 13 cm.",
+e:"Solo pesca professionale a strascico di profondità.",
+t:"Non si pesca da terra.",
+b:"Strascico di profondità, soprattutto in Liguria, Sardegna e Spagna.",x:""},
+{a:"c",f:"crangonidae",n:"Gamberetto grigio",al:"gamberetto della sabbia, schila",s:"Crangon crangon",
+d:"Piccolo gamberetto grigio-sabbia punteggiato, appiattito, con rostro cortissimo; diventa rosa solo con la cottura.",
+h:"Fondali sabbiosi e fangosi poco profondi, spiagge, estuari e lagune salmastre dell'Atlantico nord-orientale, del Mare del Nord e del Mediterraneo; di giorno sta sepolto nella sabbia.",
+c:"Piccoli crostacei, vermi, larve, alghe e detriti; è a sua volta preda di molti pesci.",
+z:"Fino a circa 9 cm; comune 5-7 cm.",
+e:"Retino a spinta o rete trascinata a mano sulla battigia.",
+t:"Nella bassa marea su spiagge sabbiose ed estuari, spingendo un retino a mano (dove consentito).",
+b:"Piccole reti a strascico costiere (pesca tradizionale belga e olandese).",x:""},
+{a:"c",f:"palaemonidae",n:"Gamberetto di scoglio",al:"gamberello, gambero sega",s:"Palaemon serratus",
+d:"Gamberetto trasparente con sottili righe rosso-brune e rostro lungo, rivolto in alto e seghettato.",
+h:"Coste rocciose, praterie di posidonia, pozze di scogliera, porti e lagune, dalla superficie a circa 40 m; si nasconde nelle fessure di giorno.",
+c:"Piccoli invertebrati, alghe, carcasse e detriti; è un ottimo spazzino.",
+z:"Fino a circa 11 cm; comune 5-8 cm.",
+e:"Retino o nassette con esca di pesce; è anche esca viva ottima per spigole e saraghi.",
+t:"Di notte con la lampada e il retino lungo i moli e tra gli scogli, oppure con nassette innescate con pesce.",
+b:"Nasse e piccoli tramagli tra le praterie e le rocce.",x:""},
+{a:"c",f:"nephropidae",n:"Scampo",al:"scampi, gambero imperiale",s:"Nephrops norvegicus",
+d:"Piccolo astice arancio-rosato con chele lunghe e sottili a sezione prismatica, occhi grandi e reniformi.",
+h:"Fondali fangosi del Mediterraneo e dell'Atlantico nord-orientale, da 20 a 800 m; vive in tane scavate nel fango e ne esce al crepuscolo o di notte (più di giorno a grande profondità).",
+c:"Vermi, crostacei, molluschi, pesci morti e detriti.",
+z:"Fino a 24 cm di lunghezza totale; comune 10-15 cm.",
+e:"Strascico e nasse professionali.",
+t:"Non si pesca da terra.",
+b:"Strascico sui fondi fangosi (Adriatico, Mare del Nord) o nasse innescate con pesce. Taglia minima UE nel Mediterraneo: 2 cm di carapace (7 cm totali).",x:""},
+{a:"c",f:"nephropidae",n:"Astice",al:"astice europeo, lupicante",s:"Homarus gammarus",
+d:"Grande crostaceo blu scuro (diventa rosso solo con la cottura) con due chele enormi e diverse: una massiccia per schiacciare, una più sottile per tagliare.",
+h:"Fondali rocciosi dell'Atlantico orientale e del Mediterraneo, dalla bassa marea a circa 150 m; vive in tane tra le rocce e si muove soprattutto di notte. Può vivere più di 50 anni.",
+c:"Granchi, molluschi, ricci, vermi, pesci e carcasse.",
+z:"Fino a 60 cm e oltre 5 kg; comune 23-50 cm.",
+e:"Nasse innescate con pesce, oppure a mano in immersione dove consentito.",
+t:"Non si pesca da terra.",
+b:"Nasse sui fondali rocciosi; in apnea è vietato ovunque l'uso di attrezzi per stanarlo e la pesca subacquea di crostacei è vietata in molte zone.",
+x:"In Italia la pesca dell'astice e dell'aragosta è vietata dal 1° gennaio al 30 aprile. Taglia minima UE: 30 cm di lunghezza totale (10,5 cm di carapace). È vietato trattenere le femmine con le uova sotto l'addome."},
+{a:"c",f:"nephropidae",n:"Astice americano",al:"lobster, astice canadese",s:"Homarus americanus",
+d:"Simile all'astice europeo ma bruno-verdastro, più massiccio e con una spina sotto il rostro; è il più pesante crostaceo del mondo.",
+h:"Fondali rocciosi e sabbiosi dell'Atlantico nord-occidentale, dal Labrador alla Carolina del Nord, dalla costa a circa 480 m.",
+c:"Granchi, molluschi, ricci, vermi, pesci e carcasse.",
+z:"Fino a 64 cm e oltre 20 kg.",
+e:"Nasse innescate con pesce (pesca professionale in Canada e USA).",
+t:"Non si pesca da terra.",
+b:"Nasse calate sui fondali rocciosi, con licenza.",
+x:"In Europa si trova vivo nelle pescherie: non va mai liberato in mare, perché può incrociarsi con l'astice europeo e portare malattie."},
+{a:"c",f:"palinuridae",n:"Aragosta",al:"aragosta mediterranea, aragosta rossa",s:"Palinurus elephas",
+d:"Crostaceo bruno-rossastro con macchie gialle, senza chele, coperto di spine; due lunghissime antenne spinose che strofinate producono un suono stridulo.",
+h:"Fondali rocciosi e coralligeni del Mediterraneo e dell'Atlantico orientale, da 5 a circa 160 m; di giorno resta nelle tane, di notte esce a cacciare.",
+c:"Molluschi, ricci, vermi, piccoli crostacei e carcasse.",
+z:"Fino a 60 cm; comune 20-40 cm.",
+e:"Tramaglio e nasse innescate con pesce.",
+t:"Non si pesca da terra.",
+b:"Tramagli e nasse sulle secche rocciose; la pesca subacquea dei crostacei è vietata o molto limitata.",
+x:"In Italia la pesca dell'aragosta è vietata dal 1° gennaio al 30 aprile (in alcune zone, come Gaeta, anche più a lungo). Taglia minima UE: 9 cm di carapace. È vietato trattenere le femmine con le uova."},
+{a:"c",f:"scyllaridae",n:"Magnosa",al:"cicala grande di mare, cigala",s:"Scyllarides latus",
+d:"Crostaceo appiattito bruno-rossastro, senza chele e senza antenne lunghe: le antenne sono larghe placche davanti alla testa.",
+h:"Fondali rocciosi, grotte e praterie di posidonia del Mediterraneo e dell'Atlantico orientale, da 4 a circa 100 m; di giorno resta nascosta nelle grotte.",
+c:"Soprattutto molluschi bivalvi e gasteropodi, che apre con le zampe.",
+z:"Fino a 45 cm; comune 20-30 cm.",
+e:"Catturata accidentalmente nei tramagli.",
+t:"Non si pesca da terra.",
+b:"Catture accidentali nei tramagli costieri.",
+x:"Specie rara e in calo; la pesca è regolamentata dalla Direttiva Habitat e dalla Convenzione di Barcellona e in molte zone è vietata. Se la trovi viva nella rete, rilasciala."},
+{a:"c",f:"squillidae",n:"Canocchia",al:"cicala di mare, pannocchia, sparnocchia",s:"Squilla mantis",
+d:"Corpo allungato e appiattito grigio-giallastro, con due macchie a occhio scure sulla coda e zampe anteriori a coltello come una mantide.",
+h:"Fondali fangosi e sabbiosi costieri del Mediterraneo e dell'Atlantico orientale, da pochi metri a circa 300 m; vive in tane a U nel sedimento, abbondante in Adriatico.",
+c:"Predatore all'agguato: piccoli pesci, crostacei e molluschi, catturati con un colpo rapidissimo delle zampe raptatorie.",
+z:"Fino a 20 cm; comune 12-15 cm.",
+e:"Strascico, tramaglio e nasse.",
+t:"Non si pesca da terra.",
+b:"Strascico e tramaglio sui fondali fangosi, più catture tra autunno e inverno.",
+x:"Maneggiala con attenzione: le zampe anteriori e le spine della coda tagliano."},
+{a:"c",f:"carcinidae",n:"Granchio comune",al:"granchio verde, moleca (in muta), masanetta",s:"Carcinus aestuarii",
+d:"Granchio verde oliva con carapace a ventaglio e cinque denti ai lati degli occhi; durante la muta è tenero e si chiama moleca.",
+h:"Lagune, estuari, porti e coste rocciose o fangose del Mediterraneo; sopporta acqua salmastra e forti variazioni di temperatura.",
+c:"Molluschi, vermi, piccoli crostacei, pesci morti, alghe e detriti.",
+z:"Carapace fino a circa 7-8 cm di larghezza.",
+e:"Lenza a mano con pezzi di pesce o cozza, retino, bertovelli in laguna.",
+t:"Dai moli e nelle lagune con un pezzo di pesce legato a una cordicella e il retino; è anche esca per orate e saraghi.",
+b:"Nella laguna di Venezia si pesca con i bertovelli per ottenere le moleche in primavera e autunno.",x:""},
+{a:"c",f:"majidae",n:"Granceola",al:"grancevola, granseola, granchio ragno",s:"Maja squinado",
+d:"Grande granchio ragno dal carapace a pera coperto di spine e tubercoli, rossastro, con zampe lunghe e chele sottili.",
+h:"Fondali rocciosi, sabbiosi e praterie del Mediterraneo, da pochi metri a circa 90 m; d'autunno compie migrazioni in gruppo.",
+c:"Alghe, ricci, molluschi, vermi e piccoli invertebrati.",
+z:"Carapace fino a circa 20 cm.",
+e:"Tramaglio e nasse.",
+t:"Non si pesca da terra.",
+b:"Tramaglio sui fondali misti, soprattutto in Adriatico in autunno-inverno.",
+x:"È vietato trattenere le femmine con le uova sotto l'addome."},
+{a:"c",f:"cancridae",n:"Granciporro",al:"granchio di mare, granchio pagurus",s:"Cancer pagurus",
+d:"Granchio grande e massiccio bruno-rossastro, con carapace ovale a bordo smerlato e chele robuste con la punta nera.",
+h:"Fondali rocciosi e misti dell'Atlantico nord-orientale e del Mare del Nord, dalla costa a circa 100 m; raro nel Mediterraneo occidentale.",
+c:"Molluschi (che rompe con le chele), granchi, vermi e carcasse.",
+z:"Carapace fino a 25-30 cm di larghezza e 3 kg.",
+e:"Nasse con pesce.",
+t:"Nelle zone di marea sotto le rocce, a mano, dove consentito.",
+b:"Nasse sui fondi rocciosi (pesca professionale in Gran Bretagna, Irlanda e Francia).",x:""},
+{a:"c",f:"portunidae",n:"Granchio blu",al:"granchio reale blu, blue crab",s:"Callinectes sapidus",
+d:"Granchio nuotatore con carapace largo e una lunga spina per lato, chele blu brillante (con le punte rosse nelle femmine) e ultime zampe a remo.",
+h:"Originario delle coste atlantiche americane, è oggi invasivo nel Mediterraneo: lagune, foci, porti e coste sabbiose, anche in acqua quasi dolce. Dal 2023 è esploso nelle lagune del Delta del Po.",
+c:"Onnivoro e vorace: vongole, cozze, pesci, altri granchi, vermi e carcasse; distrugge allevamenti di molluschi e reti.",
+z:"Carapace fino a 23 cm di larghezza.",
+e:"Lenza a mano con pezzi di pollo o pesce, retino, nasse.",
+t:"Dai moli e lungo i canali delle lagune con un pezzo di pollo o pesce legato a una cordicella, recuperato piano e poi preso col retino.",
+b:"Nasse e bertovelli in laguna.",
+x:"Specie aliena invasiva: non va mai trasportato vivo né liberato. Le chele sono potenti: prendilo da dietro, dal carapace."},
+{a:"c",f:"lithodidae",n:"Granchio reale",al:"granchio reale rosso, king crab, granchio della Kamchatka",s:"Paralithodes camtschaticus",
+d:"Granchio gigante rosso-bruno con corazza spinosa, zampe lunghissime e solo tre paia di zampe da cammino visibili.",
+h:"Mari freddi del Pacifico settentrionale (Kamchatka, Bering, Alaska), da pochi metri a circa 300 m; introdotto nel Mare di Barents, dove si è diffuso fino alla Norvegia.",
+c:"Molluschi, ricci, stelle marine, vermi e altri invertebrati del fondo.",
+z:"Carapace fino a 28 cm, apertura delle zampe fino a 1,8 m e circa 12 kg.",
+e:"Grandi nasse innescate con pesce (pesca professionale).",
+t:"Non si pesca da terra.",
+b:"Nasse da granchio calate sui fondi freddi; in Norvegia ci sono escursioni turistiche per pescarlo.",x:""},
+{a:"c",f:"eriphiidae",n:"Favollo",al:"granchio favollo, granchio di scoglio",s:"Eriphia verrucosa",
+d:"Granchio di scoglio robusto, bruno-giallastro, con carapace granuloso e chele massicce e disuguali dalla punta nera; occhi rossi.",
+h:"Coste rocciose e massicciate del Mediterraneo e dell'Atlantico orientale, dalla superficie a pochi metri; vive nelle fessure e nelle tane tra gli scogli.",
+c:"Molluschi (patelle, cozze, chiocciole), che rompe con la chela grande, e piccoli crostacei.",
+z:"Carapace fino a circa 9 cm.",
+e:"A mano o con un pezzo di cozza o pesce legato a una cordicella.",
+t:"Tra gli scogli in bassa marea o di notte con la lampada; è anche un'ottima esca per saraghi e orate.",
+b:"Raccolto in apnea tra gli scogli (dove consentito).",
+x:"Il pizzico della chela grande fa male: afferralo dal carapace, da dietro."},
+{a:"c",f:"astacidae",n:"Gambero di fiume",al:"gambero dai piedi bianchi, gambero autoctono",s:"Austropotamobius pallipes",
+d:"Piccolo astice d'acqua dolce bruno-olivastro, con la parte sotto delle chele chiara (da qui \"piedi bianchi\").",
+h:"Torrenti, ruscelli e piccoli laghi limpidi e ossigenati d'Europa occidentale e d'Italia; di giorno resta sotto i sassi o nelle tane delle rive ed esce di notte.",
+c:"Onnivoro: piante acquatiche, larve d'insetti, chiocciole, piccoli pesci e carcasse.",
+z:"Fino a circa 12 cm.",
+e:"Nessuna: specie protetta.",
+t:"Non va pescato.",
+b:"Non va pescato.",
+x:"Specie protetta (Direttiva Habitat) e in pericolo (IUCN): è vietato catturarlo. È minacciato dalla peste del gambero portata dai gamberi americani: non spostare acqua, attrezzatura bagnata o gamberi da un corso d'acqua all'altro."},
+{a:"c",f:"cambaridae",n:"Gambero rosso della Louisiana",al:"gambero killer, gambero americano",s:"Procambarus clarkii",
+d:"Gambero d'acqua dolce rosso scuro con chele rosse coperte di tubercoli e una striscia nera sull'addome.",
+h:"Originario degli Stati Uniti sud-orientali, è invasivo in tutta Italia: risaie, canali, fossi, laghi e paludi, anche in acque poco ossigenate; scava tane profonde negli argini.",
+c:"Onnivoro e vorace: piante acquatiche, uova e girini di anfibi, insetti, piccoli pesci e detriti.",
+z:"Fino a circa 15 cm.",
+e:"Nassette o retini con esca di pesce, carne o crocchette per gatti.",
+t:"Lungo canali e fossi con nassette innescate, lasciate di notte; ottimo da mangiare dopo averlo spurgato.",
+b:"Nasse nei canali e nei laghi, dove consentito dal regolamento provinciale.",
+x:"Specie invasiva di rilevanza unionale (Reg. UE 1143/2014): è vietato trasportarlo vivo, allevarlo o liberarlo. Gli esemplari catturati vanno soppressi sul posto."}
+);
+Object.assign(FR,{
+"Parapenaeus longirostris":"Si riproduce quasi tutto l'anno, con picchi in primavera e in autunno; le uova vengono liberate in acqua e le larve vivono nel plancton.",
+"Penaeus kerathurus":"Da maggio a settembre; le femmine liberano le uova in acqua vicino alla costa e i giovani crescono nelle lagune e nelle foci.",
+"Aristaeomorpha foliacea":"Soprattutto in estate (da giugno a ottobre), sui fondali profondi; le uova vengono liberate in acqua.",
+"Aristeus antennatus":"In estate, da maggio a settembre; le femmine mature si concentrano su fondali meno profondi del resto della popolazione.",
+"Crangon crangon":"Dall'inverno all'estate: le femmine portano sotto l'addome da 2000 a 10.000 uova per alcune settimane.",
+"Palaemon serratus":"Da novembre alla primavera le femmine portano le uova sotto l'addome; le larve nascono tra primavera ed estate.",
+"Nephrops norvegicus":"Gli accoppiamenti avvengono dopo la muta, in estate; la femmina porta le uova sotto l'addome per 6-9 mesi, restando nella tana, e le larve nascono in primavera.",
+"Homarus gammarus":"Accoppiamento in estate dopo la muta della femmina; le uova restano attaccate sotto la sua coda per 10-11 mesi e le larve nascono l'estate seguente.",
+"Homarus americanus":"Accoppiamento in estate; la femmina porta da 5000 a oltre 80.000 uova sotto la coda per 9-12 mesi.",
+"Palinurus elephas":"Accoppiamento tra fine estate e autunno; la femmina porta le uova sotto la coda fino alla primavera e le larve vivono nel plancton per molti mesi.",
+"Scyllarides latus":"Le femmine portano le uova sotto la coda tra primavera ed estate.",
+"Squilla mantis":"Dall'inverno alla primavera; la femmina custodisce la massa di uova dentro la tana.",
+"Carcinus aestuarii":"Accoppiamento dopo la muta della femmina, in primavera e autunno; le femmine portano le uova sotto l'addome in inverno e primavera.",
+"Maja squinado":"Accoppiamento dopo la muta; le femmine portano le uova da primavera a estate, anche più volte l'anno.",
+"Cancer pagurus":"Accoppiamento in estate-autunno; la femmina porta le uova sotto l'addome durante l'inverno e le larve nascono in primavera-estate.",
+"Callinectes sapidus":"Si accoppia dopo la muta della femmina, in estate; la femmina migra verso acque più salate dove porta fino a 2 milioni di uova sotto l'addome.",
+"Paralithodes camtschaticus":"In primavera migra verso acque meno profonde per la muta e l'accoppiamento; la femmina porta le uova per circa un anno.",
+"Eriphia verrucosa":"In estate le femmine portano le uova sotto l'addome.",
+"Austropotamobius pallipes":"Accoppiamento in autunno; la femmina porta le uova sotto l'addome per tutto l'inverno e i piccoli nascono tra maggio e luglio.",
+"Procambarus clarkii":"Si riproduce più volte l'anno, soprattutto in estate e autunno; la femmina porta da 100 a 600 uova nella tana."
+});
+Object.assign(PA,{
+"Parapenaeus longirostris":{q:"Tutto l'anno sui fondali fangosi tra 100 e 400 m.",a:"Pesca solo professionale (strascico).",k:"In pescheria si riconosce dal colore rosa pallido uniforme e dalla testa ben attaccata: se la testa è annerita non è fresco."},
+"Penaeus kerathurus":{q:"Estate e inizio autunno, di notte, su fondali sabbiosi e fangosi vicino a lagune e foci.",a:"Lampada frontale, retino a manico lungo, secchio con acqua di mare; per i professionisti tramaglio a maglia piccola.",k:"Di notte la luce della lampada si riflette negli occhi: due puntini rossi sul fondo. Avvicina il retino da dietro, perché scappa all'indietro con un colpo di coda."},
+"Aristaeomorpha foliacea":{q:"Tutto l'anno a 400-700 m, soprattutto tra Sicilia e Tunisia.",a:"Pesca solo professionale.",k:"Ottimo crudo: deve essere abbattuto (congelato a -20 °C) prima del consumo crudo."},
+"Aristeus antennatus":{q:"Tutto l'anno sui fondi profondi del Mar Ligure e della Sardegna.",a:"Pesca solo professionale.",k:"Come il gambero rosso, per mangiarlo crudo deve essere abbattuto."},
+"Crangon crangon":{q:"Estate e autunno, in bassa marea, su spiagge sabbiose e negli estuari.",a:"Retino a spinta largo 1 m con maglia fine, stivali o muta.",k:"Spingi il retino camminando lentamente con l'acqua all'altezza delle ginocchia: i gamberetti saltano fuori dalla sabbia. Si cuociono subito in acqua di mare bollente."},
+"Palaemon serratus":{q:"Tutto l'anno, meglio da fine estate all'inverno, di notte lungo moli e scogliere.",a:"Lampada, retino fine, nassette piccole innescate con pesce o cozze.",k:"Per usarlo come esca viva tienilo in un secchio con aeratore e innescalo dall'ultimo segmento della coda, senza toccare la testa."},
+"Nephrops norvegicus":{q:"Tutto l'anno; più catture all'alba e al tramonto, quando esce dalla tana.",a:"Pesca solo professionale (strascico o nasse).",k:"In pescheria deve essere rosa vivo con gli occhi neri e lucidi; si annerisce in fretta, quindi va cotto lo stesso giorno."},
+"Homarus gammarus":{q:"Da maggio a dicembre (fermo dal 1° gennaio al 30 aprile), di notte, sulle secche rocciose.",a:"Nasse di vimini o rete con esca di pesce grasso (sgombro, sardina); pesca professionale con licenza.",k:"Misura sempre il carapace e rilascia le femmine con le uova. Le chele vanno legate subito con gli elastici. Si conserva vivo al fresco su alghe umide, mai in acqua dolce."},
+"Homarus americanus":{q:"Tutto l'anno secondo le stagioni di pesca di Canada e USA.",a:"Nasse con licenza.",k:"Se lo compri vivo cucinalo lo stesso giorno; non tenerlo in acqua dolce o in acquario."},
+"Palinurus elephas":{q:"Da maggio a dicembre (fermo dal 1° gennaio al 30 aprile), sulle secche rocciose tra 20 e 100 m.",a:"Tramaglio a maglia larga o nasse; pesca professionale.",k:"Misura il carapace e rilascia le femmine con le uova. Le aragoste sono molto più attive nelle notti senza luna."},
+"Scyllarides latus":{q:"Non va cercata: è una specie in calo e regolamentata.",a:"Nessuna attrezzatura specifica.",k:"Se ne trovi una nella rete viva, rilasciala subito vicino alle rocce."},
+"Squilla mantis":{q:"Autunno e inverno, sui fondi fangosi costieri, soprattutto in Adriatico.",a:"Strascico e tramaglio professionali.",k:"In autunno-inverno le femmine sono piene di uova rosse (le \"canocchie col corallo\"), molto ricercate. Maneggiale con guanti spessi."},
+"Carcinus aestuarii":{q:"Tutto l'anno; le moleche si raccolgono in primavera (aprile-maggio) e in autunno (ottobre-novembre).",a:"Cordicella con pezzo di pesce, retino, secchio; in laguna bertovelli.",k:"Recupera la cordicella lentamente: il granchio resta attaccato all'esca e si prende col retino appena arriva in superficie. Come esca per le orate si usa intero o a metà."},
+"Maja squinado":{q:"Autunno e inverno, quando migra verso la costa.",a:"Tramaglio e nasse professionali.",k:"Le femmine sono più saporite (per il corallo), ma quelle con le uova esterne vanno rilasciate."},
+"Cancer pagurus":{q:"Da primavera ad autunno, sulle coste atlantiche.",a:"Nasse con esca di pesce; in bassa marea gancio da granchi dove consentito.",k:"I maschi hanno chele più grandi e la coda (addome ripiegato) stretta; le femmine coda larga. Rispetta le misure minime locali."},
+"Callinectes sapidus":{q:"Da maggio a ottobre, più attivo con l'acqua calda, nelle lagune, nei canali e alle foci.",a:"Cordicella con esca (collo di pollo, pesce), retino a manico lungo, nasse pieghevoli, guanti spessi.",k:"Calare più cordicelle e controllarle a giro: quando la cordicella è tesa il granchio sta mangiando. È ottimo da mangiare e catturarlo aiuta a contenere l'invasione."},
+"Paralithodes camtschaticus":{q:"Stagioni di pesca regolate in Alaska, Russia e Norvegia (in Norvegia tutto l'anno).",a:"Grandi nasse con licenza.",k:"In Norvegia si può partecipare a escursioni guidate in barca o in motoslitta sul ghiaccio."},
+"Eriphia verrucosa":{q:"Estate, di notte o in bassa marea, tra gli scogli e le massicciate.",a:"Lampada, guanti, cordicella con pezzo di cozza.",k:"Come esca per saraghi e orate si usa intero, innescato dalla parte bassa del carapace."},
+"Austropotamobius pallipes":{q:"Non va pescato: specie protetta.",a:"Nessuna attrezzatura specifica.",k:"Dopo una battuta in acque dove vivono gamberi americani, asciuga e disinfetta stivali, retini e reti prima di andare in un torrente dove vive il gambero autoctono."},
+"Procambarus clarkii":{q:"Da primavera ad autunno, di sera e di notte, in fossi, canali e risaie.",a:"Nassette pieghevoli, esca di pesce o carne, secchio chiuso.",k:"Lascia le nasse tutta la notte. Prima di cucinarli tienili un giorno in acqua pulita per spurgarli. Non trasportarli mai vivi."}
+});
+
 </script>
 <script>
 {
-const SEC={m:{n:"Acque salate",sub:"Oceani e mari: dal Mediterraneo all'altura",h:"#mare"},d:{n:"Acque dolci",sub:"Laghi e fiumi: dai torrenti alpini ai grandi fiumi del mondo",h:"#dolce"},x:{n:"Molluschi",sub:"Calamari, seppie, polpi, bivalvi e gasteropodi di mare",h:"#molluschi"}};
+const SEC={m:{n:"Acque salate",sub:"Oceani e mari: dal Mediterraneo all'altura",h:"#mare"},d:{n:"Acque dolci",sub:"Laghi e fiumi: dai torrenti alpini ai grandi fiumi del mondo",h:"#dolce"},x:{n:"Molluschi",sub:"Calamari, seppie, polpi, bivalvi e gasteropodi di mare",h:"#molluschi"},c:{n:"Crostacei",sub:"Gamberi, scampi, aragoste, granchi e canocchie",h:"#crostacei"}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -3925,17 +4165,22 @@ D.forEach((x,i)=>{x.id=slug(x.s);x.i=i;x.k=norm([x.n,x.al||"",x.s,FAM[x.f].n,x.f
 const BY={};D.forEach(x=>BY[x.id]=x);
 const ORDER={};D.forEach(x=>{const k=x.a+x.f;if(!(k in ORDER))ORDER[k]=Object.keys(ORDER).length});
 const list=a=>D.filter(x=>x.a===a).sort((p,q)=>ORDER[p.a+p.f]-ORDER[q.a+q.f]||p.i-q.i);
-const L={m:list("m"),d:list("d"),x:list("x")};
+const L={m:list("m"),d:list("d"),x:list("x"),c:list("c")};
 
 /* ---------- sagome di riserva ---------- */
 const SH={fus:[.26,"fork"],spa:[.44,"fork"],cer:[.36,"round",{mouth:1}],mug:[.24,"fork"],car:[.32,"deep"],tun:[.32,"lun",{finlets:1}],bil:[.22,"lun",{sword:1}],lam:[.3,"fork",{longd:1}],agu:[.1,"fork",{beak:1}],bar:[.16,"fork"],gad:[.24,"trunc",{barb:1}],sco:[.36,"round",{spiny:1}],tri:[.26,"fork",{pect:1}],mul:[.27,"fork",{barb:2}],zeu:[.62,"round",{spot:1}],lab:[.3,"round"],azz:[.2,"fork"],tra:[.2,"trunc"],tar:[.3,"fork"],cob:[.22,"fork"],bal:[.5,"lun"],gob:[.24,"round"],cip:[.34,"fork",{barb:2}],per:[.32,"fork",{bars:1}],bas:[.34,"trunc",{mouth:1}],luc:[.18,"fork",{duck:1,back:1}],sal:[.26,"trunc",{adip:1,dots:1}],gat:[.25,"trunc",{barb:4,adip:1}],pir:[.6,"fork"],ara:[.2,"round"],tig:[.28,"fork",{bars:0}],ami:[.22,"round",{longd:1}],cha:[.18,"round",{longd:1}]};
 const f1=n=>Math.round(n*10)/10;
 function fishSVG(sh,sec,u){
- const c=sec==="m"?["#8fb3c7","#3c6a86","#dfe9ef"]:sec==="x"?["#d6a99a","#7a4b5a","#f4e6de"]:["#a9b47c","#56663c","#ece7cf"];
+ const c=sec==="m"?["#8fb3c7","#3c6a86","#dfe9ef"]:sec==="x"?["#d6a99a","#7a4b5a","#f4e6de"]:sec==="c"?["#e0866a","#9a3a22","#f6dfd3"]:["#a9b47c","#56663c","#ece7cf"];
  const g=`<defs><linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset=".55" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs>`;
  const fill=`fill="url(#g${u})" stroke="${c[1]}" stroke-width="1"`,fin=`fill="${c[1]}" opacity=".75"`;
  const wrap=s=>`<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${g}<ellipse cx="100" cy="108" rx="70" ry="4" fill="#000" opacity=".08"/>${s}</svg>`;
  if(sh==="ang"||sh==="sci"||sh==="sil")return wrap(`<path d="M16 60 C30 ${sh==="sil"?40:50} 60 ${sh==="sil"?46:52} 110 56 C150 59 175 64 192 70 C175 72 150 70 110 68 C60 66 30 ${sh==="sil"?78:70} 16 60Z" ${fill}/><path d="M${sh==="sil"?120:60} 53 C120 46 170 58 192 70 C170 62 130 58 ${sh==="sil"?120:60} 56Z" ${fin}/><circle cx="27" cy="56" r="2.6" fill="#111"/>${sh==="sil"?`<path d="M18 57 q-6 -10 -2 -22 M18 63 q-8 6 -10 14" stroke="${c[1]}" stroke-width="1.4" fill="none"/>`:""}`);
+ if(sh==="gam")return wrap(`<path d="M150 40 Q190 20 196 8 M150 44 Q192 34 198 24" stroke="${c[1]}" stroke-width="1.2" fill="none"/><path d="M40 78 C30 60 50 40 80 38 L150 38 Q170 40 172 52 L150 60 C120 62 100 72 86 86 C76 96 60 100 44 96 L26 104 L30 88Z" ${fill}/>${[60,74,88,102,116,130].map(x=>`<path d="M${x} ${x<90?44:40} q4 10 -2 ${x<90?30:22}" stroke="${c[1]}" stroke-width="1.2" fill="none" opacity=".6"/>`).join("")}${[80,92,104,116].map(x=>`<path d="M${x} 62 l-4 18" stroke="${c[1]}" stroke-width="1.4"/>`).join("")}<path d="M150 40 L188 44 L150 46Z" ${fin}/><circle cx="152" cy="44" r="3" fill="#111"/>`);
+ if(sh==="ast"||sh==="lan")return wrap(`${sh==="ast"?`<path d="M150 52 Q170 40 176 26 Q196 22 196 34 Q186 40 176 34 Q172 48 156 58Z M150 64 Q170 78 176 92 Q196 96 196 84 Q186 78 176 86 Q172 72 156 62Z" ${fill}/>`:`<path d="M150 54 Q180 30 198 18 M150 66 Q180 90 198 102" stroke="${c[1]}" stroke-width="3" fill="none"/>`}<path d="M156 56 Q190 40 198 44 M156 64 Q190 80 198 76" stroke="${c[1]}" stroke-width="1" fill="none"/><path d="M16 50 L36 60 L16 70Z" ${fin}/><path d="M36 54 L100 50 Q150 46 160 60 Q150 74 100 70 L36 66Z" ${fill}/>${[50,62,74,86].map(x=>`<path d="M${x} 51 v18" stroke="${c[1]}" stroke-width="1.2" opacity=".6"/>`).join("")}${[108,120,132].map(x=>`<path d="M${x} 70 l-6 18 M${x} 50 l-6 -18" stroke="${c[1]}" stroke-width="1.6"/>`).join("")}<circle cx="154" cy="54" r="2.6" fill="#111"/><circle cx="154" cy="66" r="2.6" fill="#111"/>`);
+ if(sh==="cic")return wrap(`<path d="M22 46 L40 60 L22 74Z" ${fin}/><path d="M40 52 L100 46 Q150 44 160 50 L170 44 L176 60 L170 76 L160 70 Q150 76 100 74 L40 68Z" ${fill}/>${[52,64,76,88].map(x=>`<path d="M${x} 50 v20" stroke="${c[1]}" stroke-width="1.2" opacity=".6"/>`).join("")}<path d="M170 44 L190 36 L186 54Z M170 76 L190 84 L186 66Z" ${fin}/><circle cx="160" cy="56" r="2.4" fill="#111"/><circle cx="160" cy="64" r="2.4" fill="#111"/>`);
+ if(sh==="sqm")return wrap(`<path d="M14 52 L30 60 L14 68Z" ${fin}/><rect x="28" y="50" width="130" height="20" rx="6" ${fill}/>${[44,58,72,86,100,114,128].map(x=>`<path d="M${x} 50 v20" stroke="${c[1]}" stroke-width="1.2" opacity=".6"/>`).join("")}<circle cx="44" cy="60" r="4" fill="none" stroke="${c[1]}" stroke-width="1.4"/><circle cx="58" cy="60" r="4" fill="none" stroke="${c[1]}" stroke-width="1.4"/><path d="M150 52 Q170 34 186 40 L176 50Z M150 68 Q170 86 186 80 L176 70Z" ${fin}/><path d="M158 56 L180 60 L158 64Z" ${fill}/><circle cx="182" cy="56" r="2.4" fill="#111"/><circle cx="182" cy="64" r="2.4" fill="#111"/>`);
+ if(sh==="gra"||sh==="gre"||sh==="grr")return wrap(`${[0,1,2,3].map(i=>`<path d="M${70+i*14} 72 Q${40+i*8} ${90+i*2} ${30+i*10} ${104} M${130-i*14} 72 Q${160-i*8} ${90+i*2} ${170-i*10} 104" stroke="${c[1]}" stroke-width="${sh==="grr"?5:3}" fill="none" stroke-linecap="round"/>`).join("")}<path d="M60 54 Q40 40 30 26 Q20 18 28 12 Q40 20 44 32 M140 54 Q160 40 170 26 Q180 18 172 12 Q160 20 156 32" stroke="${c[1]}" stroke-width="${sh==="gre"?2:6}" fill="none" stroke-linecap="round"/>${sh==="gre"?`<path d="M100 26 C140 26 150 60 130 82 C120 92 80 92 70 82 C50 60 60 26 100 26Z" ${fill}/>${[...Array(12)].map((_,i)=>`<circle cx="${76+(i%4)*16}" cy="${40+Math.floor(i/4)*14}" r="2.4" fill="${c[1]}" opacity=".6"/>`).join("")}`:`<path d="M44 60 C44 36 156 36 156 60 C156 80 130 86 100 86 C70 86 44 80 44 60Z" ${fill}/>`}${sh==="gra"?`<path d="M44 60 L30 54 M156 60 L170 54" stroke="${c[1]}" stroke-width="2"/>`:""}<circle cx="92" cy="${sh==="gre"?30:42}" r="2.6" fill="#111"/><circle cx="108" cy="${sh==="gre"?30:42}" r="2.6" fill="#111"/>`);
  if(sh==="cal")return wrap(`${[0,1,2,3,4].map(i=>`<path d="M62 ${56+i*2} Q36 ${50+i*5} ${14+i*3} ${46+i*7}" stroke="${c[1]}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("")}<path d="M62 58 Q30 64 8 82" stroke="${c[1]}" stroke-width="1.6" fill="none"/><path d="M62 60 Q34 70 12 92" stroke="${c[1]}" stroke-width="1.6" fill="none"/><ellipse cx="66" cy="60" rx="12" ry="10" ${fill}/><path d="M74 50 L160 50 Q186 56 194 60 Q186 64 160 70 L74 70Z" ${fill}/><path d="M140 50 L176 34 L192 60Z M140 70 L176 86 L192 60Z" ${fin}/><circle cx="64" cy="57" r="3.4" fill="#111"/>${[90,105,120,135].map(x=>`<circle cx="${x}" cy="${58+(x%3)}" r="1.6" fill="${c[1]}" opacity=".6"/>`).join("")}`);
  if(sh==="sep")return wrap(`${[0,1,2,3].map(i=>`<path d="M46 ${56+i*3} Q30 ${54+i*5} ${18+i*2} ${50+i*7}" stroke="${c[1]}" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}<ellipse cx="116" cy="60" rx="66" ry="32" fill="${c[1]}" opacity=".5"/><ellipse cx="116" cy="60" rx="60" ry="26" ${fill}/><ellipse cx="52" cy="60" rx="12" ry="11" ${fill}/><circle cx="52" cy="56" r="3.5" fill="#111"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${80+i*10} 40 q4 20 0 40" stroke="${c[1]}" stroke-width="2" fill="none" opacity=".45"/>`).join("")}`);
  if(sh==="pol")return wrap(`${[0,1,2,3,4,5,6,7].map(i=>{const x=72+i*8,d=(i-3.5)*12;return`<path d="M${x} 58 C${x+d*.3} 80 ${x+d} 84 ${f1(x+d*1.6)} ${100+(i%2)*6} q${i<4?-8:8} 4 ${i<4?-6:6} -6" stroke="${c[1]}" stroke-width="${6-Math.abs(i-3.5)*.5}" fill="none" stroke-linecap="round"/>`}).join("")}<ellipse cx="100" cy="38" rx="30" ry="26" ${fill}/><ellipse cx="100" cy="60" rx="22" ry="8" ${fill}/><circle cx="90" cy="56" r="3" fill="#111"/><circle cx="110" cy="56" r="3" fill="#111"/>`);
@@ -4006,13 +4251,13 @@ const io="IntersectionObserver" in window?new IntersectionObserver(es=>{for(cons
 function observe(root){root.querySelectorAll(".ph").forEach(el=>{if(io)io.observe(el);else{queue.push(el);pump()}})}
 
 /* ---------- elenco ---------- */
-const st={m:{q:"",f:""},d:{q:"",f:""},x:{q:"",f:""}};let sec="m";
+const st={m:{q:"",f:""},d:{q:"",f:""},x:{q:"",f:""},c:{q:"",f:""}};let sec="m";
 function famOptions(){const fs=[...new Set(L[sec].map(x=>x.f))];$("#fFam").innerHTML=`<option value="">Tutte le famiglie (${fs.length})</option>`+fs.map(f=>`<option value="${f}">${FAM[f].n} (${L[sec].filter(x=>x.f===f).length})</option>`).join("");$("#fFam").value=st[sec].f}
 function renderList(){
  const q=norm(st[sec].q.trim()),ff=st[sec].f;
  const r=L[sec].filter(x=>(!ff||x.f===ff)&&(!q||q.split(/\s+/).every(w=>x.k.includes(w))));
  const groups=[];for(const x of r){const g=groups[groups.length-1];if(g&&g.f===x.f)g.s.push(x);else groups.push({f:x.f,s:[x]})}
- $("#secnote").hidden=sec!=="x";
+ $("#secnote").hidden=sec!=="x";$("#secnote2").hidden=sec!=="c";
  $("#count").textContent=r.length===L[sec].length?`${r.length} specie in ${groups.length} famiglie`:`${r.length} specie su ${L[sec].length}`;
  $("#list").innerHTML=r.length?groups.map(g=>{const F=FAM[g.f];return`<section class="fam" id="fam-${g.f}"><header><h2>${F.cl?`<em>${F.cl}</em>`:""}${F.n} <i>${g.f[0].toUpperCase()+g.f.slice(1)}</i> <span>${g.s.length} specie</span></h2><p>${esc(F.d)}</p></header><div class="grid">${g.s.map(x=>`<a class="card" href="#p/${x.id}">${photo(x,0,"c"+x.i)}<div class="tx"><span class="it">${esc(x.n)}</span><span class="la">${esc(x.s)}</span><span class="sz">${esc(x.z.split(";")[0].replace(/\.$/,""))}</span></div></a>`).join("")}</div></section>`}).join(""):`<p class="empty">Nessuna specie trovata. Prova con un altro nome.</p>`;
  observe($("#list"))}
@@ -4041,12 +4286,12 @@ function renderDet(id){const x=BY[id];if(!x){location.hash=SEC[sec].h;return}
  <div class="cols">
   <section class="wide"><h3>${ic("d")}Descrizione</h3><p>${esc(x.d)}</p></section>
   <section><h3>${ic("h")}Habitat e abitudini</h3><p>${esc(x.h)}</p></section>
-  <section><h3>${ic("r")}${x.a==="x"?"Periodo di riproduzione":"Periodo di frega"}</h3><p>${esc(FR[x.s]||"Non disponibile.")}</p></section>
+  <section><h3>${ic("r")}${x.a==="x"||x.a==="c"?"Periodo di riproduzione":"Periodo di frega"}</h3><p>${esc(FR[x.s]||"Non disponibile.")}</p></section>
   <section class="wide"><h3>${ic("c")}Alimentazione in natura</h3><p>${esc(x.c)}</p></section>
-  <section class="wide fish adv"><h3>${ic("k")}${x.a==="x"?"Pesca e raccolta":"Pesca"}</h3><dl>
-   <dt>${x.a==="x"?"Esca o metodo":"Esca preferita"}</dt><dd>${esc(x.e)}</dd>
+  <section class="wide fish adv"><h3>${ic("k")}${x.a==="x"||x.a==="c"?"Pesca e raccolta":"Pesca"}</h3><dl>
+   <dt>${x.a==="x"||x.a==="c"?"Esca o metodo":"Esca preferita"}</dt><dd>${esc(x.e)}</dd>
    <dt>Da terra</dt><dd>${esc(x.t)}</dd>
-   <dt>${x.a==="x"?"Da barca o in immersione":"Da barca"}</dt><dd>${esc(x.b)}</dd>
+   <dt>${x.a==="x"||x.a==="c"?"Da barca o in immersione":"Da barca"}</dt><dd>${esc(x.b)}</dd>
    ${PA[x.s]?`<dt>Quando e dove</dt><dd>${esc(PA[x.s].q)}</dd><dt>Attrezzatura</dt><dd>${esc(PA[x.s].a)}</dd><dt>Trucchi e consigli</dt><dd>${esc(PA[x.s].k)}</dd>`:""}
   </dl></section>
  </div>
@@ -4057,10 +4302,10 @@ function renderDet(id){const x=BY[id];if(!x){location.hash=SEC[sec].h;return}
 /* ---------- navigazione ---------- */
 const scrollMem={};let lastView="";
 function route(){const h=location.hash.slice(1)||"mare";let v;
- if(h.startsWith("p/")){const x=BY[h.slice(2)];if(x)sec=x.a;v="det"}else if(h==="info")v="info";else{sec=h==="dolce"?"d":h==="molluschi"?"x":"m";v="list"}
+ if(h.startsWith("p/")){const x=BY[h.slice(2)];if(x)sec=x.a;v="det"}else if(h==="info")v="info";else{sec=h==="dolce"?"d":h==="molluschi"?"x":h==="crostacei"?"c":"m";v="list"}
  if(lastView==="list")scrollMem[lastSec]=scrollY;
  document.documentElement.dataset.sec=v==="info"?"m":sec;
- $("#sub").textContent=v==="info"?"Pesci di mare e d'acqua dolce e molluschi":SEC[sec].sub;
+ $("#sub").textContent=v==="info"?"Pesci di mare e d'acqua dolce, molluschi e crostacei":SEC[sec].sub;
  document.querySelectorAll("nav.tabs a").forEach(a=>a.toggleAttribute("aria-current",v==="info"?a.dataset.v==="info":a.dataset.v===sec));
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
  if(v==="list"){$("#q").value=st[sec].q;famOptions();renderList();requestAnimationFrame(()=>scrollTo(0,scrollMem[sec]||0))}
@@ -4070,7 +4315,7 @@ function route(){const h=location.hash.slice(1)||"mare";let v;
  lastView=v;lastSec=sec}
 let lastSec="m";
 addEventListener("hashchange",route);
-$("#nm").textContent=L.m.length;$("#nd").textContent=L.d.length;$("#nx").textContent=L.x.length;$("#tot").textContent=D.length;
+$("#nm").textContent=L.m.length;$("#nd").textContent=L.d.length;$("#nx").textContent=L.x.length;$("#nc").textContent=L.c.length;$("#tot").textContent=D.length;
 
 /* ---------- scarica foto per l'offline ---------- */
 $("#dl").addEventListener("click",async()=>{
